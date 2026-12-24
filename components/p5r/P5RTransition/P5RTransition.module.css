@@ -1,0 +1,80 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blade {
+  position: absolute;
+  top: -20vh;
+  left: -30vw;
+  width: 160vw;
+  height: 140vh;
+  transform-origin: center;
+}
+
+.bladeBack {
+  background: var(--paper);
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+}
+
+.bladeMid {
+  background: var(--blue);
+  background-image: radial-gradient(rgba(10, 12, 20, 0.28) 2px, transparent 2.2px);
+  background-size: 16px 16px;
+  clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
+}
+
+.bladeFront {
+  background: var(--black);
+  clip-path: polygon(0 14%, 100% 2%, 100% 86%, 0 98%);
+  display: grid;
+  place-items: center;
+}
+
+.center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.burst {
+  position: absolute;
+  width: clamp(240px, 42vw, 500px);
+  height: clamp(240px, 42vw, 500px);
+  color: var(--blue);
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+  padding: 12px 34px;
+  background: var(--paper);
+  color: var(--black);
+  border: 5px solid var(--black);
+  box-shadow: 10px 10px 0 var(--blue);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  transform: rotate(-6deg) skewX(-8deg);
+}
+
+.sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  padding: 6px 16px;
+  background: var(--blue);
+  color: var(--white);
+  border: 3px solid var(--white);
+  font-family: var(--font-hatty);
+  font-size: 0.84rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}

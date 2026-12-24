@@ -1,0 +1,255 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--btn-bg, var(--black));
+  color: var(--btn-fg, var(--white));
+  border: 3px solid var(--btn-border, var(--paper));
+  font-family: var(--font-menu);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skewX(-12deg) rotate(-1.4deg);
+  box-shadow: 5px 5px 0 var(--btn-shadow, var(--blue));
+  transition:
+    transform 0.14s var(--ease-out),
+    box-shadow 0.14s,
+    background-color 0.12s,
+    color 0.12s;
+}
+
+.btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transform: skewX(12deg);
+}
+
+.btn:hover {
+  transform: skewX(-12deg) rotate(1deg) translate(-3px, -3px) scale(1.03);
+  box-shadow: 8px 8px 0 var(--btn-shadow, var(--blue));
+}
+
+.btn:active {
+  transform: skewX(-12deg) translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--btn-shadow, var(--blue));
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: skewX(-12deg);
+}
+
+.btnBlue {
+  --btn-bg: var(--blue);
+  --btn-fg: var(--white);
+  --btn-border: var(--black);
+  --btn-shadow: var(--paper);
+}
+
+.btnPaper {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--black);
+  --btn-border: var(--black);
+  --btn-shadow: var(--blue);
+}
+
+.btnInk {
+  --btn-bg: var(--black);
+  --btn-fg: var(--paper);
+  --btn-border: var(--paper);
+  --btn-shadow: var(--blue);
+}
+
+.btnSm {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+.btnClean {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: var(--b-bg, var(--blue));
+  color: var(--b-fg, var(--white));
+  border: 2.5px solid var(--b-border, var(--black));
+  font-family: var(--font-hatty);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: skewX(-10deg) rotate(-1deg);
+  box-shadow: 3px 3px 0 var(--b-shadow, var(--black));
+}
+
+.badge > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: skewX(10deg);
+}
+
+.badgeClean {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.pageBanner {
+  position: relative;
+  margin-bottom: 30px;
+  padding: clamp(22px, 3.2vw, 36px);
+  background: var(--black);
+  color: var(--paper);
+  border: 4px solid var(--paper);
+  box-shadow: 10px 10px 0 var(--blue);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+  transform: rotate(-0.7deg);
+}
+
+.pageBannerTitle {
+  margin: 12px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.8vw, 4.8rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.pageBannerTitleClean {
+  margin: 12px 0 8px;
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.accent {
+  display: inline-block;
+  padding: 0 12px;
+  background: var(--blue);
+  color: var(--white);
+  transform: rotate(-1.6deg) skewX(-6deg);
+}
+
+.pageBannerLead {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ice);
+  font-family: var(--font-quote);
+  font-size: 1.04rem;
+}
+
+.pageBannerLeadClean {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ice);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: var(--c-bg, var(--paper));
+  color: var(--c-fg, var(--black));
+  border: 4px solid var(--c-border, var(--black));
+  box-shadow: 8px 8px 0 var(--c-shadow, var(--blue));
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: transform 0.16s var(--ease-out), box-shadow 0.16s;
+}
+
+.card:hover {
+  transform: translate(-3px, -5px) rotate(-0.7deg);
+  box-shadow: 11px 11px 0 var(--c-shadow, var(--blue));
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.chip {
+  padding: 8px 18px;
+  background: var(--black);
+  color: var(--paper);
+  border: 3px solid var(--paper);
+  font-family: var(--font-hatty);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skewX(-12deg);
+  box-shadow: 4px 4px 0 var(--black);
+  transition: transform 0.12s, background-color 0.12s, color 0.12s;
+}
+
+.chip > span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.chip:hover {
+  background: var(--paper);
+  color: var(--black);
+  border-color: var(--black);
+  transform: skewX(-12deg) translateY(-2px);
+}
+
+.chipActive {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--black);
+  box-shadow: 5px 5px 0 var(--paper);
+}
+
+.chipClean {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.modalBg {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  padding: 20px;
+  background: rgba(10, 12, 20, 0.86);
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+}
+
+.modal {
+  position: relative;
+  width: min(740px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--paper);
+  color: var(--black);
+  border: 5px solid var(--black);
+  box-shadow: 12px 12px 0 var(--blue);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+}

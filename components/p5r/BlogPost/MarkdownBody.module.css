@@ -1,0 +1,113 @@
+.body {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: #121520;
+}
+
+.body h2 {
+  display: inline-block;
+  margin: 34px 0 14px;
+  padding: 6px 16px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-menu);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  transform: skewX(-6deg) rotate(-0.8deg);
+  box-shadow: 5px 5px 0 var(--blue);
+}
+
+.body h3 {
+  margin: 26px 0 10px;
+  font-family: var(--font-menu);
+  font-size: 1.3rem;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+.body p {
+  margin: 0 0 16px;
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.body li {
+  margin-bottom: 6px;
+}
+
+.body blockquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: var(--ice);
+  border-left: 6px solid var(--blue);
+  border-top: 2px solid var(--black);
+  border-right: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  font-family: var(--font-quote);
+  color: var(--black);
+}
+
+.inlineCode {
+  padding: 2px 7px;
+  background: var(--ice);
+  color: var(--blue-deep);
+  border: 1.5px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.codeBlock {
+  margin: 22px 0;
+  border: 3px solid var(--black);
+  box-shadow: 7px 7px 0 var(--blue);
+  background: var(--black);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.codeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--blue);
+  color: var(--white);
+  border-bottom: 3px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.copyBtn {
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-family: var(--font-hatty);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transform: skewX(-8deg);
+}
+
+.codeBlock pre {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.body a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}

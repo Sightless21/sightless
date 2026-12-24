@@ -1,0 +1,90 @@
+.workGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.workArt {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border: 3px solid currentColor;
+  position: relative;
+  overflow: hidden;
+}
+
+.workCode {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.skillPanel {
+  margin-top: 42px;
+  padding: 28px;
+  background: var(--paper);
+  color: var(--black);
+  border: 4px solid var(--black);
+  box-shadow: 10px 10px 0 var(--blue);
+}
+
+.skillTitle {
+  margin: 12px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.skillCell {
+  padding: 10px;
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.statBox {
+  padding: 12px;
+  background: var(--black);
+  color: var(--paper);
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+
+@media (max-width: 1024px) {
+  .skillGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .workGrid,
+  .statsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skillGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

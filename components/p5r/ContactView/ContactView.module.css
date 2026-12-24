@@ -1,0 +1,74 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-family: var(--font-hatty);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea,
+.field select {
+  padding: 12px 14px;
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+
+.sentBox {
+  padding: 26px;
+  background: var(--blue);
+  color: var(--white);
+  border: 4px solid var(--black);
+  box-shadow: 8px 8px 0 var(--black);
+  transform: rotate(-1deg);
+}
+
+.errorBox {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  background: var(--black);
+  color: var(--ice);
+  border: 3px solid var(--blue);
+  font-weight: 700;
+}
+
+.idList {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.idRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(242, 241, 232, 0.3);
+  font-size: 0.9rem;
+}
+
+.socialGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

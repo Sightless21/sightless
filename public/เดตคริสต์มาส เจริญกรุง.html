@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เดตคริสต์มาส เจริญกรุง</title>
+<meta name="claude:search" content="แผนเดตวันคริสต์มาสในกรุงเทพ เลือกและเรียงจุดแวะ ร้านอาหาร ดูเวลา บันทึกและแชร์แผนได้ มีหิมะตกบนหน้าจอ">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d5540;--k:#0b2118;--paper:#f0f7ec;--hi:#c4ee8c;--g:#1d6b48}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:400 15px/1.6 Kanit,sans-serif;background:var(--bg) radial-gradient(#0b211855 2px,transparent 2.5px) 0 0/14px 14px;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom));overflow-x:hidden}
+main{max-width:720px;margin:auto;padding:14px 18px 40px}
+h1,h2,h3{font-style:italic;font-weight:900;line-height:1.35;margin:0}
+header{background:var(--k);padding:20px;margin:20px 0 28px;transform:rotate(-2.5deg);box-shadow:8px 8px 0 var(--hi)}
+h1{font-size:clamp(28px,8vw,46px)}
+h2{display:inline-block;background:var(--paper);color:var(--k);padding:2px 22px;margin:28px 0 12px;font-size:22px;transform:skew(-12deg) rotate(-2deg);box-shadow:6px 6px 0 var(--k)}
+h3{font-size:19px;margin-top:4px}
+p{margin:4px 0}
+.card{background:var(--paper);color:var(--k);padding:14px 16px;margin:14px 4px;box-shadow:7px 7px 0 var(--k);transform:rotate(.6deg)}
+.card:nth-of-type(odd){transform:rotate(-.6deg)}
+.time{display:inline-block;background:var(--k);color:var(--hi);padding:0 14px;font-style:italic;font-weight:900;font-size:20px;transform:skew(-10deg)}
+input,button,textarea{font:inherit;background:var(--paper);color:var(--k);border:2px solid var(--k);padding:5px 11px}
+input[type=time]{min-height:38px}
+textarea{width:100%}
+#q{width:100%;margin:0 0 8px}
+button{cursor:pointer;background:var(--k);color:var(--paper);font-weight:600;border:2px solid var(--k);min-height:38px;transform:skew(-8deg)}
+button:hover,.on{background:var(--hi);color:var(--k)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:4px solid var(--hi);outline-offset:2px}
+a{color:var(--g);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.handle{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:0 10px;background:var(--paper);color:var(--k);border:2px solid var(--k);font-size:20px;font-weight:900;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform:none}
+.handle:hover{background:var(--hi);color:var(--k)}
+.handle:active{cursor:grabbing}
+.mini{min-width:38px;padding:0 8px;font-size:17px}
+.badge{background:var(--k);color:var(--hi);font-weight:600;font-size:12px;padding:1px 9px;transform:skew(-8deg);white-space:nowrap}
+.meta{font-size:13px;opacity:.8}
+.dur-wrap{display:inline-flex;align-items:center;gap:6px}
+.dur{font-weight:600;min-width:58px;text-align:center;white-space:nowrap}
+.leg{font-weight:600;padding:2px 14px;border-left:8px solid var(--k);margin:2px 0 2px 20px;font-size:13px}
+.leg a{color:var(--hi)}
+.warn{display:inline-block;background:var(--k);color:var(--hi);padding:2px 10px;font-size:13px;margin-top:2px}
+.empty{background:var(--k);color:var(--hi);padding:12px 16px;margin:10px 4px;font-weight:600}
+.group{font-weight:600;margin:16px 6px 4px;color:var(--hi);font-size:14px}
+.list-card{margin:10px 4px;padding:12px 14px}
+.list-card.inplan{box-shadow:7px 7px 0 var(--hi)}
+#route{min-height:10px}
+#route.drop{outline:3px dashed var(--hi);outline-offset:8px}
+body.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+body.is-dragging .handle{cursor:grabbing}
+.item.dragging,.list-card.dragging{opacity:.25}
+.ghost{position:fixed;z-index:30;pointer-events:none;opacity:.96;margin:0;box-shadow:10px 14px 0 rgba(0,0,0,.4);transform:rotate(1.5deg) scale(1.02)!important;will-change:top}
+.hint{font-size:12px;margin:0 6px 4px;opacity:.85}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:560px){
+ main{padding:10px 12px 36px}
+ header{padding:16px;margin:14px 0 22px}
+ h2{margin:24px 0 10px}
+ .card{padding:12px 13px;margin:12px 2px}
+ .leg{margin-left:14px}
+ .handle{min-height:40px;min-width:42px}
+ .mini{min-height:40px;min-width:40px}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<header class="snow" data-k="head"><h1>เดตคริสต์มาสของเรา 🎄</h1><p>ศุกร์ 25 ธันวาคม 2026 จาก One Bangkok สู่ริมเจ้าพระยา</p></header>
+<div class="card snow" data-k="ctl">
+  <div class="row">
+    <label>เริ่ม <input type="time" id="start"></label>
+    <button id="now">เริ่มตอนนี้</button>
+    <button id="snowbtn">หยุดหิมะ</button>
+    <button id="reset">แผนแนะนำ</button>
+  </div>
+  <p id="sum" aria-live="polite"></p>
+  <div class="row"><button id="share">แชร์แผน</button><button id="load">เปิดแผนจากรหัส</button></div>
+  <textarea id="out" rows="6" hidden></textarea>
+</div>
+<h2>แผนของเรา</h2>
+<p class="hint">ลากปุ่ม ⠿ เพื่อจัดลำดับ หรือกดลูกศรขึ้น–ลง บันทึกอัตโนมัติในเครื่อง</p>
+<div id="route"></div>
+<h2>เลือกเพิ่ม</h2>
+<input id="q" type="search" placeholder="ค้นหาชื่อร้าน อาหาร หรือหมวด" aria-label="ค้นหาสถานที่">
+<div class="row" id="tabs"></div>
+<div id="list"></div>
+<p style="font-size:12px">เวลาเดินทางเป็นค่าประมาณ เช็ก Maps อีกครั้ง มื้อเย็นคืนคริสต์มาสควรโทรจองก่อน จุดที่ไม่ระบุเวลาเปิดคือยังไม่ได้ยืนยัน ลากการ์ดจากรายการด้านบนไปวางในแผนได้</p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+// id|หมวด|ชื่อ|lat|lng|นาที|เปิด|ปิด|รายละเอียด
+const P=`tsu|เที่ยว|TSUTAYA BOOKSTORE One Bangkok|13.7266|100.5465|120|10:00|22:00|เลือกหนังสือให้กันเป็นของขวัญ
+fam|มื้ออาหาร|Fam Time Steak and Pasta|13.7268|100.5468|90|10:00|22:00|Parade ชั้น 3 สเต๊ก พาสต้า พิซซ่า
+zaab|มื้ออาหาร|Zaab Eli|13.7264|100.5462|75|10:00|22:00|The Storeys ชั้น B1 อาหารอีสาน
+ginger|มื้ออาหาร|Ginger Farm Kitchen|13.7267|100.5467|90|10:00|22:00|Parade ชั้น 3 อาหารเหนือ อาจเกิน 1,000 บาท/2 คน
+museum|เที่ยว|พิพิธภัณฑ์ชาวบางกอก|13.727|100.5185|45|10:00|16:00|บ้านเก่า เข้าฟรี ปิดวันจันทร์
+church|เที่ยว|อาสนวิหารอัสสัมชัญ|13.7232|100.5141|25||17:00|วันคริสต์มาสอาจมีพิธี เข้าอย่างสำรวม
+tcdc|คริสต์มาส|ตลาดคริสต์มาส ไปรษณีย์กลาง (TCDC)|13.727|100.5157|45|13:00|21:00|Bangkok Christmas Weekend 24–27 ธ.ค. ลงทะเบียนบัตรที่หน้างาน
+icon|คริสต์มาส|ไฟคริสต์มาส ICONSIAM|13.7266|100.5105|45|18:30||วันสุดท้าย โชว์ 18:30, 19:30, 20:30 ข้ามเรือจากสาทร
+choir|คริสต์มาส|ประสานเสียง One Bangkok Park|13.727|100.547|45|18:30|20:00|คอรัสคริสต์มาสและตลาดในสวน
+wh30|เที่ยว|Warehouse 30|13.7281|100.5145|45|09:00|18:00|โกดังเก่า แกลเลอรี ร้านดีไซน์
+river|เที่ยว|River City Bangkok|13.7298|100.5132|45|10:00|20:00|งานศิลป์ ของเก่า ริมแม่น้ำ
+corner|คาเฟ่|The Corner House|13.7325|100.5142|40|08:00|23:59|ตึกร้อยปี คาเฟ่ ร้านแผ่นเสียง
+hsk|คาเฟ่|Hong Sieng Kong|13.7345|100.512|45|10:00|20:00|คาเฟ่โกดังเก่าริมน้ำ ตลาดน้อย
+sarnies|คาเฟ่|Sarnies ซอยเจริญกรุง 44|13.7219|100.5145|45|||กาแฟในตึกแถวอิฐเก่า
+feng|มื้ออาหาร|Feng Zhu เกี๊ยวซ่า ซอย 30|13.728|100.5152|40|11:00|19:00|เกี๊ยวซ่าหน้าชีสและไข่กุ้ง
+prachak|มื้ออาหาร|เป็ดย่างประจักษ์|13.7215|100.515|45|08:30|20:30|ร้านเก่าบางรัก งบเบา
+jok|มื้ออาหาร|โจ๊กปรินซ์ บางรัก|13.722|100.5152|30|15:00|23:00|รอบบ่าย โจ๊กหมู
+broc|มื้ออาหาร|Broccoli Revolution|13.722|100.5165|60|11:00|21:00|มังสวิรัติ
+howler|มื้อเย็น|Howler Bar & Grill|13.7255|100.5133|90|17:00|23:59|ริมน้ำ เห็นไฟ ICONSIAM จองโต๊ะริมน้ำ 064 437 0267
+e8020|มื้อเย็น|80/20 ซอยเจริญกรุง 26|13.7295|100.515|120|18:00|23:00|ร้านมิชลิน บรรยากาศเดต ต้องจอง`.split("\n").map(l=>{const [id,c,n,la,ln,d,o,z,t]=l.split("|");return{id,c,n,la:+la,ln:+ln,d:+d,o,z,t}});
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+const DEF="p-1000-tsu120-fam90-museum45-church25-tcdc45-wh3045-river45-icon45-howler90";
+let plan,start,tab="ทั้งหมด",q="",drag=null;
+const m=t=>+t.slice(0,2)*60+ +t.slice(3),f=n=>[n/60%24|0,n%60].map(x=>String(x).padStart(2,"0")).join(":");
+const code=()=>"p-"+start.replace(":","")+plan.map(x=>"-"+x.id+x.d).join("");
+function read(s){if(!s)return false;const a=(s.match(/p-\d{4}[a-z0-9-]*/)||[""])[0].split("-");if(a.length<2)return false;
+ start=a[1].slice(0,2)+":"+a[1].slice(2);
+ // ids may contain digits, so match known ids
+ plan=a.slice(2).map(x=>{const p=P.find(p=>x.startsWith(p.id));return p&&{id:p.id,d:+x.slice(p.id.length)||p.d}}).filter(Boolean);return true}
+const maps=place=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place);
+function times(){let t=m(start),prev;return plan.map(x=>{const p=by[x.id];let leg=0,km=0;
+ if(prev){km=Math.hypot((p.la-prev.la)*111,(p.ln-prev.ln)*108);leg=km>2?Math.round(25+km*5):Math.max(3,Math.round(km*19))}
+ const go=Math.max(t+leg,p.o?m(p.o):0),r={p,x,leg,km,go,wait:go-t-leg,from:prev};t=go+x.d;r.end=t;prev=p;return r})}
+function drawRoute(){const T=times(),rEl=$("route");
+ if(!plan.length)rEl.innerHTML=`<p class="empty">ยังไม่มีจุด ลากการ์ดจากด้านล่างมาวางที่นี่ หรือกด “เพิ่มในแผน”</p>`;
+ else rEl.innerHTML=T.map((r,i)=>{const{p,x}=r;const w=[p.z&&r.end>m(p.z)?"เกินเวลาปิด "+p.z:"",r.wait>10?"ว่างรอ "+r.wait+" นาที":""].filter(Boolean).join(" · ");
+  const dragCls=drag&&drag.kind==="plan"&&drag.i===i?" dragging":"";
+  return (r.from?`<p class="leg">↓ ราว ${r.leg} นาที ${r.km>2?"(MRT/BTS หรือรถ)":r.km>.4?"(เดินหรือเรือ/รถ)":"(เดิน)"} <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(r.from.n)}&destination=${encodeURIComponent(p.n)}">นำทาง</a></p>`:"")+
+  `<div class="card item snow${dragCls}" data-k="${p.id}">
+   <div class="head"><span class="handle" data-handle="plan" data-i="${i}" role="button" tabindex="0" aria-label="ลากเพื่อจัดลำดับ" title="ลากเพื่อจัดลำดับ">⠿</span><span class="time">${f(r.go)}–${f(r.end)}</span><button class="mini" data-a="up" data-i="${i}" aria-label="เลื่อนขึ้น" ${i===0?"disabled":""}>↑</button><button class="mini" data-a="down" data-i="${i}" aria-label="เลื่อนลง" ${i===plan.length-1?"disabled":""}>↓</button></div>
+   <h3>${p.n}</h3><p>${p.t}</p>${w?`<p class="warn">${w}</p>`:""}
+   <div class="row"><span class="dur-wrap"><button data-a="less" data-i="${i}" aria-label="ลดเวลา 15 นาที">−15</button><span class="dur">${x.d} นาที</span><button data-a="more" data-i="${i}" aria-label="เพิ่มเวลา 15 นาที">+15</button></span><button data-a="del" data-i="${i}">เอาออก</button><a target="_blank" rel="noopener" href="${maps(p.n)}">แผนที่</a></div>
+  </div>`}).join("");
+ $("sum").textContent=T.length?`${T.length} จุด · ${f(start)}–${f(T[T.length-1].end)} น. · บันทึกในเครื่องอัตโนมัติ`:"ยังไม่มีจุด เลือกเพิ่มด้านล่าง";
+ try{localStorage.setItem("xmas",code())}catch(e){}}
+function drawList(){
+ const cats=[...new Set(P.map(p=>p.c))];
+ const tabs=[{c:"ทั้งหมด",n:P.length},...cats.map(c=>({c,n:P.filter(p=>p.c===c).length}))];
+ $("tabs").innerHTML=tabs.map(t=>`<button data-a="tab" data-c="${t.c}" class="${t.c===tab?"on":""}" aria-pressed="${t.c===tab}">${t.c} <small>${t.n}</small></button>`).join("");
+ const qq=q.toLowerCase();
+ const items=P.filter(p=>(tab==="ทั้งหมด"||p.c===tab)&&(!qq||[p.n,p.t,p.c].join(" ").toLowerCase().includes(qq)));
+ if(!items.length){$("list").innerHTML=`<p class="empty">ไม่พบสถานที่ที่ค้นหา</p>`;return}
+ const card=p=>{const has=plan.some(x=>x.id===p.id);return `<div class="card list-card${has?" inplan":""}"><div class="head"><h3>${p.n}</h3>${has?`<span class="badge">อยู่ในแผน</span>`:""}</div><p class="meta">${p.c} · ${p.d} นาที${p.o||p.z?` · ${p.o||""}–${p.z||""}`:""}</p><p>${p.t}</p><div class="row"><button data-a="${has?"remove":"add"}" data-id="${p.id}" class="${has?"on":""}">${has?"เอาออกจากแผน":"เพิ่มในแผน"}</button>${has?"":`<span class="handle" data-handle="list" data-id="${p.id}" role="button" tabindex="0" aria-label="ลากไปวางในแผน" title="ลากไปวางในแผน">⠿</span>`}<a target="_blank" rel="noopener" href="${maps(p.n)}">แผนที่</a></div></div>`};
+ if(tab==="ทั้งหมด")$("list").innerHTML=cats.map(c=>{const g=items.filter(p=>p.c===c);return g.length?`<p class="group">${c}</p>`+g.map(card).join(""):""}).join("");
+ else $("list").innerHTML=items.map(card).join("")}
+function draw(){$("start").value=start;drawRoute();drawList()}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;
+ const a=el.dataset.a,i=+el.dataset.i,id=el.dataset.id;
+ if(a==="tab"){tab=el.dataset.c;drawList();return}
+ if(a==="add"&&by[id]&&!plan.some(x=>x.id===id))plan.push({id,d:by[id].d});
+ else if(a==="remove")plan=plan.filter(x=>x.id!==id);
+ else if(a==="up"&&i>0)plan.splice(i-1,0,plan.splice(i,1)[0]);
+ else if(a==="down"&&i<plan.length-1)plan.splice(i+1,0,plan.splice(i,1)[0]);
+ else if(a==="less"&&plan[i])plan[i].d=Math.max(15,plan[i].d-15);
+ else if(a==="more"&&plan[i])plan[i].d+=15;
+ else if(a==="del"&&plan[i])plan.splice(i,1);
+ else return;
+ draw()});
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("[data-handle]"))e.preventDefault()});
+// ลากเพื่อจัดลำดับ (แผน) และลากจากรายการไปวางในแผน
+document.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;
+ const h=e.target.closest("[data-handle]");if(!h)return;
+ const kind=h.dataset.handle,src=kind==="plan"?h.closest(".item"):h.closest(".list-card");if(!src)return;
+ e.preventDefault();
+ const r=src.getBoundingClientRect(),ghost=src.cloneNode(true);
+ ghost.className="card ghost";ghost.removeAttribute("data-k");
+ ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";ghost.style.left=r.left+"px";ghost.style.top=r.top+"px";
+ document.body.appendChild(ghost);document.body.classList.add("is-dragging");
+ drag={kind,pointerId:e.pointerId,ghost,offsetY:e.clientY-r.top,h:r.height,i:kind==="plan"?+h.dataset.i:0,id:kind==="list"?h.dataset.id:"",target:-1};
+ src.classList.add("dragging")});
+window.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.pointerId)return;
+ e.preventDefault();
+ const top=e.clientY-drag.offsetY;drag.ghost.style.top=top+"px";const center=top+drag.h/2;
+ if(drag.kind==="plan"){const cards=[...$("route").querySelectorAll(".item")];let target=0;
+  for(let j=0;j<cards.length;j++){if(j===drag.i)continue;const b=cards[j].getBoundingClientRect();if(center>b.top+b.height/2)target++}
+  if(target!==drag.i){const [x]=plan.splice(drag.i,1);plan.splice(target,0,x);drag.i=target;drawRoute()}}
+ else{const zone=$("route"),b=zone.getBoundingClientRect();
+  const over=e.clientX>=b.left-20&&e.clientX<=b.right+20&&e.clientY>=b.top-30&&e.clientY<=b.bottom+40;
+  zone.classList.toggle("drop",over);
+  if(over){const cards=[...zone.querySelectorAll(".item")];let idx=cards.length;
+   for(let j=0;j<cards.length;j++){const cb=cards[j].getBoundingClientRect();if(center<cb.top+cb.height/2){idx=j;break}}
+   drag.target=idx}else drag.target=-1}
+ const edge=64;if(e.clientY<edge)window.scrollBy(0,-12);else if(e.clientY>innerHeight-edge)window.scrollBy(0,12)},{passive:false});
+function endDrag(){if(!drag)return;const d=drag;drag=null;
+ d.ghost.remove();document.body.classList.remove("is-dragging");$("route").classList.remove("drop");
+ if(d.kind==="list"&&d.target>=0&&by[d.id]&&!plan.some(x=>x.id===d.id))plan.splice(Math.min(d.target,plan.length),0,{id:d.id,d:by[d.id].d});
+ draw()}
+window.addEventListener("pointerup",e=>{if(drag&&e.pointerId===drag.pointerId)endDrag()});
+window.addEventListener("pointercancel",e=>{if(drag&&e.pointerId===drag.pointerId)endDrag()});
+$("start").onchange=e=>{if(e.target.value){start=e.target.value;draw()}};
+$("now").onclick=()=>{start=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Bangkok"}).slice(0,5);draw()};
+$("reset").onclick=()=>{read(DEF);draw()};
+$("q").oninput=e=>{q=e.target.value.trim();drawList()};
+$("share").onclick=async()=>{const s="เดตคริสต์มาสของเรา 🎄\n"+times().map(r=>f(r.go)+" "+r.p.n).join("\n")+"\nรหัสแผน: "+code();
+ try{if(navigator.share)return await navigator.share({text:s})}catch(e){if(e.name==="AbortError")return}
+ const o=$("out");o.hidden=false;o.value=s;o.select();try{await navigator.clipboard.writeText(s);$("sum").textContent="คัดลอกแล้ว วางใน LINE ได้เลย"}catch(e){$("sum").textContent="กดค้างที่ข้อความเพื่อคัดลอก"}};
+$("load").onclick=()=>{const o=$("out");if(o.hidden){o.hidden=false;o.value="";o.placeholder="วางรหัสแผนที่นี่ แล้วกดปุ่มเดิมอีกครั้ง";o.focus()}else if(read(o.value)){o.hidden=true;draw()}else $("sum").textContent="ไม่พบรหัสแผนในข้อความ"};
+let saved="";try{saved=localStorage.getItem("xmas")||""}catch(e){}
+read(location.hash)||read(saved)||read(DEF);draw();
+// หิมะตกและเกาะบนขอบการ์ด
+const cv=$("sky"),g=cv.getContext("2d"),piles={};let on=true;
+const flakes=Array.from({length:150},()=>({x:Math.random(),y:Math.random()*innerHeight,r:1.8+Math.random()*2.8,v:.4+Math.random()}));
+function tick(){const W=cv.width=innerWidth,H=cv.height=innerHeight;if(on){
+ const boxes=[...document.querySelectorAll(".snow")].map(el=>({b:el.getBoundingClientRect(),h:piles[el.dataset.k]||(piles[el.dataset.k]=Array(40).fill(0))}));
+ g.fillStyle="#fff";g.strokeStyle="#9dbdac";g.lineWidth=.6;
+ for(const k of flakes){const old=k.y;k.y+=k.v;const x=k.x*W+Math.sin(k.y/40+k.r*9)*12;
+  for(const{b,h}of boxes)if(x>b.left+12&&x<b.right-12&&old<=b.top&&k.y>b.top){const j=(x-b.left)/b.width*40|0;[j-1,j,j+1].forEach((q,n)=>{if(q>=0&&q<40)h[q]=Math.min(11,h[q]+(n==1?1:.5))});k.y=H+9;break}
+  if(k.y>H){k.y=-5;k.x=Math.random()}g.beginPath();g.arc(x,k.y,k.r,0,7);g.fill();g.stroke()}
+ for(const{b,h}of boxes){g.beginPath();g.moveTo(b.left+10,b.top+2);h.forEach((v,j)=>g.lineTo(b.left+10+j*(b.width-20)/39,b.top+2-v));g.lineTo(b.right-10,b.top+2);g.fill();g.stroke()}}
+ requestAnimationFrame(tick)}
+const label=()=>$("snowbtn").textContent=on?"หยุดหิมะ":"ให้หิมะตก";
+$("snowbtn").onclick=()=>{on=!on;for(const k in piles)delete piles[k];label()};label();tick();
+</script>
+</body>
+</html>
