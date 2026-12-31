@@ -1,0 +1,33 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-family: var(--font-hatty);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.control {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--blue);
+  transition: box-shadow 0.14s, transform 0.14s;
+}
+
+.control:focus {
+  outline: none;
+  box-shadow: 6px 6px 0 var(--blue);
+  transform: translate(-1px, -1px);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 110px;
+}

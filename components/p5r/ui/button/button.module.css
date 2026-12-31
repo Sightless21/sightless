@@ -1,0 +1,110 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 3px solid var(--btn-border, var(--paper));
+  background: var(--btn-bg, var(--black));
+  color: var(--btn-fg, var(--white));
+  font-family: var(--font-menu);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: skewX(-12deg) rotate(-1.2deg);
+  box-shadow: 5px 5px 0 var(--btn-shadow, var(--blue));
+  transition:
+    transform 0.14s var(--ease-out),
+    box-shadow 0.14s,
+    background-color 0.12s,
+    color 0.12s;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: skewX(12deg);
+}
+
+.button:hover:not(:disabled) {
+  transform: skewX(-12deg) rotate(1deg) translate(-3px, -3px) scale(1.03);
+  box-shadow: 8px 8px 0 var(--btn-shadow, var(--blue));
+}
+
+.button:active:not(:disabled) {
+  transform: skewX(-12deg) translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--btn-shadow, var(--blue));
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: skewX(-12deg);
+}
+
+/* Variants */
+.variantBlue {
+  --btn-bg: var(--blue);
+  --btn-fg: var(--white);
+  --btn-border: var(--black);
+  --btn-shadow: var(--paper);
+}
+
+.variantPaper {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--black);
+  --btn-border: var(--black);
+  --btn-shadow: var(--blue);
+}
+
+.variantInk {
+  --btn-bg: var(--black);
+  --btn-fg: var(--paper);
+  --btn-border: var(--paper);
+  --btn-shadow: var(--blue);
+}
+
+.variantGhost {
+  --btn-bg: transparent;
+  --btn-fg: var(--paper);
+  --btn-border: var(--paper);
+  --btn-shadow: var(--blue);
+}
+
+.variantGhost:hover:not(:disabled) {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--black);
+}
+
+/* Sizes */
+.sizeSm {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+.sizeLg {
+  padding: 15px 30px;
+  font-size: 1.12rem;
+}
+
+.sizeIcon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+/* Typography option */
+.fontClean {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.fullWidth {
+  width: 100%;
+}

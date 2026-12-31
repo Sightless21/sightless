@@ -1,0 +1,48 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border: 2.5px solid var(--b-border, var(--black));
+  background: var(--b-bg, var(--blue));
+  color: var(--b-fg, var(--white));
+  font-family: var(--font-hatty);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: skewX(-10deg) rotate(-1deg);
+  box-shadow: 3px 3px 0 var(--b-shadow, var(--black));
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: skewX(10deg);
+}
+
+.variantBlue {
+  --b-bg: var(--blue);
+  --b-fg: var(--white);
+  --b-border: var(--black);
+  --b-shadow: var(--black);
+}
+
+.variantPaper {
+  --b-bg: var(--paper);
+  --b-fg: var(--black);
+  --b-border: var(--black);
+  --b-shadow: var(--blue);
+}
+
+.variantInk {
+  --b-bg: var(--black);
+  --b-fg: var(--paper);
+  --b-border: var(--paper);
+  --b-shadow: var(--blue);
+}
+
+.fontClean {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}

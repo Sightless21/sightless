@@ -1,0 +1,49 @@
+.ribbon {
+  overflow: hidden;
+  padding: 12px 0;
+  background: var(--paper);
+  color: var(--black);
+  border-block: 4px solid var(--black);
+  box-shadow: 0 8px 0 var(--blue);
+  transform: rotate(-1.5deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: ribbonScroll 26s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-menu);
+  font-size: 1.12rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.star {
+  color: var(--blue);
+}
+
+@keyframes ribbonScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

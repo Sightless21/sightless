@@ -1,0 +1,42 @@
+.chip {
+  padding: 8px 18px;
+  background: var(--black);
+  color: var(--paper);
+  border: 3px solid var(--paper);
+  font-family: var(--font-hatty);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skewX(-12deg);
+  box-shadow: 4px 4px 0 var(--black);
+  transition: transform 0.12s, background-color 0.12s, color 0.12s;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: skewX(12deg);
+}
+
+.chip:hover {
+  background: var(--paper);
+  color: var(--black);
+  border-color: var(--black);
+  transform: skewX(-12deg) translateY(-2px);
+}
+
+.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--black);
+  box-shadow: 5px 5px 0 var(--paper);
+}
+
+.fontClean {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}

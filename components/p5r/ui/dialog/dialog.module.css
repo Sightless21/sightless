@@ -1,0 +1,59 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  padding: 20px;
+  background: rgba(10, 12, 20, 0.86);
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+}
+
+.content {
+  position: relative;
+  width: min(740px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--paper);
+  color: var(--black);
+  border: 5px solid var(--black);
+  box-shadow: 12px 12px 0 var(--blue);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--blue);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
