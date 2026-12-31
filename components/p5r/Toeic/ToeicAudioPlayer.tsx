@@ -21,6 +21,8 @@ export function ToeicAudioPlayer({
   autoPlayNonce,
   jumpToTime,
   jumpNonce,
+  playbackRate,
+  onPlaybackRateChange,
   onPrev,
   onNext,
   hasPrev = true,
@@ -34,6 +36,8 @@ export function ToeicAudioPlayer({
   autoPlayNonce?: number;
   jumpToTime?: number;
   jumpNonce?: number;
+  playbackRate?: number;
+  onPlaybackRateChange?: (rate: number) => void;
   onPrev?: () => void;
   onNext?: () => void;
   hasPrev?: boolean;
@@ -45,7 +49,8 @@ export function ToeicAudioPlayer({
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(initialDuration ?? 0);
-  const [rate, setRate] = useState(1);
+  const [internalRate, setInternalRate] = useState(1);
+  const rate = playbackRate ?? internalRate;
 
   useEffect(() => {
     const el = audioRef.current;
@@ -106,7 +111,11 @@ export function ToeicAudioPlayer({
   }
 
   function handleSpeed(nextRate: number) {
-    setRate(nextRate);
+    if (onPlaybackRateChange) {
+      onPlaybackRateChange(nextRate);
+    } else {
+      setInternalRate(nextRate);
+    }
     if (audioRef.current) {
       audioRef.current.playbackRate = nextRate;
     }

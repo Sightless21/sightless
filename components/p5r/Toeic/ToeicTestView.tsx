@@ -1,12 +1,28 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Headphones, RotateCcw, Volume2 } from "lucide-react";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  Eye,
+  EyeOff,
+  Flag,
+  RotateCcw,
+  Settings,
+  Volume2,
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   P5RBadge,
   P5RButton,
   P5RCard,
   P5RChip,
+  P5RDialog,
+  P5RDialogBody,
+  P5RDialogDescription,
+  P5RDialogFooter,
+  P5RDialogHeader,
+  P5RDialogTitle,
   P5RPageBanner,
   P5RPageBannerAccent,
   P5RPageBannerDescription,
@@ -24,51 +40,161 @@ function audioUrl(prefix: string, rel: string) {
   return `${prefix.replace(/\/+$/, "")}/${rel.replace(/^\/+/, "")}`;
 }
 
+function formatTimer(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+type TestMode = "practice" | "exam" | "review";
+
+type ToeicPrefs = {
+  mode: TestMode;
+  showThai: boolean;
+  hideChoices: boolean;
+  quickNext: boolean;
+  autoNext: boolean;
+  fullPartOpen: boolean;
+  keyboardShortcuts: boolean;
+  showTimer: boolean;
+  playbackRate: number;
+};
+
+const DEFAULT_PREFS: ToeicPrefs = {
+  mode: "practice",
+  showThai: true,
+  hideChoices: false,
+  quickNext: false,
+  autoNext: false,
+  fullPartOpen: false,
+  keyboardShortcuts: true,
+  showTimer: true,
+  playbackRate: 1,
+};
+
+const PREFS_KEY = "sightless-toeic-prefs-v2";
+const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
+
 export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
   const { summary, data } = loaded;
   const storageKey = `sightless-toeic-${summary.id}`;
+  const flagsKey = `sightless-toeic-flags-${summary.id}`;
+  const advanceTimerRef = useRef<number | null>(null);
 
   const [partNum, setPartNum] = useState<number>(data.parts[0]?.part ?? 1);
   const [groupIndex, setGroupIndex] = useState<number>(0);
   const [passageMode, setPassageMode] = useState<"fullSet" | "passage">("fullSet");
-  const [studyMode, setStudyMode] = useState<"practice" | "review">("practice");
-  const [showThai, setShowThai] = useState<boolean>(true);
-  const [hideChoices, setHideChoices] = useState<boolean>(false);
-  const [autoNext, setAutoNext] = useState<boolean>(false);
+  const [prefs, setPrefs] = useState<ToeicPrefs>(DEFAULT_PREFS);
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [showScript, setShowScript] = useState<boolean>(false);
-  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
+  // Explicit per-question override (undefined = follow current mode default)
+  const [keyOverrides, setKeyOverrides] = useState<Record<number, boolean>>({});
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [flags, setFlags] = useState<Record<number, boolean>>({});
+  const [navFilter, setNavFilter] = useState<"all" | "flagged" | "wrong">("all");
   const [jumpInput, setJumpInput] = useState<string>("");
-  const [fullPartOpen, setFullPartOpen] = useState<boolean>(false);
   const [jumpToTime, setJumpToTime] = useState<number>(0);
   const [jumpNonce, setJumpNonce] = useState<number>(0);
   const [autoPlayNonce, setAutoPlayNonce] = useState<number>(0);
+  const [elapsedSec, setElapsedSec] = useState<number>(0);
 
   useEffect(() => {
     let cancelled = false;
     try {
-      const saved = window.localStorage.getItem(storageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Record<number, string>;
-        if (parsed && typeof parsed === "object") {
-          queueMicrotask(() => {
-            if (!cancelled) setAnswers(parsed);
-          });
+      const savedAns = window.localStorage.getItem(storageKey);
+      const savedFlags = window.localStorage.getItem(flagsKey);
+      const savedPrefs = window.localStorage.getItem(PREFS_KEY);
+      queueMicrotask(() => {
+        if (cancelled) return;
+        if (savedAns) {
+          const parsed = JSON.parse(savedAns) as Record<number, string>;
+          if (parsed && typeof parsed === "object") setAnswers(parsed);
         }
-      }
+        if (savedFlags) {
+          const parsed = JSON.parse(savedFlags) as Record<number, boolean>;
+          if (parsed && typeof parsed === "object") setFlags(parsed);
+        }
+        if (savedPrefs) {
+          const parsedPrefs = JSON.parse(savedPrefs) as Partial<ToeicPrefs>;
+          if (parsedPrefs && typeof parsedPrefs === "object") {
+            setPrefs((prev) => ({ ...prev, ...parsedPrefs }));
+          }
+        }
+      });
     } catch {
       // ignore storage errors
     }
     return () => {
       cancelled = true;
+      if (advanceTimerRef.current) window.clearTimeout(advanceTimerRef.current);
     };
-  }, [storageKey]);
+  }, [storageKey, flagsKey]);
 
-  function saveAnswer(qNum: number, choice: string) {
-    setAnswers((prev) => {
-      const next = { ...prev, [qNum]: choice };
+  useEffect(() => {
+    if (!prefs.showTimer) return;
+    const id = window.setInterval(() => setElapsedSec((s) => s + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [prefs.showTimer]);
+
+  const persistPrefs = useCallback((next: ToeicPrefs) => {
+    setPrefs(next);
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  function updatePref<K extends keyof ToeicPrefs>(key: K, value: ToeicPrefs[K]) {
+    persistPrefs({ ...prefs, [key]: value });
+  }
+
+  function applyModePreset(mode: TestMode) {
+    // Clear per-question overrides so every question follows the chosen mode immediately
+    setKeyOverrides({});
+    setShowScript(mode === "review");
+    if (mode === "exam") {
+      persistPrefs({
+        ...prefs,
+        mode: "exam",
+        hideChoices: true,
+        autoNext: true,
+        quickNext: true,
+        showThai: false,
+        showTimer: true,
+      });
+    } else if (mode === "review") {
+      persistPrefs({
+        ...prefs,
+        mode: "review",
+        hideChoices: false,
+        autoNext: false,
+        quickNext: false,
+        showThai: true,
+      });
+    } else {
+      persistPrefs({
+        ...prefs,
+        mode: "practice",
+        hideChoices: false,
+        autoNext: false,
+        showThai: true,
+      });
+    }
+  }
+
+  function toggleQuestionKey(qNum: number) {
+    setKeyOverrides((prev) => {
+      const currentlyRevealed = prev[qNum] ?? prefs.mode === "review";
+      return { ...prev, [qNum]: !currentlyRevealed };
+    });
+  }
+
+  function toggleFlag(qNum: number) {
+    setFlags((prev) => {
+      const next = { ...prev, [qNum]: !prev[qNum] };
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(next));
+        window.localStorage.setItem(flagsKey, JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -78,9 +204,12 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
 
   function resetAll() {
     setAnswers({});
-    setRevealed({});
+    setKeyOverrides({});
+    setFlags({});
+    setElapsedSec(0);
     try {
       window.localStorage.removeItem(storageKey);
+      window.localStorage.removeItem(flagsKey);
     } catch {
       // ignore
     }
@@ -107,6 +236,91 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
     (sum, item) => sum + (answers[item.number] === item.answer ? 1 : 0),
     0,
   );
+  const flaggedCount = Object.values(flags).filter(Boolean).length;
+
+  const currentPartIdx = data.parts.findIndex((p) => p.part === activePart?.part);
+  const hasPrevGroup = Boolean(activePart && (groupIndex > 0 || currentPartIdx > 0));
+  const hasNextGroup = Boolean(
+    activePart &&
+      (groupIndex < activePart.groups.length - 1 || currentPartIdx < data.parts.length - 1),
+  );
+
+  const moveGroup = useCallback(
+    (delta: number, shouldAutoPlay = false) => {
+      if (!activePart) return;
+      const nextIdx = groupIndex + delta;
+      if (nextIdx >= 0 && nextIdx < activePart.groups.length) {
+        setGroupIndex(nextIdx);
+        if (shouldAutoPlay) setAutoPlayNonce((n) => n + 1);
+        return;
+      }
+      const pIdx = data.parts.findIndex((p) => p.part === activePart.part);
+      const nextPart = data.parts[pIdx + delta];
+      if (nextPart) {
+        setPartNum(nextPart.part);
+        setGroupIndex(delta > 0 ? 0 : nextPart.groups.length - 1);
+        if (shouldAutoPlay) setAutoPlayNonce((n) => n + 1);
+      }
+    },
+    [activePart, data.parts, groupIndex],
+  );
+
+  const saveAnswer = useCallback(
+    (qNum: number, choice: string) => {
+      const nextAnswers = { ...answers, [qNum]: choice };
+      setAnswers(nextAnswers);
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(nextAnswers));
+      } catch {
+        // ignore
+      }
+
+      if (prefs.quickNext && prefs.mode !== "review" && hasNextGroup && activeGroup) {
+        const groupComplete = activeGroup.questions.every((q) => Boolean(nextAnswers[q.number]));
+        if (groupComplete) {
+          if (advanceTimerRef.current) window.clearTimeout(advanceTimerRef.current);
+          advanceTimerRef.current = window.setTimeout(() => {
+            moveGroup(1, true);
+          }, 220);
+        }
+      }
+    },
+    [activeGroup, answers, hasNextGroup, moveGroup, prefs.mode, prefs.quickNext, storageKey],
+  );
+
+  // Keyboard shortcuts for effortless listening practice
+  useEffect(() => {
+    if (!prefs.keyboardShortcuts || settingsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (hasNextGroup) moveGroup(1, true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (hasPrevGroup) moveGroup(-1, true);
+      } else if (e.key.toLowerCase() === "h" && activeGroup?.questions.length === 1) {
+        toggleQuestionKey(activeGroup.questions[0].number);
+      } else if (e.key.toLowerCase() === "f" && activeGroup?.questions.length === 1) {
+        toggleFlag(activeGroup.questions[0].number);
+      } else if (
+        ["a", "b", "c", "d"].includes(e.key.toLowerCase()) &&
+        activeGroup?.questions.length === 1
+      ) {
+        const q = activeGroup.questions[0];
+        const k = e.key.toUpperCase();
+        const validKeys = Object.keys(q.choicesEn ?? q.choicesTh ?? {});
+        if (validKeys.includes(k)) {
+          saveAnswer(q.number, k);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   function goToQuestion(num: number) {
     const target = allQuestionsFlat.find((item) => item.number === num);
@@ -122,30 +336,6 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
     if (Number.isInteger(num)) {
       goToQuestion(num);
       setJumpInput("");
-    }
-  }
-
-  const currentPartIdx = data.parts.findIndex((p) => p.part === activePart?.part);
-  const hasPrevGroup = Boolean(activePart && (groupIndex > 0 || currentPartIdx > 0));
-  const hasNextGroup = Boolean(
-    activePart &&
-      (groupIndex < activePart.groups.length - 1 || currentPartIdx < data.parts.length - 1),
-  );
-
-  function moveGroup(delta: number, shouldAutoPlay = false) {
-    if (!activePart) return;
-    const nextIdx = groupIndex + delta;
-    if (nextIdx >= 0 && nextIdx < activePart.groups.length) {
-      setGroupIndex(nextIdx);
-      if (shouldAutoPlay) setAutoPlayNonce((n) => n + 1);
-      return;
-    }
-    const pIdx = data.parts.findIndex((p) => p.part === activePart.part);
-    const nextPart = data.parts[pIdx + delta];
-    if (nextPart) {
-      setPartNum(nextPart.part);
-      setGroupIndex(delta > 0 ? 0 : nextPart.groups.length - 1);
-      if (shouldAutoPlay) setAutoPlayNonce((n) => n + 1);
     }
   }
 
@@ -172,7 +362,16 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         <div className={styles.scoreBox}>
           <span>SCORE: {totalCorrect}/{summary.totalQuestions}</span>
           <span>•</span>
-          <span>ANSWERED: {totalAnswered}</span>
+          <span>DONE: {totalAnswered}</span>
+          {prefs.showTimer ? (
+            <>
+              <span>•</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                <Clock size={12} />
+                {formatTimer(elapsedSec)}
+              </span>
+            </>
+          ) : null}
         </div>
       </div>
 
@@ -189,7 +388,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         </P5RPageBannerDescription>
       </P5RPageBanner>
 
-      {/* Main Toolbar */}
+      {/* Toolbar: Parts + Quick Mode Switch + Q# Jump + Settings */}
       <div className={styles.toolbar}>
         <div className={styles.toolbarGroup} role="tablist" aria-label="TOEIC parts">
           {data.parts.map((p) => (
@@ -208,6 +407,19 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         </div>
 
         <div className={styles.toolbarGroup}>
+          <div className={styles.modeTabs} role="group" aria-label="Study mode">
+            {(["practice", "exam", "review"] as TestMode[]).map((m) => (
+              <P5RChip
+                key={m}
+                font="clean"
+                active={prefs.mode === m}
+                onClick={() => applyModePreset(m)}
+              >
+                {m === "practice" ? "Practice" : m === "exam" ? "Exam" : "Review"}
+              </P5RChip>
+            ))}
+          </div>
+
           <form onSubmit={handleJumpSubmit} className={styles.jumpForm}>
             <input
               type="number"
@@ -224,39 +436,15 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
             </P5RButton>
           </form>
 
-          <P5RChip
+          <P5RButton
+            variant="paper"
+            size="sm"
             font="clean"
-            active={studyMode === "review"}
-            onClick={() => setStudyMode((m) => (m === "practice" ? "review" : "practice"))}
+            onClick={() => setSettingsOpen(true)}
+            aria-label="Open test settings"
           >
-            {studyMode === "review" ? <Eye size={13} /> : <EyeOff size={13} />}
-            {studyMode === "review" ? "Key Shown" : "Practice Mode"}
-          </P5RChip>
-
-          <P5RChip
-            font="clean"
-            active={hideChoices}
-            onClick={() => setHideChoices((v) => !v)}
-          >
-            <Headphones size={13} />
-            {hideChoices ? "Audio Only ON" : "Hide Choices"}
-          </P5RChip>
-
-          <P5RChip
-            font="clean"
-            active={autoNext}
-            onClick={() => setAutoNext((v) => !v)}
-          >
-            Auto Next {autoNext ? "ON" : "OFF"}
-          </P5RChip>
-
-          <P5RChip font="clean" active={showThai} onClick={() => setShowThai((v) => !v)}>
-            TH {showThai ? "ON" : "OFF"}
-          </P5RChip>
-
-          <P5RButton variant="ghost" size="sm" font="clean" onClick={resetAll} aria-label="Reset progress">
-            <RotateCcw size={13} />
-            Reset
+            <Settings size={14} />
+            Settings
           </P5RButton>
         </div>
       </div>
@@ -266,63 +454,90 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         <aside className={styles.sidebar}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <h2 className={styles.sideTitle}>Part {activePart?.part} Navigator</h2>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", color: "var(--blue-hover)" }}>
+              {prefs.mode.toUpperCase()}
+            </span>
+          </div>
+
+          <div className={styles.navFilterRow}>
             <button
               type="button"
-              onClick={() => setFullPartOpen((v) => !v)}
-              style={{
-                background: "none",
-                border: 0,
-                color: "var(--blue-hover)",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                cursor: "pointer",
-                textDecoration: "underline",
-              }}
+              className={cn(styles.navFilterBtn, navFilter === "all" && styles.navFilterBtnActive)}
+              onClick={() => setNavFilter("all")}
             >
-              {fullPartOpen ? "Hide Full" : "Full Audio"}
+              All
+            </button>
+            <button
+              type="button"
+              className={cn(styles.navFilterBtn, navFilter === "flagged" && styles.navFilterBtnActive)}
+              onClick={() => setNavFilter("flagged")}
+            >
+              Flag ({flaggedCount})
+            </button>
+            <button
+              type="button"
+              className={cn(styles.navFilterBtn, navFilter === "wrong" && styles.navFilterBtnActive)}
+              onClick={() => setNavFilter("wrong")}
+            >
+              Wrong
             </button>
           </div>
 
           <div className={styles.qGrid}>
             {activePart?.groups.flatMap((g, gIdx) =>
-              g.questions.map((q) => {
-                const isCurrent = gIdx === groupIndex;
-                const userAns = answers[q.number];
-                const isShown = studyMode === "review" || revealed[q.number];
-                const stateCls =
-                  isShown && userAns
-                    ? userAns === q.answer
-                      ? styles.qBtnCorrect
-                      : styles.qBtnWrong
-                    : userAns
-                      ? styles.qBtnAnswered
-                      : "";
-                return (
-                  <button
-                    key={q.number}
-                    type="button"
-                    className={cn(styles.qBtn, stateCls, isCurrent && styles.qBtnActive)}
-                    onClick={() => {
-                      setGroupIndex(gIdx);
-                      setAutoPlayNonce((n) => n + 1);
-                    }}
-                  >
-                    {q.number}
-                  </button>
-                );
-              }),
+              g.questions
+                .filter((q) => {
+                  if (navFilter === "flagged") return Boolean(flags[q.number]);
+                  if (navFilter === "wrong") {
+                    const userAns = answers[q.number];
+                    return Boolean(userAns && userAns !== q.answer);
+                  }
+                  return true;
+                })
+                .map((q) => {
+                  const isCurrent = gIdx === groupIndex;
+                  const userAns = answers[q.number];
+                  const isShown = keyOverrides[q.number] ?? prefs.mode === "review";
+                  const stateCls =
+                    isShown && userAns
+                      ? userAns === q.answer
+                        ? styles.qBtnCorrect
+                        : styles.qBtnWrong
+                      : userAns
+                        ? styles.qBtnAnswered
+                        : "";
+                  return (
+                    <button
+                      key={q.number}
+                      type="button"
+                      className={cn(
+                        styles.qBtn,
+                        stateCls,
+                        flags[q.number] && styles.qBtnFlagged,
+                        isCurrent && styles.qBtnActive,
+                      )}
+                      onClick={() => {
+                        setGroupIndex(gIdx);
+                        setAutoPlayNonce((n) => n + 1);
+                      }}
+                    >
+                      {q.number}
+                    </button>
+                  );
+                }),
             )}
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, fontFamily: "var(--font-mono)", fontSize: "0.66rem", color: "var(--text-dim)" }}>
-            <span>Click any number to jump straight to that audio clip.</span>
-          </div>
+          {prefs.keyboardShortcuts ? (
+            <div className={styles.shortcutHint}>
+              <strong>Keys:</strong> A–D answer · ←/→ prev/next · H key · F flag
+            </div>
+          ) : null}
         </aside>
 
         {/* Main Stage */}
         <section className={styles.stage}>
-          {fullPartOpen && activePart?.fullAudio ? (
+          {prefs.fullPartOpen && activePart?.fullAudio ? (
             <div className={styles.fullPartPanel}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                 <span className={styles.sideTitle}>
@@ -346,11 +561,15 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                 label={`PART ${activePart.part} // FULL TRACK`}
                 jumpToTime={jumpToTime}
                 jumpNonce={jumpNonce}
+                playbackRate={prefs.playbackRate}
+                onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
               />
               {activePart.directionsAudio ? (
                 <ToeicAudioPlayer
                   src={audioUrl(summary.audioPrefix, activePart.directionsAudio)}
                   label={`PART ${activePart.part} // DIRECTIONS`}
+                  playbackRate={prefs.playbackRate}
+                  onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
                 />
               ) : null}
             </div>
@@ -394,17 +613,17 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                 {/* Part 3 & 4 Script toggle */}
                 {activeGroup.script && activeGroup.script.length > 0 ? (
                   <div>
-                    <div style={{ marginBottom: showScript || studyMode === "review" ? 10 : 0 }}>
+                    <div style={{ marginBottom: showScript ? 10 : 0 }}>
                       <P5RChip
                         font="clean"
-                        active={showScript || studyMode === "review"}
+                        active={showScript}
                         onClick={() => setShowScript((v) => !v)}
                       >
-                        {showScript || studyMode === "review" ? "Hide Transcript" : "Show Transcript"}
+                        {showScript ? "Hide Transcript" : "Show Transcript"}
                       </P5RChip>
                     </div>
 
-                    {showScript || studyMode === "review" ? (
+                    {showScript ? (
                       <div className={styles.scriptBox}>
                         {activeGroup.script.map((line, idx) => (
                           <p key={idx} className={styles.scriptLine}>
@@ -422,9 +641,10 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
               {activeGroup.questions.map((q) => {
                 const keys = Object.keys(q.choicesEn ?? q.choicesTh ?? {});
                 const userAns = answers[q.number];
-                const isRevealed = studyMode === "review" || Boolean(revealed[q.number]);
-                const isBlind = hideChoices && !isRevealed;
+                const isRevealed = keyOverrides[q.number] ?? prefs.mode === "review";
+                const isBlind = prefs.hideChoices && !isRevealed;
                 const hasGroupAudio = Boolean(activeGroup.audio?.fullSet);
+                const isFlagged = Boolean(flags[q.number]);
 
                 return (
                   <article key={q.number} className={styles.questionCard}>
@@ -440,25 +660,36 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                         ) : null}
                       </span>
 
-                      <P5RButton
-                        variant={isRevealed ? "paper" : "ink"}
-                        size="sm"
-                        font="clean"
-                        onClick={() =>
-                          setRevealed((prev) => ({ ...prev, [q.number]: !prev[q.number] }))
-                        }
-                      >
-                        {isRevealed ? <EyeOff size={13} /> : <Eye size={13} />}
-                        {isRevealed ? "Hide Key" : "Show Answer"}
-                      </P5RButton>
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                        <button
+                          type="button"
+                          className={cn(styles.flagBtn, isFlagged && styles.flagBtnActive)}
+                          onClick={() => toggleFlag(q.number)}
+                          aria-pressed={isFlagged}
+                        >
+                          <Flag size={13} />
+                          {isFlagged ? "Flagged" : "Flag"}
+                        </button>
+
+                        <P5RButton
+                          variant={isRevealed ? "paper" : "ink"}
+                          size="sm"
+                          font="clean"
+                          onClick={() => toggleQuestionKey(q.number)}
+                        >
+                          {isRevealed ? <EyeOff size={13} /> : <Eye size={13} />}
+                          {isRevealed ? "Hide Key" : "Show Answer"}
+                        </P5RButton>
+                      </div>
                     </div>
 
-                    {/* For Part 3 & 4, provide individual sliced question clip too! */}
                     {hasGroupAudio ? (
                       <ToeicAudioPlayer
                         src={audioUrl(summary.audioPrefix, q.audio.src)}
                         initialDuration={q.audio.duration}
                         label={`Q${String(q.number).padStart(3, "0")} // QUESTION CLIP ONLY`}
+                        playbackRate={prefs.playbackRate}
+                        onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
                       />
                     ) : null}
 
@@ -466,10 +697,10 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                       <p className={styles.blindNote}>
                         Audio-Only Mode — Listen carefully and pick A / B / C{keys.length > 3 ? " / D" : ""}.
                       </p>
-                    ) : q.questionEn || (showThai && q.questionTh) ? (
+                    ) : q.questionEn || (prefs.showThai && q.questionTh) ? (
                       <div>
                         {q.questionEn ? <p className={styles.qPromptEn}>{q.questionEn}</p> : null}
-                        {showThai && q.questionTh ? <p className={styles.qPromptTh}>{q.questionTh}</p> : null}
+                        {prefs.showThai && q.questionTh ? <p className={styles.qPromptTh}>{q.questionTh}</p> : null}
                       </div>
                     ) : (
                       <p className={styles.qPromptTh} style={{ marginTop: 0 }}>
@@ -502,7 +733,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                             {!isBlind ? (
                               <span className={styles.choiceText}>
                                 {en ? <span>{en}</span> : null}
-                                {showThai && th ? (
+                                {prefs.showThai && th ? (
                                   <span className={en ? styles.choiceSub : undefined}>{th}</span>
                                 ) : null}
                               </span>
@@ -528,7 +759,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                           <p style={{ margin: 0, color: "#425070" }}>
                             Correct choice is ({q.answer})
                             {q.choicesEn?.[q.answer] ? `: “${q.choicesEn[q.answer]}”` : ""}
-                            {showThai && q.choicesTh?.[q.answer] ? ` — ${q.choicesTh[q.answer]}` : ""}.
+                            {prefs.showThai && q.choicesTh?.[q.answer] ? ` — ${q.choicesTh[q.answer]}` : ""}.
                           </p>
                         )}
                       </div>
@@ -573,20 +804,220 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                   : activeGroup.audio.fullSet.duration
                 : activeGroup.questions[0].audio.duration
             }
-            label={`NOW PLAYING // PART ${activePart?.part} • ${activeGroup.id}${autoNext ? " • AUTO NEXT" : ""}`}
+            label={`NOW PLAYING // PART ${activePart?.part} • ${activeGroup.id}${prefs.autoNext ? " • AUTO NEXT" : ""}`}
             autoPlayNonce={autoPlayNonce}
+            playbackRate={prefs.playbackRate}
+            onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
             hasPrev={hasPrevGroup}
             hasNext={hasNextGroup}
             onPrev={() => moveGroup(-1, true)}
             onNext={() => moveGroup(1, true)}
             onTrackEnded={() => {
-              if (autoNext && hasNextGroup) {
+              if (prefs.autoNext && hasNextGroup) {
                 moveGroup(1, true);
               }
             }}
           />
         </div>
       ) : null}
+
+      {/* Consolidated Test Settings Dialog */}
+      <P5RDialog open={settingsOpen} onOpenChange={setSettingsOpen}>
+        <P5RDialogHeader>
+          <div>
+            <P5RBadge variant="blue" font="clean">
+              TEST SETTINGS
+            </P5RBadge>
+            <P5RDialogTitle>Customize Experience</P5RDialogTitle>
+            <P5RDialogDescription>
+              Pick a quick mode preset or fine-tune individual toggles. Saved automatically.
+            </P5RDialogDescription>
+          </div>
+        </P5RDialogHeader>
+
+        <P5RDialogBody>
+          <div className={styles.presetRow}>
+            <button
+              type="button"
+              className={cn(styles.presetBtn, prefs.mode === "practice" && styles.presetBtnActive)}
+              onClick={() => applyModePreset("practice")}
+            >
+              <span>Practice</span>
+              <span className={styles.presetSub}>Flexible study</span>
+            </button>
+            <button
+              type="button"
+              className={cn(styles.presetBtn, prefs.mode === "exam" && styles.presetBtnActive)}
+              onClick={() => applyModePreset("exam")}
+            >
+              <span>Real Exam</span>
+              <span className={styles.presetSub}>Audio-only + auto</span>
+            </button>
+            <button
+              type="button"
+              className={cn(styles.presetBtn, prefs.mode === "review" && styles.presetBtnActive)}
+              onClick={() => applyModePreset("review")}
+            >
+              <span>Review Key</span>
+              <span className={styles.presetSub}>Show answers</span>
+            </button>
+          </div>
+
+          <div className={styles.settingsList}>
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Quick Next on Answer</span>
+                <span className={styles.settingDesc}>
+                  Jump to the next question/set right after answering (in Practice or Exam mode).
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.quickNext && styles.settingToggleOn)}
+                onClick={() => updatePref("quickNext", !prefs.quickNext)}
+              >
+                <span>{prefs.quickNext ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Audio-Only Mode (Hide Choices)</span>
+                <span className={styles.settingDesc}>
+                  Hide prompts and choice text until revealed for authentic listening drills.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.hideChoices && styles.settingToggleOn)}
+                onClick={() => updatePref("hideChoices", !prefs.hideChoices)}
+              >
+                <span>{prefs.hideChoices ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Auto Next Track</span>
+                <span className={styles.settingDesc}>
+                  Automatically play the next clip when the current audio track finishes.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.autoNext && styles.settingToggleOn)}
+                onClick={() => updatePref("autoNext", !prefs.autoNext)}
+              >
+                <span>{prefs.autoNext ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Default Playback Speed</span>
+                <span className={styles.settingDesc}>
+                  Shared speed applied across the player deck and full-part tracks.
+                </span>
+              </div>
+              <div className={styles.speedRow}>
+                {SPEED_OPTIONS.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={cn(styles.speedPick, prefs.playbackRate === s && styles.speedPickActive)}
+                    onClick={() => updatePref("playbackRate", s)}
+                  >
+                    {s}x
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Show Thai Translations</span>
+                <span className={styles.settingDesc}>
+                  Show Thai prompts and choice translations alongside English.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.showThai && styles.settingToggleOn)}
+                onClick={() => updatePref("showThai", !prefs.showThai)}
+              >
+                <span>{prefs.showThai ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Keyboard Shortcuts</span>
+                <span className={styles.settingDesc}>
+                  Use A–D to answer, ←/→ to skip tracks, H to toggle key, and F to flag.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.keyboardShortcuts && styles.settingToggleOn)}
+                onClick={() => updatePref("keyboardShortcuts", !prefs.keyboardShortcuts)}
+              >
+                <span>{prefs.keyboardShortcuts ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Elapsed Timer</span>
+                <span className={styles.settingDesc}>
+                  Display the session timer in the top score bar.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.showTimer && styles.settingToggleOn)}
+                onClick={() => updatePref("showTimer", !prefs.showTimer)}
+              >
+                <span>{prefs.showTimer ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Full Part Audio Panel</span>
+                <span className={styles.settingDesc}>
+                  Show the full-length Part track with timestamp jump buttons above each set.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.fullPartOpen && styles.settingToggleOn)}
+                onClick={() => updatePref("fullPartOpen", !prefs.fullPartOpen)}
+              >
+                <span>{prefs.fullPartOpen ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+          </div>
+        </P5RDialogBody>
+
+        <P5RDialogFooter style={{ justifyContent: "space-between" }}>
+          <P5RButton
+            variant="ink"
+            size="sm"
+            font="clean"
+            onClick={() => {
+              resetAll();
+              setSettingsOpen(false);
+            }}
+          >
+            <RotateCcw size={14} />
+            Reset Progress
+          </P5RButton>
+
+          <P5RButton variant="blue" size="sm" font="clean" onClick={() => setSettingsOpen(false)}>
+            Done
+          </P5RButton>
+        </P5RDialogFooter>
+      </P5RDialog>
     </div>
   );
 }

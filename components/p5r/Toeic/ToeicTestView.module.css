@@ -359,6 +359,187 @@
   }
 }
 
+.modeTabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.navFilterRow {
+  display: flex;
+  gap: 4px;
+}
+
+.navFilterBtn {
+  flex: 1;
+  padding: 5px 6px;
+  background: var(--black-2);
+  color: var(--text-muted);
+  border: 1.5px solid rgba(242, 241, 232, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.navFilterBtnActive {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--paper);
+}
+
+.qBtnFlagged {
+  box-shadow: inset 0 -4px 0 #facc15;
+}
+
+.flagBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.flagBtnActive {
+  background: #dbe6ff;
+  color: var(--blue-deep);
+  border-color: var(--blue);
+  box-shadow: 2px 2px 0 var(--blue);
+}
+
+.shortcutHint {
+  padding: 8px 10px;
+  background: var(--black-2);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ice);
+  line-height: 1.5;
+}
+
+.presetRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.presetBtn {
+  padding: 10px 8px;
+  background: var(--white);
+  color: var(--black);
+  border: 2.5px solid var(--black);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.presetBtnActive {
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.presetSub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.speedRow {
+  display: flex;
+  gap: 6px;
+}
+
+.speedPick {
+  padding: 6px 10px;
+  background: var(--black);
+  color: var(--paper);
+  border: 2px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speedPickActive {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.settingsList {
+  display: grid;
+  gap: 10px;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--white);
+  color: var(--black);
+  border: 2.5px solid var(--black);
+  box-shadow: 4px 4px 0 var(--blue);
+}
+
+.settingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settingName {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.settingDesc {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: #36415c;
+}
+
+.settingToggle {
+  flex-shrink: 0;
+  min-width: 68px;
+  padding: 7px 12px;
+  background: var(--black);
+  color: var(--paper);
+  border: 2.5px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transform: skewX(-8deg);
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.settingToggleOn {
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.settingToggle > span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+
 .explanationBox {
   padding: 14px 16px;
   background: #e6eeff;
