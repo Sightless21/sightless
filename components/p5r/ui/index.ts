@@ -41,6 +41,13 @@ export { P5RDialogueBox, type P5RDialogueBoxProps } from "./dialogue-box/dialogu
 export { P5RField, P5RInput, P5RLabel, P5RSelect, P5RTextarea } from "./field/field";
 
 export {
+  P5RKbd,
+  P5RKbdGroup,
+  p5rKbdVariants,
+  type P5RKbdProps,
+} from "./kbd/kbd";
+
+export {
   P5RPageBanner,
   P5RPageBannerAccent,
   P5RPageBannerDescription,

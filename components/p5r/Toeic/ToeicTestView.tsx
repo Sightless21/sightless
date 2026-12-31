@@ -23,6 +23,8 @@ import {
   P5RDialogFooter,
   P5RDialogHeader,
   P5RDialogTitle,
+  P5RKbd,
+  P5RKbdGroup,
   P5RPageBanner,
   P5RPageBannerAccent,
   P5RPageBannerDescription,
@@ -306,16 +308,6 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         toggleQuestionKey(activeGroup.questions[0].number);
       } else if (e.key.toLowerCase() === "f" && activeGroup?.questions.length === 1) {
         toggleFlag(activeGroup.questions[0].number);
-      } else if (
-        ["a", "b", "c", "d"].includes(e.key.toLowerCase()) &&
-        activeGroup?.questions.length === 1
-      ) {
-        const q = activeGroup.questions[0];
-        const k = e.key.toUpperCase();
-        const validKeys = Object.keys(q.choicesEn ?? q.choicesTh ?? {});
-        if (validKeys.includes(k)) {
-          saveAnswer(q.number, k);
-        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -530,7 +522,34 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
 
           {prefs.keyboardShortcuts ? (
             <div className={styles.shortcutHint}>
-              <strong>Keys:</strong> A–D answer · ←/→ prev/next · H key · F flag
+              <div style={{ display: "grid", gap: 6 }}>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                  <span>Play / Pause</span>
+                  <P5RKbd variant="ink" size="sm">Space</P5RKbd>
+                </span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                  <span>Replay / -5s / +5s</span>
+                  <P5RKbdGroup>
+                    <P5RKbd variant="ink" size="sm">R</P5RKbd>
+                    <P5RKbd variant="ink" size="sm">[</P5RKbd>
+                    <P5RKbd variant="ink" size="sm">]</P5RKbd>
+                  </P5RKbdGroup>
+                </span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                  <span>Prev / Next</span>
+                  <P5RKbdGroup>
+                    <P5RKbd variant="ink" size="sm">←</P5RKbd>
+                    <P5RKbd variant="ink" size="sm">→</P5RKbd>
+                  </P5RKbdGroup>
+                </span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                  <span>Key / Flag</span>
+                  <P5RKbdGroup>
+                    <P5RKbd variant="ink" size="sm">H</P5RKbd>
+                    <P5RKbd variant="ink" size="sm">F</P5RKbd>
+                  </P5RKbdGroup>
+                </span>
+              </div>
             </div>
           ) : null}
         </aside>
@@ -806,6 +825,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
             }
             label={`NOW PLAYING // PART ${activePart?.part} • ${activeGroup.id}${prefs.autoNext ? " • AUTO NEXT" : ""}`}
             autoPlayNonce={autoPlayNonce}
+            enableHotkeys={prefs.keyboardShortcuts && !settingsOpen}
             playbackRate={prefs.playbackRate}
             onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
             hasPrev={hasPrevGroup}
@@ -953,7 +973,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
               <div className={styles.settingInfo}>
                 <span className={styles.settingName}>Keyboard Shortcuts</span>
                 <span className={styles.settingDesc}>
-                  Use A–D to answer, ←/→ to skip tracks, H to toggle key, and F to flag.
+                  Use Space play/pause, R replay, [ / ] seek 5s, ←/→ skip tracks, H key, and F flag.
                 </span>
               </div>
               <button

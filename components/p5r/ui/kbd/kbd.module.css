@@ -1,0 +1,63 @@
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  height: 1.55em;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 2px solid var(--k-border, var(--black));
+  background: var(--k-bg, var(--paper));
+  color: var(--k-fg, var(--black));
+  box-shadow: 0 2px 0 var(--k-shadow, var(--black));
+  transform: skewX(-6deg);
+  vertical-align: middle;
+  user-select: none;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  transform: skewX(6deg);
+}
+
+.variantPaper {
+  --k-bg: var(--paper);
+  --k-fg: var(--black);
+  --k-border: var(--black);
+  --k-shadow: var(--black);
+}
+
+.variantBlue {
+  --k-bg: var(--blue);
+  --k-fg: var(--white);
+  --k-border: var(--black);
+  --k-shadow: var(--paper);
+}
+
+.variantInk {
+  --k-bg: var(--black);
+  --k-fg: var(--ice);
+  --k-border: var(--paper);
+  --k-shadow: var(--blue);
+}
+
+.sizeSm {
+  min-width: 1.35em;
+  height: 1.4em;
+  padding: 0 4px;
+  font-size: 0.62rem;
+  border-width: 1.5px;
+}
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}

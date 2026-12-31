@@ -28,6 +28,7 @@ export function ToeicAudioPlayer({
   hasPrev = true,
   hasNext = true,
   onTrackEnded,
+  enableHotkeys = false,
   className,
 }: {
   src: string;
@@ -43,6 +44,7 @@ export function ToeicAudioPlayer({
   hasPrev?: boolean;
   hasNext?: boolean;
   onTrackEnded?: () => void;
+  enableHotkeys?: boolean;
   className?: string;
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -120,6 +122,45 @@ export function ToeicAudioPlayer({
       audioRef.current.playbackRate = nextRate;
     }
   }
+
+  useEffect(() => {
+    if (!enableHotkeys) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const el = audioRef.current;
+      if (!el) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (el.paused) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      } else if (e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        el.currentTime = 0;
+        setCurrentTime(0);
+        el.play().catch(() => {});
+      } else if (e.key.toLowerCase() === "j" || e.key === "[") {
+        e.preventDefault();
+        const next = Math.max(0, el.currentTime - 5);
+        el.currentTime = next;
+        setCurrentTime(next);
+      } else if (e.key.toLowerCase() === "l" || e.key === "]") {
+        e.preventDefault();
+        const next = Math.min(el.duration || duration || 0, el.currentTime + 5);
+        el.currentTime = next;
+        setCurrentTime(next);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [duration, enableHotkeys]);
 
   return (
     <div className={cn(styles.player, className)}>
