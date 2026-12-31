@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Eye, EyeOff, RotateCcw, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Headphones, RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   P5RBadge,
@@ -33,6 +33,8 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
   const [passageMode, setPassageMode] = useState<"fullSet" | "passage">("fullSet");
   const [studyMode, setStudyMode] = useState<"practice" | "review">("practice");
   const [showThai, setShowThai] = useState<boolean>(true);
+  const [hideChoices, setHideChoices] = useState<boolean>(false);
+  const [autoNext, setAutoNext] = useState<boolean>(false);
   const [showScript, setShowScript] = useState<boolean>(false);
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -123,11 +125,19 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
     }
   }
 
-  function moveGroup(delta: number) {
+  const currentPartIdx = data.parts.findIndex((p) => p.part === activePart?.part);
+  const hasPrevGroup = Boolean(activePart && (groupIndex > 0 || currentPartIdx > 0));
+  const hasNextGroup = Boolean(
+    activePart &&
+      (groupIndex < activePart.groups.length - 1 || currentPartIdx < data.parts.length - 1),
+  );
+
+  function moveGroup(delta: number, shouldAutoPlay = false) {
     if (!activePart) return;
     const nextIdx = groupIndex + delta;
     if (nextIdx >= 0 && nextIdx < activePart.groups.length) {
       setGroupIndex(nextIdx);
+      if (shouldAutoPlay) setAutoPlayNonce((n) => n + 1);
       return;
     }
     const pIdx = data.parts.findIndex((p) => p.part === activePart.part);
@@ -135,6 +145,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
     if (nextPart) {
       setPartNum(nextPart.part);
       setGroupIndex(delta > 0 ? 0 : nextPart.groups.length - 1);
+      if (shouldAutoPlay) setAutoPlayNonce((n) => n + 1);
     }
   }
 
@@ -220,6 +231,23 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
           >
             {studyMode === "review" ? <Eye size={13} /> : <EyeOff size={13} />}
             {studyMode === "review" ? "Key Shown" : "Practice Mode"}
+          </P5RChip>
+
+          <P5RChip
+            font="clean"
+            active={hideChoices}
+            onClick={() => setHideChoices((v) => !v)}
+          >
+            <Headphones size={13} />
+            {hideChoices ? "Audio Only ON" : "Hide Choices"}
+          </P5RChip>
+
+          <P5RChip
+            font="clean"
+            active={autoNext}
+            onClick={() => setAutoNext((v) => !v)}
+          >
+            Auto Next {autoNext ? "ON" : "OFF"}
           </P5RChip>
 
           <P5RChip font="clean" active={showThai} onClick={() => setShowThai((v) => !v)}>
@@ -363,32 +391,6 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                   ) : null}
                 </div>
 
-                {/* Group-level audio (Part 3 & 4) OR single question audio (Part 1 & 2) */}
-                {activeGroup.audio?.fullSet ? (
-                  <ToeicAudioPlayer
-                    src={audioUrl(
-                      summary.audioPrefix,
-                      passageMode === "passage" && activeGroup.audio.passage
-                        ? activeGroup.audio.passage.src
-                        : activeGroup.audio.fullSet.src,
-                    )}
-                    initialDuration={
-                      passageMode === "passage" && activeGroup.audio.passage
-                        ? activeGroup.audio.passage.duration
-                        : activeGroup.audio.fullSet.duration
-                    }
-                    label={`${activeGroup.id} // ${passageMode === "passage" ? "CONVERSATION / TALK" : "FULL SET AUDIO"}`}
-                    autoPlayNonce={autoPlayNonce}
-                  />
-                ) : activeGroup.questions[0] ? (
-                  <ToeicAudioPlayer
-                    src={audioUrl(summary.audioPrefix, activeGroup.questions[0].audio.src)}
-                    initialDuration={activeGroup.questions[0].audio.duration}
-                    label={`Q${String(activeGroup.questions[0].number).padStart(3, "0")} // AUDIO CLIP`}
-                    autoPlayNonce={autoPlayNonce}
-                  />
-                ) : null}
-
                 {/* Part 3 & 4 Script toggle */}
                 {activeGroup.script && activeGroup.script.length > 0 ? (
                   <div>
@@ -421,6 +423,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                 const keys = Object.keys(q.choicesEn ?? q.choicesTh ?? {});
                 const userAns = answers[q.number];
                 const isRevealed = studyMode === "review" || Boolean(revealed[q.number]);
+                const isBlind = hideChoices && !isRevealed;
                 const hasGroupAudio = Boolean(activeGroup.audio?.fullSet);
 
                 return (
@@ -459,7 +462,11 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                       />
                     ) : null}
 
-                    {q.questionEn || (showThai && q.questionTh) ? (
+                    {isBlind ? (
+                      <p className={styles.blindNote}>
+                        Audio-Only Mode — Listen carefully and pick A / B / C{keys.length > 3 ? " / D" : ""}.
+                      </p>
+                    ) : q.questionEn || (showThai && q.questionTh) ? (
                       <div>
                         {q.questionEn ? <p className={styles.qPromptEn}>{q.questionEn}</p> : null}
                         {showThai && q.questionTh ? <p className={styles.qPromptTh}>{q.questionTh}</p> : null}
@@ -470,7 +477,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                       </p>
                     )}
 
-                    <div className={styles.choices}>
+                    <div className={isBlind ? styles.choiceBlindGrid : styles.choices}>
                       {keys.map((k) => {
                         const en = q.choicesEn?.[k];
                         const th = q.choicesTh?.[k];
@@ -484,6 +491,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                             type="button"
                             className={cn(
                               styles.choiceBtn,
+                              isBlind && styles.choiceBlindBtn,
                               selected && !isRevealed && styles.choiceSelected,
                               isRight && styles.choiceCorrect,
                               isWrong && styles.choiceWrong,
@@ -491,12 +499,14 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                             onClick={() => saveAnswer(q.number, k)}
                           >
                             <span className={styles.choiceKey}>{k}</span>
-                            <span className={styles.choiceText}>
-                              {en ? <span>{en}</span> : null}
-                              {showThai && th ? (
-                                <span className={en ? styles.choiceSub : undefined}>{th}</span>
-                              ) : null}
-                            </span>
+                            {!isBlind ? (
+                              <span className={styles.choiceText}>
+                                {en ? <span>{en}</span> : null}
+                                {showThai && th ? (
+                                  <span className={en ? styles.choiceSub : undefined}>{th}</span>
+                                ) : null}
+                              </span>
+                            ) : null}
                           </button>
                         );
                       })}
@@ -528,11 +538,11 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
               })}
 
               <div className={styles.navFooter}>
-                <P5RButton variant="paper" font="clean" onClick={() => moveGroup(-1)}>
+                <P5RButton variant="paper" font="clean" disabled={!hasPrevGroup} onClick={() => moveGroup(-1, true)}>
                   <ArrowLeft size={15} />
                   Previous
                 </P5RButton>
-                <P5RButton variant="blue" font="clean" onClick={() => moveGroup(1)}>
+                <P5RButton variant="blue" font="clean" disabled={!hasNextGroup} onClick={() => moveGroup(1, true)}>
                   Next Set
                   <ArrowRight size={15} />
                 </P5RButton>
@@ -541,6 +551,42 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
           ) : null}
         </section>
       </div>
+
+      {/* Unified Sticky Playing Track Deck */}
+      {activeGroup ? (
+        <div className={styles.trackDeck}>
+          <ToeicAudioPlayer
+            src={
+              activeGroup.audio?.fullSet
+                ? audioUrl(
+                    summary.audioPrefix,
+                    passageMode === "passage" && activeGroup.audio.passage
+                      ? activeGroup.audio.passage.src
+                      : activeGroup.audio.fullSet.src,
+                  )
+                : audioUrl(summary.audioPrefix, activeGroup.questions[0].audio.src)
+            }
+            initialDuration={
+              activeGroup.audio?.fullSet
+                ? passageMode === "passage" && activeGroup.audio.passage
+                  ? activeGroup.audio.passage.duration
+                  : activeGroup.audio.fullSet.duration
+                : activeGroup.questions[0].audio.duration
+            }
+            label={`NOW PLAYING // PART ${activePart?.part} • ${activeGroup.id}${autoNext ? " • AUTO NEXT" : ""}`}
+            autoPlayNonce={autoPlayNonce}
+            hasPrev={hasPrevGroup}
+            hasNext={hasNextGroup}
+            onPrev={() => moveGroup(-1, true)}
+            onNext={() => moveGroup(1, true)}
+            onTrackEnded={() => {
+              if (autoNext && hasNextGroup) {
+                moveGroup(1, true);
+              }
+            }}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

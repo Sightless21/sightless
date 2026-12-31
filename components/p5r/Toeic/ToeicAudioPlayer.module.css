@@ -65,6 +65,11 @@
   color: var(--black);
 }
 
+.ctrlBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .playBtn {
   background: var(--blue);
   color: var(--white);

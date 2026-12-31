@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import styles from "./ToeicAudioPlayer.module.css";
@@ -21,6 +21,11 @@ export function ToeicAudioPlayer({
   autoPlayNonce,
   jumpToTime,
   jumpNonce,
+  onPrev,
+  onNext,
+  hasPrev = true,
+  hasNext = true,
+  onTrackEnded,
   className,
 }: {
   src: string;
@@ -29,6 +34,11 @@ export function ToeicAudioPlayer({
   autoPlayNonce?: number;
   jumpToTime?: number;
   jumpNonce?: number;
+  onPrev?: () => void;
+  onNext?: () => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  onTrackEnded?: () => void;
   className?: string;
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -115,7 +125,10 @@ export function ToeicAudioPlayer({
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          onTrackEnded?.();
+        }}
       />
 
       <div className={styles.topRow}>
@@ -126,6 +139,19 @@ export function ToeicAudioPlayer({
       </div>
 
       <div className={styles.controlsRow}>
+        {onPrev ? (
+          <button
+            type="button"
+            className={styles.ctrlBtn}
+            onClick={onPrev}
+            disabled={!hasPrev}
+            aria-label="Previous question track"
+          >
+            <ChevronLeft size={14} />
+            <span>Prev</span>
+          </button>
+        ) : null}
+
         <button
           type="button"
           className={cn(styles.ctrlBtn, styles.playBtn)}
@@ -135,6 +161,19 @@ export function ToeicAudioPlayer({
           {playing ? <Pause size={14} /> : <Play size={14} />}
           <span>{playing ? "Pause" : "Play"}</span>
         </button>
+
+        {onNext ? (
+          <button
+            type="button"
+            className={styles.ctrlBtn}
+            onClick={onNext}
+            disabled={!hasNext}
+            aria-label="Next question track"
+          >
+            <span>Next</span>
+            <ChevronRight size={14} />
+          </button>
+        ) : null}
 
         <button type="button" className={styles.ctrlBtn} onClick={() => seek(-5)} aria-label="Rewind 5 seconds">
           <SkipBack size={13} />
