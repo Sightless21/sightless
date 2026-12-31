@@ -39,6 +39,7 @@ const LABEL_MAP: Record<string, { label: string; sub: string }> = {
   "/work": { label: "MISSIONS", sub: "SELECT TARGET" },
   "/blog": { label: "DEV BLOG", sub: "FIELD DISPATCH" },
   "/bookshelf": { label: "BOOKSHELF", sub: "LIBRARY ARCHIVE" },
+  "/toeic": { label: "TOEIC STUDIO", sub: "LISTENING DRILLS" },
   "/contact": { label: "CALLING CARD", sub: "SEND NOTICE" },
 };
 

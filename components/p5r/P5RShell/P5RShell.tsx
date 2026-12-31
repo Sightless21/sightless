@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Briefcase, Home, Mail, PenLine } from "lucide-react";
+import { BookOpen, Briefcase, Headphones, Home, Mail, PenLine } from "lucide-react";
 import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -14,6 +14,7 @@ const ROUTES = [
   { href: "/work", label: "Work", short: "Work", stamp: "MISSIONS", sub: "SELECT TARGET", icon: Briefcase },
   { href: "/blog", label: "Blog", short: "Blog", stamp: "DEV BLOG", sub: "FIELD DISPATCH", icon: PenLine },
   { href: "/bookshelf", label: "Books", short: "Books", stamp: "BOOKSHELF", sub: "LIBRARY ARCHIVE", icon: BookOpen },
+  { href: "/toeic", label: "TOEIC", short: "TOEIC", stamp: "TOEIC STUDIO", sub: "LISTENING DRILLS", icon: Headphones },
   { href: "/contact", label: "Contact", short: "Contact", stamp: "CALLING CARD", sub: "SEND NOTICE", icon: Mail },
 ];
 

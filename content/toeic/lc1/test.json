@@ -1,0 +1,2941 @@
+{
+ "testId": "LC1",
+ "audioBase": "Sc1_LC1/",
+ "introAudio": "00_Introduction.m4a",
+ "endAudio": "99_End_of_test.m4a",
+ "parts": [
+  {
+   "part": 1,
+   "directionsAudio": "Part1/00_Part1_Directions.m4a",
+   "fullAudio": "Full_Parts/Part1_full.m4a",
+   "groups": [
+    {
+     "id": "Q001",
+     "questions": [
+      {
+       "number": 1,
+       "audio": {
+        "src": "Part1/Q001.m4a",
+        "duration": 27.7,
+        "startInPart": 62.04
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": null,
+       "choicesEn": {
+        "A": "A woman is working on her laptop.",
+        "B": "A man is holding a paper.",
+        "C": "Some people are looking at the tablet.",
+        "D": "Some people are sitting on a sofa."
+       },
+       "choicesTh": {
+        "A": "ผู้หญิงกำลังทำงานโดยใช้แล็ปท็อป",
+        "B": "ผู้ชายกำลังถือกระดาษหนึ่งแผ่น",
+        "C": "บางคนกำลังดูแท็บเล็ต",
+        "D": "บางคนกำลังนั่งอยู่บนโซฟา"
+       },
+       "explanationTh": "",
+       "image": null
+      }
+     ]
+    },
+    {
+     "id": "Q002",
+     "questions": [
+      {
+       "number": 2,
+       "audio": {
+        "src": "Part1/Q002.m4a",
+        "duration": 27.6,
+        "startInPart": 89.76
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": null,
+       "choicesEn": {
+        "A": "Some of the men are talking on the phone.",
+        "B": "Some people are wearing glasses.",
+        "C": "People are having lunch together.",
+        "D": "They are giving a presentation."
+       },
+       "choicesTh": {
+        "A": "ผู้ชายบางคนกำลังคุยโทรศัพท์",
+        "B": "บางคนกำลังใส่แว่น",
+        "C": "ผู้คนกำลังรับประทานอาหารกลางวันร่วมกัน",
+        "D": "พวกเขากำลังนำเสนองาน"
+       },
+       "explanationTh": "",
+       "image": null
+      }
+     ]
+    },
+    {
+     "id": "Q003",
+     "questions": [
+      {
+       "number": 3,
+       "audio": {
+        "src": "Part1/Q003.m4a",
+        "duration": 29.4,
+        "startInPart": 117.36
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": null,
+       "choicesEn": {
+        "A": "A baby is crying during an examination.",
+        "B": "A woman is holding a child on her lap.",
+        "C": "The doctor is checking the baby’s eyesight.",
+        "D": "The baby is being held by the doctor."
+       },
+       "choicesTh": {
+        "A": "เด็กทารกกำลังร้องไห้ระหว่างการตรวจ",
+        "B": "ผู้หญิงกำลังอุ้มเด็กไว้บนตักของเธอ",
+        "C": "แพทย์กำลังตรวจสายตาของเด็กทารก",
+        "D": "เด็กทารกกำลังถูกแพทย์อุ้ม"
+       },
+       "explanationTh": "",
+       "image": null
+      }
+     ]
+    },
+    {
+     "id": "Q004",
+     "questions": [
+      {
+       "number": 4,
+       "audio": {
+        "src": "Part1/Q004.m4a",
+        "duration": 28.7,
+        "startInPart": 146.77
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": null,
+       "choicesEn": {
+        "A": "The car is parked in the garage.",
+        "B": "There are solar panels on the roof of the car.",
+        "C": "A child is standing beside a car.",
+        "D": "A woman is looking at a phone."
+       },
+       "choicesTh": {
+        "A": "รถจอดอยู่ในโรงรถ",
+        "B": "มีแผงโซลาร์เซลล์บนหลังคารถ",
+        "C": "เด็กกำลังยืนอยู่ข้างรถ",
+        "D": "ผู้หญิงกำลังดูโทรศัพท์"
+       },
+       "explanationTh": "",
+       "image": null
+      }
+     ]
+    },
+    {
+     "id": "Q005",
+     "questions": [
+      {
+       "number": 5,
+       "audio": {
+        "src": "Part1/Q005.m4a",
+        "duration": 29.4,
+        "startInPart": 175.46
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": null,
+       "choicesEn": {
+        "A": "The woman is browsing through clothes at a store.",
+        "B": "The woman is setting up dresses for a display.",
+        "C": "Some dresses have been arranged on a shelf.",
+        "D": "The racks in front of the woman are empty."
+       },
+       "choicesTh": {
+        "A": "ผู้หญิงกำลังเลือกดูเสื้อผ้าในร้านค้า",
+        "B": "ผู้หญิงกำลังเตรียมชุดไว้สำหรับจัดแสดง",
+        "C": "ชุดบางชุดถูกจัดวางไว้บนชั้นวาง",
+        "D": "ชั้นวางด้านหน้าผู้หญิงว่างเปล่า"
+       },
+       "explanationTh": "",
+       "image": null
+      }
+     ]
+    },
+    {
+     "id": "Q006",
+     "questions": [
+      {
+       "number": 6,
+       "audio": {
+        "src": "Part1/Q006.m4a",
+        "duration": 28.3,
+        "startInPart": 204.86
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": null,
+       "choicesEn": {
+        "A": "One of the men is pouring wine.",
+        "B": "The customers are holding a glass.",
+        "C": "The woman is putting sauce on a plate.",
+        "D": "The waitress is carrying a tray."
+       },
+       "choicesTh": {
+        "A": "ผู้ชายคนหนึ่งกำลังรินไวน์",
+        "B": "ลูกค้ากำลังถือแก้ว",
+        "C": "ผู้หญิงกำลังราดซอสลงบนจาน",
+        "D": "พนักงานเสิร์ฟกำลังถือถาด"
+       },
+       "explanationTh": "",
+       "image": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "directionsAudio": "Part2/00_Part2_Directions.m4a",
+   "fullAudio": "Full_Parts/Part2_full.m4a",
+   "groups": [
+    {
+     "id": "Q007",
+     "questions": [
+      {
+       "number": 7,
+       "audio": {
+        "src": "Part2/Q007.m4a",
+        "duration": 22.3,
+        "startInPart": 22.28
+       },
+       "answer": "B",
+       "questionEn": "Where should we set up the new printer?",
+       "questionTh": "เราควรจัดวางเครื่องพิมพ์อันใหม่ไว้ที่ไหน",
+       "choicesEn": {
+        "A": "It’s on the second floor.",
+        "B": "By the window in the main office",
+        "C": "Yes, it prints very quickly."
+       },
+       "choicesTh": {
+        "A": "มันอยู่บนชั้นสอง",
+        "B": "ข้างหน้าต่างในสำนักงานใหญ่",
+        "C": "ใช่ มันพิมพ์เร็วมาก"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ที่ไหน” (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะบอกสถานที่ ส่วน (A) ผิด เพราะใช้ It’s on… ซึ่งใช้เพื่อการบอกตำแหน่งของสิ่งที่อยู่สถานที่นั้น ๆ อยู่แล้ว มากกว่าการตอบคำถามว่าจะให้วางไว้ตรงไหน และตัวเลือก (C) ไม่ได้พูดถึงสถานที่เลย จึงเป็นคำตอบที่ผิด"
+      }
+     ]
+    },
+    {
+     "id": "Q008",
+     "questions": [
+      {
+       "number": 8,
+       "audio": {
+        "src": "Part2/Q008.m4a",
+        "duration": 22.8,
+        "startInPart": 44.56
+       },
+       "answer": "A",
+       "questionEn": "How often do you travel for work?",
+       "questionTh": "คุณเดินทางไปทำงาน (ตามสถานที่ต่าง ๆ) บ่อยแค่ไหน",
+       "choicesEn": {
+        "A": "Only when there is an off-site meeting.",
+        "B": "I’ve never been to the new office.",
+        "C": "Yes, I packed my suitcase."
+       },
+       "choicesTh": {
+        "A": "เฉพาะเมื่อมีการประชุมนอกสถานที่เท่านั้น",
+        "B": "ฉันไม่เคยไปออฟฟิศใหม่",
+        "C": "ใช่ ฉันจัดกระเป๋าเดินทางแล้ว"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “บ่อยแค่ไหน” (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะบอกเงื่อนไขของการออกเดินทางไปทำงานนอกสถานที่ ซึ่งเป็นการบอกความถี่แบบอ้อม ๆ"
+      }
+     ]
+    },
+    {
+     "id": "Q009",
+     "questions": [
+      {
+       "number": 9,
+       "audio": {
+        "src": "Part2/Q009.m4a",
+        "duration": 23.0,
+        "startInPart": 67.39
+       },
+       "answer": "B",
+       "questionEn": "Why was the conference postponed?",
+       "questionTh": "ทำไมการประชุมจึงถูกเลื่อนออกไป",
+       "choicesEn": {
+        "A": "To attend the weekly conference.",
+        "B": "The keynote speaker was ill.",
+        "C": "It was scheduled for next month."
+       },
+       "choicesTh": {
+        "A": "เพื่อเข้าร่วมการประชุมประจำสัปดาห์",
+        "B": "วิทยากรคนสำคัญป่วย",
+        "C": "งานถูกกำหนดไว้เป็นเดือนหน้า"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ทำไม” (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะวิทยากรคนสำคัญป่วย สามารถเป็นสาเหตุที่สมเหตุสมผลที่ทำให้การประชุมถูกเลื่อนได้"
+      }
+     ]
+    },
+    {
+     "id": "Q010",
+     "questions": [
+      {
+       "number": 10,
+       "audio": {
+        "src": "Part2/Q010.m4a",
+        "duration": 25.9,
+        "startInPart": 90.42
+       },
+       "answer": "A",
+       "questionEn": "Can you offer a discount on bulk orders?",
+       "questionTh": "คุณสามารถให้ส่วนลดสำหรับการสั่งซื้อจำนวนมากได้ไหม",
+       "choicesEn": {
+        "A": "We can offer 10% off orders over 100 units.",
+        "B": "The order was shipped last Friday.",
+        "C": "I prefer to pay in cash."
+       },
+       "choicesTh": {
+        "A": "เราสามารถให้ส่วนลด 10% เมื่อสั่งซื้อมากกว่า 100 ชิ้น",
+        "B": "คำสั่งซื้อถูกจัดส่งเมื่อวันศุกร์ที่แล้ว",
+        "C": "ฉันชอบชำระเป็นเงินสดมากกว่า"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่าถ้าซื้อเยอะ “ลดให้ได้ไหม” (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะบอกเงื่อนไขของการให้ส่วนลดว่าต้องซื้อจำนวนเท่าไหร่จึงจะได้รับส่วนลด 10%"
+      }
+     ]
+    },
+    {
+     "id": "Q011",
+     "questions": [
+      {
+       "number": 11,
+       "audio": {
+        "src": "Part2/Q011.m4a",
+        "duration": 24.0,
+        "startInPart": 116.35
+       },
+       "answer": "B",
+       "questionEn": "Are you attending the staff retreat this weekend?",
+       "questionTh": "คุณจะเข้าร่วมกิจกรรมพักผ่อนของพนักงานสุดสัปดาห์นี้ไหม",
+       "choicesEn": {
+        "A": "The retreat was very refreshing.",
+        "B": "Yes, I’ll be there Saturday and Sunday.",
+        "C": "No, the staff room is on the left."
+       },
+       "choicesTh": {
+        "A": "การพักผ่อนนั้นสดชื่นมาก",
+        "B": "เข้า ฉันจะไปวันเสาร์และอาทิตย์",
+        "C": "ไม่ ห้องพนักงานอยู่ซ้ายมือ"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “จะเข้าร่วมไหม” (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะมีการตอบตกลง Yes และบอกว่าจะไปทั้งวันเสาร์และอาทิตย์ซึ่งเป็นวันหยุดสุดสัปดาห์"
+      }
+     ]
+    },
+    {
+     "id": "Q012",
+     "questions": [
+      {
+       "number": 12,
+       "audio": {
+        "src": "Part2/Q012.m4a",
+        "duration": 23.9,
+        "startInPart": 140.36
+       },
+       "answer": "B",
+       "questionEn": "Could you tell me where the cafeteria is?",
+       "questionTh": "คุณช่วยบอกฉันหน่อยได้ไหมว่าโรงอาหารอยู่ที่ไหน",
+       "choicesEn": {
+        "A": "The cafeteria serves both breakfast and lunch.",
+        "B": "Go down the hall and turn right.",
+        "C": "I had a sandwich and coffee."
+       },
+       "choicesTh": {
+        "A": "โรงอาหารให้บริการทั้งอาหารเช้าและอาหารกลางวัน",
+        "B": "เดินไปตามห้องโถงแล้วเลี้ยวขวา",
+        "C": "ฉันทานแซนด์วิชและกาแฟ"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ที่ไหน” เมื่อถาม Where คำตอบมีแนวโน้มจะเป็นการบอกที่ตั้งของสถานที่ หรือวิธีการเดินทางไปสถานที่นั้น ๆ (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะเป็นการบอกทางไปโรงอาหาร"
+      }
+     ]
+    },
+    {
+     "id": "Q013",
+     "questions": [
+      {
+       "number": 13,
+       "audio": {
+        "src": "Part2/Q013.m4a",
+        "duration": 23.9,
+        "startInPart": 164.26
+       },
+       "answer": "C",
+       "questionEn": "Who will lead the training session tomorrow?",
+       "questionTh": "พรุ่งนี้ใครจะเป็นผู้นำเซสชันการฝึกอบรม",
+       "choicesEn": {
+        "A": "The last session was very informative.",
+        "B": "It starts at nine in the morning.",
+        "C": "Jessica from human resources"
+       },
+       "choicesTh": {
+        "A": "เซสชันที่แล้วให้ความรู้ดีมาก",
+        "B": "งานเริ่มเก้าโมงเช้า",
+        "C": "Jessica จากฝ่ายทรัพยากรบุคคล"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ใคร” เมื่อถาม Who คำตอบมีแนวโน้มที่จะเป็นบุคคล (C) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะพูดถึงชื่อคนและแผนก ซึ่งตอบคำถามว่าใครจะเป็นคนดูแลการฝึกอบรมได้เป็นอย่างดี"
+      }
+     ]
+    },
+    {
+     "id": "Q014",
+     "questions": [
+      {
+       "number": 14,
+       "audio": {
+        "src": "Part2/Q014.m4a",
+        "duration": 23.3,
+        "startInPart": 188.15
+       },
+       "answer": "B",
+       "questionEn": "When is the deadline for the annual report submission?",
+       "questionTh": "กำหนดเวลาในการส่งรายงานประจำปีคือเมื่อไหร่",
+       "choicesEn": {
+        "A": "In the meeting room upstairs",
+        "B": "By the end of next week",
+        "C": "Yes, I’ve already submitted it."
+       },
+       "choicesTh": {
+        "A": "ที่ห้องประชุมชั้นบน",
+        "B": "ภายในสิ้นสัปดาห์หน้า",
+        "C": "ใช่ ฉันส่งไปแล้ว"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “เมื่อไหร่” เมื่อถาม When คำตอบมีแนวโน้มที่จะพูดถึงเวลา (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะพูดถึงเวลา ซึ่งคือภายในสิ้นสัปดาห์หน้า"
+      }
+     ]
+    },
+    {
+     "id": "Q015",
+     "questions": [
+      {
+       "number": 15,
+       "audio": {
+        "src": "Part2/Q015.m4a",
+        "duration": 24.5,
+        "startInPart": 211.49
+       },
+       "answer": "C",
+       "questionEn": "Who is responsible for updating the inventory list?",
+       "questionTh": "ใครเป็นผู้รับผิดชอบในการอัปเดตรายการสินค้าคงคลัง",
+       "choicesEn": {
+        "A": "It was updated last night.",
+        "B": "Yes, the list is very long.",
+        "C": "The supplies department handles that."
+       },
+       "choicesTh": {
+        "A": "มันถูกอัปเดตเมื่อคืนนี้",
+        "B": "ใช่ รายการยาวมาก",
+        "C": "แผนกพัสดุจัดการเรื่องนั้น"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ใคร” เมื่อถาม Who คำตอบมีแนวโน้มจะเป็นบุคคล (C) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะบอกชื่อแผนก ซึ่งคือกลุ่มบุคคลที่เป็นคนจัดการเรื่องนั้น ซึ่งตีความได้ว่า ‘เรื่องนั้น (that)’ คือการอัปเดตรายการสินค้าคงคลัง"
+      }
+     ]
+    },
+    {
+     "id": "Q016",
+     "questions": [
+      {
+       "number": 16,
+       "audio": {
+        "src": "Part2/Q016.m4a",
+        "duration": 26.1,
+        "startInPart": 235.99
+       },
+       "answer": "C",
+       "questionEn": "The client has requested another meeting; should we do it in person or online?",
+       "questionTh": "ลูกค้าขอให้มีการประชุมอีกครั้ง เราควรประชุมแบบต่อหน้าหรือทางออนไลน์ดี",
+       "choicesEn": {
+        "A": "We last met them two weeks ago.",
+        "B": "The client is always right.",
+        "C": "I think an online meeting would be more convenient."
+       },
+       "choicesTh": {
+        "A": "เราพบพวกเขาครั้งสุดท้ายเมื่อสองสัปดาห์ก่อน",
+        "B": "ลูกค้าถูกเสมอ",
+        "C": "ฉันคิดว่าการประชุมออนไลน์น่าจะสะดวกกว่า"
+       },
+       "explanationTh": "เพราะโจทย์ให้เลือกตัวเลือกใดตัวเลือกหนึ่ง “ต่อหน้าหรือทางออนไลน์” (C) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะพูดถึงหนึ่งในตัวเลือก ซึ่งคือการประชุมแบบออนไลน์ พร้อมบอกเหตุผลว่าน่าจะสะดวกกว่า"
+      }
+     ]
+    },
+    {
+     "id": "Q017",
+     "questions": [
+      {
+       "number": 17,
+       "audio": {
+        "src": "Part2/Q017.m4a",
+        "duration": 24.0,
+        "startInPart": 262.11
+       },
+       "answer": "A",
+       "questionEn": "Do you know if the manager is in his office today?",
+       "questionTh": "คุณรู้ไหมว่าวันนี้ผู้จัดการอยู่ออฟฟิศของเขาหรือเปล่า",
+       "choicesEn": {
+        "A": "Yes, he arrived early this morning.",
+        "B": "No, I prefer a window office.",
+        "C": "The meeting has been rescheduled."
+       },
+       "choicesTh": {
+        "A": "อยู่ เขามาถึงแต่เช้าเลยวันนี้",
+        "B": "ไม่ ฉันชอบออฟฟิศแบบติดหน้าต่างมากกว่า",
+        "C": "มีการเลื่อนกำหนดการประชุมใหม่"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่าคุณรู้ไหมว่าผู้จัดการ “อยู่หรือเปล่า” (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะการบอกว่าวันนี้เขามาถึงแต่เช้า เป็นการตอบแบบอ้อม ๆ ว่าตอนนี้เขากำลังอยู่ในออฟฟิศของเขาแล้ว"
+      }
+     ]
+    },
+    {
+     "id": "Q018",
+     "questions": [
+      {
+       "number": 18,
+       "audio": {
+        "src": "Part2/Q018.m4a",
+        "duration": 22.9,
+        "startInPart": 286.16
+       },
+       "answer": "B",
+       "questionEn": "The photocopier is jammed again.",
+       "questionTh": "เครื่องถ่ายเอกสารกระดาษติดอีกแล้ว",
+       "choicesEn": {
+        "A": "Yes, the report is jam-packed with data.",
+        "B": "I’ll report it to Maintenance.",
+        "C": "No, the jam was delicious."
+       },
+       "choicesTh": {
+        "A": "ใช่ รายงานเต็มไปด้วยข้อมูล",
+        "B": "ฉันจะรายงานเรื่องนี้ให้แผนกซ่อมบำรุงทราบ",
+        "C": "ไม่ แยมอร่อยดี"
+       },
+       "explanationTh": "เพราะโจทย์พูดถึงปัญหาที่เกิดกับเครื่องถ่ายเอกสาร (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะพูดถึงวิธีการแก้ปัญหานั้น ๆ ซึ่งก็คือการแจ้งแผนกซ่อมบำรุงให้รับทราบเพื่อนำไปสู่การซ่อมแซม"
+      }
+     ]
+    },
+    {
+     "id": "Q019",
+     "questions": [
+      {
+       "number": 19,
+       "audio": {
+        "src": "Part2/Q019.m4a",
+        "duration": 24.2,
+        "startInPart": 309.02
+       },
+       "answer": "A",
+       "questionEn": "Where can I find the files from last year’s audit?",
+       "questionTh": "ฉันจะหาแฟ้มการตรวจสอบบัญชีของปีที่แล้วได้จากที่ไหน",
+       "choicesEn": {
+        "A": "I believe they are in the storage room.",
+        "B": "The files are too heavy to lift.",
+        "C": "Last year’s audit was very challenging."
+       },
+       "choicesTh": {
+        "A": "ฉันเชื่อว่าพวกมันอยู่ในห้องเก็บของ",
+        "B": "แฟ้มพวกนั้นหนักเกินกว่าจะยกได้",
+        "C": "การตรวจสอบบัญชีเมื่อปีที่แล้วเป็นเรื่องที่ท้าทายมาก"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “หาได้จากที่ไหน” เมื่อถาม Where คำตอบมักมีแนวโน้มจะเกี่ยวข้องกับสถานที่ (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะพูดถึงสถานที่ ซึ่งคือห้องเก็บของ ส่วนคำว่า they ในประโยคก็สามารถตีความได้ว่าคือแฟ้ม (files)"
+      }
+     ]
+    },
+    {
+     "id": "Q020",
+     "questions": [
+      {
+       "number": 20,
+       "audio": {
+        "src": "Part2/Q020.m4a",
+        "duration": 23.7,
+        "startInPart": 333.22
+       },
+       "answer": "C",
+       "questionEn": "The visitors from the London office will be here tomorrow.",
+       "questionTh": "แขกจากออฟฟิศในลอนดอนจะมาที่นี่พรุ่งนี้",
+       "choicesEn": {
+        "A": "Yes, I think so.",
+        "B": "I’ve never been to the London office.",
+        "C": "Should we prepare the presentation?"
+       },
+       "choicesTh": {
+        "A": "อืม ฉันก็คิดแบบนั้น",
+        "B": "ฉันไม่เคยไปออฟฟิศในลอนดอน",
+        "C": "เราควรเตรียมการนำเสนอไหม"
+       },
+       "explanationTh": "เพราะโจทย์บอกว่าจะมีคนมาเยี่ยมบริษัทพรุ่งนี้ (C) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะเป็นการเสนอแนะให้มีการดำเนินการเตรียมพร้อมสำหรับการมาเยือนของแขก"
+      }
+     ]
+    },
+    {
+     "id": "Q021",
+     "questions": [
+      {
+       "number": 21,
+       "audio": {
+        "src": "Part2/Q021.m4a",
+        "duration": 24.0,
+        "startInPart": 356.89
+       },
+       "answer": "B",
+       "questionEn": "Our team needs to update the sales strategy.",
+       "questionTh": "ทีมเราจำเป็นต้องปรับปรุงกลยุทธ์การขาย",
+       "choicesEn": {
+        "A": "Yes, I’ll update my resume.",
+        "B": "I think we should meet to discuss it.",
+        "C": "Sales have been declining lately."
+       },
+       "choicesTh": {
+        "A": "ใช่ ฉันจะอัปเดตเรซูเม่ของฉัน",
+        "B": "ฉันคิดว่าเราควรพบกันเพื่อหารือเรื่องนี้",
+        "C": "ช่วงนี้ยอดขายลดลง"
+       },
+       "explanationTh": "เพราะโจทย์บอกว่าทีมจำเป็นต้องปรับปรุงกลยุทธ์ (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะเสนอแนะวิธีการที่จะทำให้สามารถปรับปรุงกลยุทธ์การขายได้ ซึ่งก็คือการมาพบกันเพื่อพูดคุยหารือ"
+      }
+     ]
+    },
+    {
+     "id": "Q022",
+     "questions": [
+      {
+       "number": 22,
+       "audio": {
+        "src": "Part2/Q022.m4a",
+        "duration": 24.4,
+        "startInPart": 380.89
+       },
+       "answer": "A",
+       "questionEn": "I can’t seem to access the online training module.",
+       "questionTh": "ดูเหมือนฉันจะเข้าถึงโมดูลการฝึกอบรมออนไลน์ไม่ได้",
+       "choicesEn": {
+        "A": "Try resetting your password.",
+        "B": "The training room is on the first floor.",
+        "C": "Online shopping is very convenient."
+       },
+       "choicesTh": {
+        "A": "ลองรีเซ็ตรหัสผ่านของคุณดู",
+        "B": "ห้องฝึกอบรมอยู่ที่ชั้น 1",
+        "C": "ช็อปปิงออนไลน์สะดวกมาก"
+       },
+       "explanationTh": "เพราะโจทย์พูดถึงปัญหาในการเข้าถึงโมดูลการฝึกอบรมออนไลน์ (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะเสนอแนะวิธีแก้ปัญหาการเข้าถึงโมดูลการฝึกอบรมออนไลน์ไม่ได้ โดยเนื่องจากเป็นการอบรมแบบออนไลน์ ดังนั้นการให้ลองรีเซ็ตรหัสผ่าน จึงเป็นการแก้ปัญหาที่สมเหตุสมผลที่สุด"
+      }
+     ]
+    },
+    {
+     "id": "Q023",
+     "questions": [
+      {
+       "number": 23,
+       "audio": {
+        "src": "Part2/Q023.m4a",
+        "duration": 24.3,
+        "startInPart": 405.29
+       },
+       "answer": "B",
+       "questionEn": "Would you prefer the monthly report in a digital or printed format?",
+       "questionTh": "คุณต้องการรายงานรายเดือนในรูปแบบดิจิทัลหรือสิ่งพิมพ์",
+       "choicesEn": {
+        "A": "The printer is out of paper.",
+        "B": "Digital, to save on paper.",
+        "C": "The report is due every month."
+       },
+       "choicesTh": {
+        "A": "เครื่องพิมพ์กระดาษหมด",
+        "B": "แบบดิจิทัล เพื่อประหยัดกระดาษ",
+        "C": "รายงานจะออกทุกเดือน"
+       },
+       "explanationTh": "เพราะโจทย์ถามให้เลือกตัวเลือกใดตัวเลือกหนึ่ง “แบบดิจิทัลหรือสิ่งพิมพ์” (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะพูดถึงหนึ่งในตัวเลือก ซึ่งก็คือดิจิทัล และยังบอกเหตุผลในการเลือก ซึ่งคือเพื่อประหยัดกระดาษ"
+      }
+     ]
+    },
+    {
+     "id": "Q024",
+     "questions": [
+      {
+       "number": 24,
+       "audio": {
+        "src": "Part2/Q024.m4a",
+        "duration": 23.4,
+        "startInPart": 429.59
+       },
+       "answer": "A",
+       "questionEn": "Why is the office so crowded today?",
+       "questionTh": "ทำไมวันนี้ออฟฟิศคนเยอะจังเลย",
+       "choicesEn": {
+        "A": "It’s the day of the monthly staff meeting.",
+        "B": "The office is on the second floor.",
+        "C": "I like the new office layout."
+       },
+       "choicesTh": {
+        "A": "มันเป็นวันประชุมพนักงานประจำเดือน",
+        "B": "ออฟฟิศอยู่บนชั้นสอง",
+        "C": "ฉันชอบการจัดแผนผังออฟฟิศแบบใหม่"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ทำไม” เมื่อถาม Why คำตอบมีแนวโน้มจะพูดถึงเหตุผลหรือที่มาของเหตุการณ์ (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะการบอกว่าวันนี้เป็นวันประชุมพนักงานประจำเดือน สามารถเป็นสาเหตุที่สมเหตุสมผลในการตอบคำถามว่า ‘ทำไม’ วันนี้ออฟฟิศถึงคนเยอะได้ เนื่องจากคนมารวมตัวกันเพื่อเข้าร่วมการประชุม"
+      }
+     ]
+    },
+    {
+     "id": "Q025",
+     "questions": [
+      {
+       "number": 25,
+       "audio": {
+        "src": "Part2/Q025.m4a",
+        "duration": 24.2,
+        "startInPart": 452.96
+       },
+       "answer": "A",
+       "questionEn": "Isn’t it time to renew our software licenses?",
+       "questionTh": "ถึงเวลาต่ออายุลิขสิทธิ์ซอฟต์แวร์ของเราแล้วหรือยัง",
+       "choicesEn": {
+        "A": "I’ve already taken care of it.",
+        "B": "The software is running smoothly.",
+        "C": "Yes, our office is very lively."
+       },
+       "choicesTh": {
+        "A": "ฉันจัดการเรื่องนั้นแล้ว",
+        "B": "ซอฟต์แวร์ทำงานได้อย่างราบรื่น",
+        "C": "ใช่ ออฟฟิศของเรามีชีวิตชีวามาก"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “ถึงเวลาต่ออายุลิขสิทธิ์ซอฟต์แวร์แล้วหรือยัง” (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะการบอกว่า ‘จัดการเรื่องนั้นแล้ว’ สามารถตีความได้ว่าผู้พูดได้ต่ออายุลิขสิทธิ์ซอฟต์แวร์เรียบร้อยแล้ว"
+      }
+     ]
+    },
+    {
+     "id": "Q026",
+     "questions": [
+      {
+       "number": 26,
+       "audio": {
+        "src": "Part2/Q026.m4a",
+        "duration": 24.5,
+        "startInPart": 477.19
+       },
+       "answer": "B",
+       "questionEn": "How long does it take to get to the airport from the office?",
+       "questionTh": "ใช้เวลาเดินทางจากออฟฟิศไปสนามบินนานแค่ไหน",
+       "choicesEn": {
+        "A": "My flight leaves at 3 P.M.",
+        "B": "In light traffic, about 30 minutes",
+        "C": "The airport lounge is very comfortable."
+       },
+       "choicesTh": {
+        "A": "เที่ยวบินของฉันออกเวลาบ่ายสาม",
+        "B": "ในสภาพการจราจรคล่องตัวก็ประมาณ 30 นาที",
+        "C": "ห้องรับรองในสนามบินสะดวกสบายมาก"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “นานแค่ไหน” เมื่อถาม How long does it take…? คำตอบมีแนวโน้มจะพูดถึงระยะเวลาที่ใช้ (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะมีการบอกระยะเวลา 30 นาที และเงื่อนไขของการจราจรบนถนน ซึ่งเกี่ยวข้องกับการเดินทาง"
+      }
+     ]
+    },
+    {
+     "id": "Q027",
+     "questions": [
+      {
+       "number": 27,
+       "audio": {
+        "src": "Part2/Q027.m4a",
+        "duration": 24.3,
+        "startInPart": 501.72
+       },
+       "answer": "C",
+       "questionEn": "I’m having trouble logging into the conference call.",
+       "questionTh": "ฉันมีปัญหาในการเข้าสู่ระบบการประชุมทางโทรศัพท์",
+       "choicesEn": {
+        "A": "Logging the call is important for records.",
+        "B": "The conference room is booked.",
+        "C": "Did you enter the correct access code?"
+       },
+       "choicesTh": {
+        "A": "การบันทึกการโทรเป็นสิ่งสำคัญสำหรับการบันทึกข้อมูล",
+        "B": "ห้องประชุมถูกจองแล้ว",
+        "C": "คุณใส่รหัสการเข้าถึงที่ถูกต้องหรือไม่"
+       },
+       "explanationTh": "เพราะโจทย์พูดถึงปัญหาในการเข้าสู่ระบบ (C) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะ เป็นการถามกลับถึงสิ่งที่อาจเป็นสาเหตุของปัญหาการเข้าสู่ระบบ ซึ่งก็คือการใส่รหัสการเข้าถึงไม่ถูกต้อง"
+      }
+     ]
+    },
+    {
+     "id": "Q028",
+     "questions": [
+      {
+       "number": 28,
+       "audio": {
+        "src": "Part2/Q028.m4a",
+        "duration": 24.3,
+        "startInPart": 526.05
+       },
+       "answer": "A",
+       "questionEn": "The client has requested a change in the contract terms.",
+       "questionTh": "ลูกค้าขอให้เปลี่ยนแปลงข้อกำหนดของสัญญา",
+       "choicesEn": {
+        "A": "I’ll send them the new contract shortly.",
+        "B": "The terms are very complicated.",
+        "C": "They were quite impressed with our terms."
+       },
+       "choicesTh": {
+        "A": "ฉันจะส่งสัญญาฉบับใหม่ให้พวกเขาเร็ว ๆ นี้",
+        "B": "เงื่อนไขมีความซับซ้อนมาก",
+        "C": "พวกเขาค่อนข้างประทับใจกับเงื่อนไขของเรา"
+       },
+       "explanationTh": "เพราะโจทย์พูดถึงความต้องการในการเปลี่ยนแปลงสัญญาของลูกค้า (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะ การเปลี่ยนแปลงสัญญาจำเป็นต้องมีการแก้ไขหรือเขียนสัญญาฉบับใหม่ขึ้นแล้วส่งให้ลูกค้า ดังนั้น ‘ฉันจะส่งสัญญาฉบับใหม่ให้พวกเขาเร็ว ๆ นี้’ จึงสมเหตุสมผลที่สุด"
+      }
+     ]
+    },
+    {
+     "id": "Q029",
+     "questions": [
+      {
+       "number": 29,
+       "audio": {
+        "src": "Part2/Q029.m4a",
+        "duration": 23.9,
+        "startInPart": 550.38
+       },
+       "answer": "B",
+       "questionEn": "When will the financial report be ready?",
+       "questionTh": "รายงานทางการเงินจะพร้อมเมื่อไหร่",
+       "choicesEn": {
+        "A": "He’s an expert in financial matters.",
+        "B": "It should be ready by Friday afternoon.",
+        "C": "I read the report yesterday."
+       },
+       "choicesTh": {
+        "A": "เขาเป็นผู้เชี่ยวชาญด้านการเงิน",
+        "B": "น่าจะพร้อมภายในบ่ายวันศุกร์",
+        "C": "ฉันอ่านรายงานเมื่อวานนี้"
+       },
+       "explanationTh": "เพราะโจทย์ถามว่า “เมื่อไหร่” เมื่อถาม When คำตอบมีแนวโน้มจะพูดถึงเวลา (B) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะบอกวันและเวลา ว่าคือบ่ายวันศุกร์"
+      }
+     ]
+    },
+    {
+     "id": "Q030",
+     "questions": [
+      {
+       "number": 30,
+       "audio": {
+        "src": "Part2/Q030.m4a",
+        "duration": 23.2,
+        "startInPart": 574.31
+       },
+       "answer": "A",
+       "questionEn": "We’re out of coffee in the break room.",
+       "questionTh": "กาแฟในห้องพักเบรกเราหมด",
+       "choicesEn": {
+        "A": "I’ll make a new pot right away.",
+        "B": "The room is very spacious.",
+        "C": "I don’t take breaks very often."
+       },
+       "choicesTh": {
+        "A": "ฉันจะทำหม้อใหม่ทันทีเลย",
+        "B": "ห้องพักกว้างขวางมาก",
+        "C": "ฉันไม่ค่อยได้พักบ่อยนัก"
+       },
+       "explanationTh": "เพราะโจทย์พูดถึงปัญหากาแฟหมด (A) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะเป็นการอาสาว่าตัวเองจะต้มหม้อกาแฟให้ใหม่ ซึ่งเป็นการแก้ปัญหากาแฟหมด"
+      }
+     ]
+    },
+    {
+     "id": "Q031",
+     "questions": [
+      {
+       "number": 31,
+       "audio": {
+        "src": "Part2/Q031.m4a",
+        "duration": 23.8,
+        "startInPart": 597.52
+       },
+       "answer": "C",
+       "questionEn": "It looks like we’ll need to hire more staff this quarter.",
+       "questionTh": "ดูเหมือนว่าเราจะต้องจ้างพนักงานเพิ่มในไตรมาสนี้",
+       "choicesEn": {
+        "A": "The staff meeting is this Thursday.",
+        "B": "Our team is indeed underestimated.",
+        "C": "I’ll post the job ads today."
+       },
+       "choicesTh": {
+        "A": "การประชุมพนักงานคือวันพฤหัสบดีนี้",
+        "B": "ทีมเราถูกประเมินต่ำไปจริง ๆ",
+        "C": "วันนี้ฉันจะลงประกาศรับสมัครงาน"
+       },
+       "explanationTh": "เพราะโจทย์พูดถึงความต้องการในการจ้างพนักงานเพิ่ม (C) เป็นคำตอบที่ตอบตรงคำถามที่สุดเพราะการบอกว่าจะลงประกาศรับสมัครงาน เป็นการดำเนินการตามความต้องการที่จะจ้างพนักงานเพิ่ม"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "directionsAudio": "Part3/00_Part3_Directions.m4a",
+   "fullAudio": "Full_Parts/Part3_full.m4a",
+   "groups": [
+    {
+     "id": "Q032-034",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q032-034/Q032-034_full_set.m4a",
+       "duration": 66.1,
+       "startInPart": 23.99
+      },
+      "passage": {
+       "src": "Part3/Q032-034/Q032-034_conversation.m4a",
+       "duration": 31.1,
+       "startInPart": 23.99
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "Hi, I seem to have lost my phone somewhere in the office. Do we have a lost and found section?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Yes, we do. It’s by the reception desk. Where was the last place you remember having your phone, though?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Oh, now that you mention it, I think the last time I had it was in the conference room during the meeting earlier."
+      },
+      {
+       "speaker": "Woman",
+       "text": "I can help you look through the security footage from the conference room to see if it was left there."
+      }
+     ],
+     "questions": [
+      {
+       "number": 32,
+       "audio": {
+        "src": "Part3/Q032-034/Q032.m4a",
+        "duration": 11.2,
+        "startInPart": 55.09
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ปัญหาคืออะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ผู้ชายทำกุญแจหาย",
+        "B": "โทรศัพท์ของผู้ชายใช้งานไม่ได้",
+        "C": "ผู้หญิงเจอโทรศัพท์แล้ว",
+        "D": "ผู้ชายทำโทรศัพท์หาย"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า I seem to have lost my phone somewhere in the office. (ดูเหมือนว่าฉันจะทำโทรศัพท์หายที่ไหนสักแห่งในออฟฟิศ) จากตรงนี้ เราจะเห็นได้ว่า ปัญหาคือข้อ (D) ผู้ชายทำโทรศัพท์หาย"
+      },
+      {
+       "number": 33,
+       "audio": {
+        "src": "Part3/Q032-034/Q033.m4a",
+        "duration": 11.9,
+        "startInPart": 66.26
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้ชายถามเกี่ยวกับอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เวลาของการประชุมครั้งถัดไป",
+        "B": "หากผู้หญิงมีโทรศัพท์ของเขา",
+        "C": "เส้นทางไปห้องประชุม",
+        "D": "สถานที่แจ้งของหาย"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายถามว่า Do we have a lost and found section? (เรามีสถานที่แจ้งของหายไหม) จากตรงนี้ เราจะเห็นได้ว่าผู้ชายถามผู้หญิงเรื่องสถานที่แจ้งของหาย ดังนั้นจึงตอบ (D) สถานที่แจ้งของหาย"
+      },
+      {
+       "number": 34,
+       "audio": {
+        "src": "Part3/Q032-034/Q034.m4a",
+        "duration": 11.9,
+        "startInPart": 78.16
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงพูดว่าเธอจะทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "โทรหาสถานที่แจ้งของหาย",
+        "B": "ตรวจสอบวิดีโอกล้องวงจรปิด",
+        "C": "โทรเข้าโทรศัพท์ของผู้ชายเพื่อค้นหา",
+        "D": "ฝากข้อความไว้ที่แผนกต้อนรับ"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า I can help you look through the security footage from the conference room to see if it was left there. (ฉันช่วยคุณดูภาพจากกล้องวงจรปิดในห้องประชุมได้ เพื่อดูว่ามันถูกทิ้งไว้ตรงนั้นหรือเปล่า) จากตรงนี้ เราจะเห็นได้ว่าผู้หญิงพูดว่าจะดูกล้องวงจรปิดให้ ดังนั้นจึงตอบ (B) ตรวจสอบวิดีโอกล้องวงจรปิด"
+      }
+     ]
+    },
+    {
+     "id": "Q035-037",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q035-037/Q035-037_full_set.m4a",
+       "duration": 71.3,
+       "startInPart": 90.09
+      },
+      "passage": {
+       "src": "Part3/Q035-037/Q035-037_conversation.m4a",
+       "duration": 34.8,
+       "startInPart": 90.09
+      }
+     },
+     "script": [
+      {
+       "speaker": "Woman",
+       "text": "Did you see the message about the SUV reservation for today?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Yes, I did. The customer had reserved the EcoSport SUV."
+      },
+      {
+       "speaker": "Woman",
+       "text": "That’s one of our most popular models this season. But unfortunately, it isn’t available anymore."
+      },
+      {
+       "speaker": "Man",
+       "text": "Oh, that’s a problem. Why don’t we upgrade them to a premium SUV at no extra cost. We should make sure the customer doesn’t feel inconvenienced."
+      },
+      {
+       "speaker": "Woman",
+       "text": "Sounds great!"
+      }
+     ],
+     "questions": [
+      {
+       "number": 35,
+       "audio": {
+        "src": "Part3/Q035-037/Q035.m4a",
+        "duration": 12.4,
+        "startInPart": 124.92
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้พูดน่าจะทำงานที่ไหนมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ที่บริษัทรถเช่า",
+        "B": "ที่แผนกต้อนรับของโรงแรม",
+        "C": "ที่บริษัทผลิตรถยนต์",
+        "D": "ที่บริษัทนำเที่ยว"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้พูดพูดถึงการจองรถ SUV (SUV reservation) และการจัดการกับปัญหารถที่จองไม่พร้อมให้บริการและจะอัปเกรดรถให้ลูกค้า จากตรงนี้ เราจะเห็นได้ว่าเป็นบทสนทนาที่น่าจะเกิดขึ้นที่บริษัทเช่ารถมากที่สุด ดังนั้นจึงตอบ (A) ที่บริษัทรถเช่า"
+      },
+      {
+       "number": 36,
+       "audio": {
+        "src": "Part3/Q035-037/Q036.m4a",
+        "duration": 11.9,
+        "startInPart": 137.28
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงพูดถึงปัญหาอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "EcoSport SUV ได้รับความนิยมมากเกินไป",
+        "B": "ระบบจองล่ม",
+        "C": "รถ SUV มีการจองเกินจำนวน",
+        "D": "รถ SUV ของลูกค้าไม่พร้อมสำหรับการรับรถ"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า That’s one of our most popular models this season. But unfortunately, it isn’t available anymore. (นั่นคือหนึ่งในรุ่นยอดนิยมของเราในฤดูกาลนี้ แต่น่าเสียดายที่มันไม่มีให้บริการอีกต่อไป) จากตรงนี้ สามารถตีความได้ว่าปัญหาที่ผู้หญิงพูดถึงคือรถที่ลูกค้าจองไม่พร้อมให้บริการ ดังนั้นจึงตอบ (D) รถ SUV ของลูกค้าไม่พร้อมสำหรับการรับรถ"
+      },
+      {
+       "number": 37,
+       "audio": {
+        "src": "Part3/Q035-037/Q037.m4a",
+        "duration": 12.2,
+        "startInPart": 149.22
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ชายจะแก้ปัญหาอย่างไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "โดยการให้เงินคืน",
+        "B": "โดยพัฒนาคุณสมบัติของรถ",
+        "C": "โดยเสนอการอัปเกรดฟรี",
+        "D": "โดยการเปลี่ยนวันจอง"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า Why don’t we upgrade them to a premium SUV at no extra cost. (ทำไมเราไม่อัปเกรดเป็นรถ SUV ระดับพรีเมียมโดยไม่มีค่าใช้จ่ายเพิ่มเติมให้ลูกค้าล่ะ) จากตรงนี้ เราจะเห็นได้ว่าผู้ชายเสนอทางแก้ไขปัญหาโดยการอัปเกรดรถให้ฟรี ดังนั้นจึงตอบ (C) โดยเสนอการอัปเกรดฟรี"
+      }
+     ]
+    },
+    {
+     "id": "Q038-040",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q038-040/Q038-040_full_set.m4a",
+       "duration": 78.4,
+       "startInPart": 161.39
+      },
+      "passage": {
+       "src": "Part3/Q038-040/Q038-040_conversation.m4a",
+       "duration": 42.1,
+       "startInPart": 161.39
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "Hi, Ms. Emma. Have you reviewed the new floor plan for our office I emailed yesterday?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Yes, I’ve looked it over. My desk seems to be quite far from any windows. I was really hoping for a spot with more natural light."
+      },
+      {
+       "speaker": "Man",
+       "text": "I see your point. Given the current layout, one option could be to swap desks with someone who doesn’t mind sitting farther from the window."
+      },
+      {
+       "speaker": "Woman",
+       "text": "Would it be alright to bring this up at the next team meeting, or should I try to handle it informally first?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Let’s address it in the meeting. I’ll note it down as a discussion point."
+      }
+     ],
+     "questions": [
+      {
+       "number": 38,
+       "audio": {
+        "src": "Part3/Q038-040/Q038.m4a",
+        "duration": 12.5,
+        "startInPart": 203.53
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "หัวข้อหลักของการสนทนาคืออะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "กำหนดการทำความสะอาดหน้าต่าง",
+        "B": "แผนผังชั้นออฟฟิศ",
+        "C": "อีเมลของออฟฟิศ",
+        "D": "วาระการประชุมทีม"
+       },
+       "explanationTh": "จากในบทสนทนา เริ่มตั้งแต่ที่ผู้ชายถามว่า Have you reviewed the new floor plan for our office I emailed yesterday? (คุณได้ตรวจสอบแผนผังชั้นออฟฟิศใหม่ที่ฉันส่งอีเมลไปเมื่อวานนี้แล้วหรือยัง) จากนั้นก็เป็นการพูดคุยเรื่องปัญหาที่เกี่ยวกับแผนผังชั้นออฟฟิศอันใหม่ ซึ่งเป็นเรื่องตำแหน่งโต๊ะทำงานของผู้หญิง จากตรงนี้ เราจะเห็นได้ว่า หัวข้อหลักของบทสนทนาทั้งหมดเกี่ยวข้องกับแผนผังชั้นออฟฟิศ ดังนั้นจึงตอบ (B) แผนผังชั้นออฟฟิศ"
+      },
+      {
+       "number": 39,
+       "audio": {
+        "src": "Part3/Q038-040/Q039.m4a",
+        "duration": 11.7,
+        "startInPart": 216.06
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงขออะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "โต๊ะที่ใหญ่ขึ้น",
+        "B": "การแสดงตัวอย่างอีเมล",
+        "C": "โต๊ะที่ใกล้กับหน้าต่างมากขึ้น",
+        "D": "แผนผังชั้นใหม่"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า My desk seems to be quite far from any windows. I was really hoping for a spot with more natural light. (โต๊ะทำงานของฉันดูเหมือนจะค่อนข้างไกลจากหน้าต่าง ฉันหวังเป็นอย่างยิ่งว่าจะได้ตำแหน่งที่มีแสงธรรมชาติมากกว่านี้) จากตรงนี้ เราจะเห็นได้ว่า ผู้หญิงไม่ค่อยพอใจกับตำแหน่งโต๊ะทำงานของเธอที่ไกลจากหน้าต่าง และต้องการให้ตำแหน่งโต๊ะได้รับแสงจากธรรมชาติซึ่งมาจากหน้าต่างมากกว่านี้ ดังนั้นจึงตอบ (C) โต๊ะที่ใกล้กับหน้าต่างมากขึ้น"
+      },
+      {
+       "number": 40,
+       "audio": {
+        "src": "Part3/Q038-040/Q040.m4a",
+        "duration": 12.0,
+        "startInPart": 227.72
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ชายแนะนำให้ผู้หญิงทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ส่งอีเมลถึงทีมงาน",
+        "B": "รอการอัปเดตแผนผังชั้นอีกครั้ง",
+        "C": "หารือเรื่องการแลกเปลี่ยนในการประชุมครั้งถัดไป",
+        "D": "สลับโต๊ะโดยไม่ต้องพูดคุยกัน"
+       },
+       "explanationTh": "จากในบทสนทนา หลังจากที่ผู้หญิงถามว่า Would it be alright to bring this up at the next team meeting, or should I try to handle it informally first? (มันจะเป็นไรไหมที่จะหยิบเรื่องนี้ขึ้นมาพูดในการประชุมทีมครั้งต่อไป หรือฉันควรพยายามจัดการอย่างไม่เป็นทางการก่อน) ผู้ชายก็ได้ตอบว่า Let’s address it in the meeting. I’ll note it down as a discussion point. (เรามาพูดถึงเรื่องนี้ในที่ประชุมกันดีกว่า ฉันจะจดไว้เป็นประเด็นที่ต้องหารือ) จากตรงนี้ เราจะเห็นได้ว่าผู้ชายแนะนำให้ผู้หญิงหารือเรื่องการแลกเปลี่ยนโต๊ะในการประชุมครั้งถัดไป ดังนั้นจึงตอบ (C) หารือเรื่องการแลกเปลี่ยนในการประชุมครั้งถัดไป"
+      }
+     ]
+    },
+    {
+     "id": "Q041-043",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q041-043/Q041-043_full_set.m4a",
+       "duration": 93.8,
+       "startInPart": 239.75
+      },
+      "passage": {
+       "src": "Part3/Q041-043/Q041-043_conversation.m4a",
+       "duration": 54.9,
+       "startInPart": 239.75
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man 1",
+       "text": "Good morning. Did everyone get a chance to look at the sales report for this quarter?"
+      },
+      {
+       "speaker": "Man 2",
+       "text": "Good morning! Yes, I saw we did better than expected in most areas."
+      },
+      {
+       "speaker": "Woman",
+       "text": "Right, but our online sales didn’t do as well as we hoped. I think we need to take another look at how we’re selling online."
+      },
+      {
+       "speaker": "Man 1",
+       "text": "Can you tell me more about why you think we need to change our online sales approach?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Sure. The number of people visiting our website and buying things has gone down. If we try something new, maybe we can sell more online."
+      },
+      {
+       "speaker": "Man 2",
+       "text": "Speaking of strategy, Mr. Smith, I have prepared an analysis of our online sales channels. It might help us figure out what to do next."
+      },
+      {
+       "speaker": "Man 1",
+       "text": "Excellent, Jeremy. Please, hand it over."
+      }
+     ],
+     "questions": [
+      {
+       "number": 41,
+       "audio": {
+        "src": "Part3/Q041-043/Q041.m4a",
+        "duration": 12.0,
+        "startInPart": 294.62
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้พูดน่าจะอยู่ที่ไหน",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ที่มหาวิทยาลัย",
+        "B": "ที่งานประชุมทางธุรกิจ",
+        "C": "ที่โรงอาหารของออฟฟิศ",
+        "D": "ที่งานประชุมชมรมหนังสือ"
+       },
+       "explanationTh": "จากในบทสนทนา พูดถึง sales report หรือรายงานการขาย โดยพูดถึงเรื่องยอดขาย การขายทางออนไลน์และการปรับกลยุทธ์การขาย จากตรงนี้ จะเห็นได้ว่าบทสนทนานี้น่าจะอยู่ในที่ประชุมทางธุรกิจ ดังนั้นจึงตอบ (B) ที่งานประชุมทางธุรกิจ"
+      },
+      {
+       "number": 42,
+       "audio": {
+        "src": "Part3/Q041-043/Q042.m4a",
+        "duration": 14.9,
+        "startInPart": 306.63
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ตามที่ผู้หญิงพูด ทำไมพวกเขาจึงควรเปลี่ยนกลยุทธ์การขายออนไลน์",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อให้บรรลุเป้าหมายการขาย",
+        "B": "เพื่อให้ได้ผลลัพธ์ทางออนไลน์ที่ดีขึ้น",
+        "C": "เพื่ออัปเดตแผนการตลาด",
+        "D": "เพื่อตรวจสอบข้อมูลการขายอีกครั้ง"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า The number of people visiting our website and buying things has gone down. If we try something new, maybe we can sell more online. (จำนวนผู้เยี่ยมชมเว็บไซต์ของเราและซื้อของลดลง ถ้าเราลองอะไรใหม่ ๆ บางทีเราอาจขายออนไลน์ได้มากขึ้น) จากตรงนี้ เราจะเห็นได้ว่า ผู้หญิงอยากเปลี่ยนกลยุทธ์เพื่อเพิ่มยอดขายทางออนไลน์ ดังนั้นจึงตอบ (B) เพื่อให้ได้ผลลัพธ์ทางออนไลน์ที่ดีขึ้น"
+      },
+      {
+       "number": 43,
+       "audio": {
+        "src": "Part3/Q041-043/Q043.m4a",
+        "duration": 12.1,
+        "startInPart": 321.49
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "Jeremy ให้อะไรกับ Mr. Smith",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "แผนภูมิเป้าหมายการขาย",
+        "B": "รายงานการวิเคราะห์การขายออนไลน์",
+        "C": "แผนสำหรับการประชุมครั้งต่อไป",
+        "D": "รายการไอเดียการตลาดใหม่ ๆ"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายคนหนึ่งบอกว่า Speaking of strategy, Mr. Smith, I have prepared an analysis of our online sales channels. (พูดถึงเรื่องกลยุทธ์แล้ว Mr. Smith ฉันได้เตรียมรายงานการวิเคราะห์ช่องทางการขายออนไลน์ของเราแล้ว) และผู้ชายอีกคนได้ตอบกลับว่า Excellent, Jeremy. Please, hand it over. (ยอดเยี่ยม Jeremy ส่งให้ฉันด้วย) จากตรงนี้ เราจะเห็นได้ว่า Jeremy คือผู้ชายที่จะส่งรายงานการวิเคราะห์ช่องทางการขายออนไลน์ให้ Mr. Smith ดังนั้นจึงตอบ (B) รายงานการวิเคราะห์การขายออนไลน์"
+      }
+     ]
+    },
+    {
+     "id": "Q044-046",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q044-046/Q044-046_full_set.m4a",
+       "duration": 82.2,
+       "startInPart": 333.59
+      },
+      "passage": {
+       "src": "Part3/Q044-046/Q044-046_conversation.m4a",
+       "duration": 45.8,
+       "startInPart": 333.59
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "The championship is next month. Should we change my training for the big game?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Yes, I think we should train harder. Can you consider adding some fast running for short times to help improve your speed and strength? It’s really good for a long race. Also, you should consider adding more protein and cutting down on carbs."
+      },
+      {
+       "speaker": "Man",
+       "text": "I’ll give the fast running a try. But as for the diet, I’d rather keep eating the same foods. Maybe eat a bit more on training days and less on rest days, instead of changing all my food."
+      },
+      {
+       "speaker": "Woman",
+       "text": "Alright, maybe we should talk to a nutrition expert to see what they say?"
+      }
+     ],
+     "questions": [
+      {
+       "number": 44,
+       "audio": {
+        "src": "Part3/Q044-046/Q044.m4a",
+        "duration": 11.7,
+        "startInPart": 379.39
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้ชายน่าจะเป็นใครมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "นักโภชนาการ",
+        "B": "นักข่าว",
+        "C": "บุคลากรทางการแพทย์",
+        "D": "นักกีฬามืออาชีพ"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายพูดว่า The championship is next month. (เดือนหน้าก็เป็นการแข่งขันรอบชิงแล้ว) Should we change my training for the big game? (เราควรเปลี่ยนการฝึกซ้อมเพื่อการแข่งขันครั้งสำคัญไหม) จากนั้นผู้หญิงก็ได้แนะนำให้ฝึกหนักขึ้นรวมถึงวิธีอื่น ๆ ที่จะช่วยเพิ่มความเร็วและความแข็งแรงให้กับผู้ชาย จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายเป็นคนที่น่าจะเกี่ยวข้องกับการแข่งขันกีฬา ดังนั้นจึงตอบ (D) นักกีฬามืออาชีพ"
+      },
+      {
+       "number": 45,
+       "audio": {
+        "src": "Part3/Q044-046/Q045.m4a",
+        "duration": 12.1,
+        "startInPart": 391.13
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงขอให้ผู้ชายทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "รับประทานอาหารเพื่อสุขภาพ",
+        "B": "เพิ่มกิจวัตรการฝึกซ้อมใหม่",
+        "C": "ลดการบริโภคโปรตีน",
+        "D": "เปลี่ยนตารางเวลาการออกกำลังกาย"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า Can you consider adding some fast running for short times to help improve your speed and strength? (คุณสามารถเพิ่มการวิ่งเร็วในระยะเวลาสั้น ๆ เพื่อช่วยเพิ่มความเร็วและความแข็งแกร่งของคุณได้ไหม) จากตรงนี้ เราจะเห็นได้ว่า ผู้หญิงขอให้ผู้ชายเพิ่มการฝึกซ้อมแบบใหม่ซึ่งก็คือ fast running เข้ามาในกิจวัตรการฝึกซ้อมเดิมของเขา นอกจากนี้ผู้หญิงยังพูดว่า Also, you should consider adding more protein and cutting down on carbs. (นอกจากนี้คุณควรพิจารณาการเพิ่มโปรตีนและลดปริมาณคาร์โบไฮเดรต) แต่ไม่มีในตัวเลือก ดังนั้นจึงตอบ(B) เพิ่มกิจวัตรการฝึกซ้อมใหม่"
+      },
+      {
+       "number": 46,
+       "audio": {
+        "src": "Part3/Q044-046/Q046.m4a",
+        "duration": 12.5,
+        "startInPart": 403.25
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ชายพูดว่าเขาอยากจะทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "กินเนื้อสัตว์มากขึ้น",
+        "B": "เปลี่ยนตารางการออกกำลังกาย",
+        "C": "ปรับสัดส่วนอาหาร",
+        "D": "ปรึกษานักโภชนาการ"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า But as for the diet, I’d rather keep eating the same foods. Maybe eat a bit more on training days and less on rest days, instead of changing all my food. (แต่ในส่วนของการควบคุมอาหาร ฉันอยากจะทานอาหารแบบเดิมต่อไป แต่อาจจะกินมากขึ้นอีกหน่อยในวันออกกำลังกายและกินน้อยลงในวันพัก แทนที่จะเปลี่ยนอาหารทั้งหมดของฉัน) จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายต้องการเพียงแค่ปรับสัดส่วนการทานอาหารเท่านั้น ดังนั้นจึงตอบ (C) ปรับสัดส่วนอาหาร"
+      }
+     ]
+    },
+    {
+     "id": "Q047-049",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q047-049/Q047-049_full_set.m4a",
+       "duration": 72.8,
+       "startInPart": 415.76
+      },
+      "passage": {
+       "src": "Part3/Q047-049/Q047-049_conversation.m4a",
+       "duration": 33.1,
+       "startInPart": 415.76
+      }
+     },
+     "script": [
+      {
+       "speaker": "Woman",
+       "text": "Did you know that our annual award ceremony is happening in just three weeks? Everyone will be there."
+      },
+      {
+       "speaker": "Man",
+       "text": "Yes, I’ve been looking forward to it. But, I’m worried that I might not finish my project before the event, and I need it for my nomination."
+      },
+      {
+       "speaker": "Woman",
+       "text": "I see your point. But don’t worry, sometimes two heads are better than one."
+      },
+      {
+       "speaker": "Man",
+       "text": "That would be amazing, thank you. When would be a good time to get together and brainstorm?"
+      }
+     ],
+     "questions": [
+      {
+       "number": 47,
+       "audio": {
+        "src": "Part3/Q047-049/Q047.m4a",
+        "duration": 13.3,
+        "startInPart": 448.89
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงพูดว่าจะเกิดอะไรขึ้นในสามสัปดาห์",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การประเมินโปรเจกต์",
+        "B": "การประชุมบริษัท",
+        "C": "งานเลี้ยงทีม",
+        "D": "พิธีมอบรางวัล"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า Did you know that our annual award ceremony is happening in just three weeks? (คุณรู้ไหมว่าพิธีมอบรางวัลประจำปีของเรากำลังจะเกิดขึ้นภายในอีกแค่สามสัปดาห์) จากตรงนี้ เราจะเห็นได้ว่า อีกสามสัปดาห์จะมีพิธีมอบรางวัล ดังนั้นจึงตอบ (D) พิธีมอบรางวัล"
+      },
+      {
+       "number": 48,
+       "audio": {
+        "src": "Part3/Q047-049/Q048.m4a",
+        "duration": 12.2,
+        "startInPart": 462.22
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้ชายพูดว่าเขากังวลเรื่องอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การเข้าร่วมพิธี",
+        "B": "การทำโปรเจกต์ให้เสร็จทันเวลา",
+        "C": "การได้รับรางวัล",
+        "D": "การวางแผนการประชุม"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า Yes, I’ve been looking forward to it. But, I’m worried that I might not finish my project before the event (ใช่แล้ว ฉันตั้งตารอมันอยู่แต่ฉันกังวลว่าโปรเจกต์ของฉันอาจจะเสร็จไม่ทันงาน) จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายกังวลเรื่องการทำโปรเจกต์เสร็จไม่ทันเวลา ดังนั้นจึงตอบ (B) การทำโปรเจกต์ให้เสร็จทันเวลา"
+      },
+      {
+       "number": 49,
+       "audio": {
+        "src": "Part3/Q047-049/Q049.m4a",
+        "duration": 14.2,
+        "startInPart": 474.42
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ทำไมผู้หญิงถึงพูดว่า “บางครั้งสองหัวก็ดีกว่าหัวเดียว”",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อเสนอวิธีแก้ปัญหาสองแบบ",
+        "B": "เพื่อเสนอความช่วยเหลือในโปรเจ็กต์ของเขา",
+        "C": "เพื่อร้องเรียนเกี่ยวกับภาระงาน",
+        "D": "เพื่อแสดงความเห็นอกเห็นใจ"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่ากังวลว่าจะทำโปรเจกต์เสร็จไม่ทันเวลา แล้วผู้หญิงจึงพูดว่าI see your point. But don’t worry, sometimes two heads are better than one. (ฉันเข้าใจ แต่ไม่ต้องกังวล บางครั้งสองหัวก็ดีกว่าหัวเดียว) จากนั้นผู้ชายจึงขอบคุณและถามว่า When would be a good time to get together and brainstorm? (เราจะรวมตัวกันและระดมความคิดกันเมื่อไหร่ดี) การที่ผู้ชายขอบคุณและเริ่มหาวันเวลาระดมความคิด แสดงว่าคำว่า sometimes two heads are better than one. เป็นการเสนอความช่วยเหลือในการทำโปรเจกต์ ดังนั้นจึงตอบ (B) เพื่อเสนอความช่วยเหลือในโปรเจกต์ของเขา"
+      }
+     ]
+    },
+    {
+     "id": "Q050-052",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q050-052/Q050-052_full_set.m4a",
+       "duration": 77.0,
+       "startInPart": 488.59
+      },
+      "passage": {
+       "src": "Part3/Q050-052/Q050-052_conversation.m4a",
+       "duration": 37.8,
+       "startInPart": 488.59
+      }
+     },
+     "script": [
+      {
+       "speaker": "Woman",
+       "text": "Could you please show me your ID card for the membership registration?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Oh, I forgot to bring it with me today."
+      },
+      {
+       "speaker": "Woman",
+       "text": "That’s unfortunate. We usually require an ID card to verify your identity, so I can’t process your membership without it."
+      },
+      {
+       "speaker": "Man",
+       "text": "Is there anything I can do to still get the discount? I have several items here that I was hoping to buy with the membership discount."
+      },
+      {
+       "speaker": "Woman",
+       "text": "You might want to try our store app. Many customers find it quite convenient in situations just like yours."
+      }
+     ],
+     "questions": [
+      {
+       "number": 50,
+       "audio": {
+        "src": "Part3/Q050-052/Q050.m4a",
+        "duration": 12.0,
+        "startInPart": 526.36
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ชายลืมเอาอะไรมา",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "บัตรสมาชิก",
+        "B": "รายการช็อปปิง",
+        "C": "บัตรประจำตัวประชาชน",
+        "D": "บัตรเครดิต"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงถามว่า Could you please show me your ID card for the membership registration? (กรุณาแสดงบัตรประจำตัวประชาชนสำหรับการสมัครสมาชิกหน่อยได้ไหม) และผู้ชายตอบว่า Oh, I forgot to bring it with me today. (อ้าว วันนี้ลืมเอามันมาด้วย) จากตรงนี้ เราจะเห็นได้ว่า สิ่งที่ผู้ชายพูดถึงว่าลืมเอามาด้วยก็คือบัตรประจำตัวประชาชน ดังนั้นจึงตอบ (C) บัตรประจำตัวประชาชน"
+      },
+      {
+       "number": 51,
+       "audio": {
+        "src": "Part3/Q050-052/Q051.m4a",
+        "duration": 12.3,
+        "startInPart": 538.32
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงพูดถึงปัญหาอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ไม่รับบัตรเครดิต",
+        "B": "จำเป็นต้องมีบัตรประจำตัวประชาชนในการเป็นสมาชิก",
+        "C": "สินค้ามีราคาแพงเกินไป",
+        "D": "ส่วนลดไม่สามารถใช้ได้"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า We usually require an ID card to verify your identity, so I can’t process your membership without it. (โดยปกติแล้วเราต้องใช้บัตรประจำตัวเพื่อยืนยันตัวตนของคุณ ดังนั้นฉันจึงไม่สามารถดำเนินการสมัครสมาชิกให้คุณได้หากไม่มีบัตรดังกล่าว) จากตรงนี้ เราจะเห็นได้ว่า ปัญหาคือหากไม่มีบัตรประจำตัวประชาชนจะสมัครสมาชิกไม่ได้ ดังนั้นจึงตอบ (B) จำเป็นต้องมีบัตรประจำตัวประชาชนในการเป็นสมาชิก"
+      },
+      {
+       "number": 52,
+       "audio": {
+        "src": "Part3/Q050-052/Q052.m4a",
+        "duration": 15.0,
+        "startInPart": 550.59
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงสื่อว่าอะไรเมื่อเธอพูดว่า “คุณอาจจะต้องลองใช้แอปร้านค้าของเราดู”",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อซื้อออนไลน์ครั้งต่อไป",
+        "B": "เพื่อใช้แอปรับส่วนลดวันนี้",
+        "C": "เพื่อดาวน์โหลดแอปสำหรับการเยี่ยมชมครั้งต่อไป",
+        "D": "เพื่อสมัครสมาชิก"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายถามว่า Is there anything I can do to still get the discount? (มีอะไรที่ฉันสามารถทำได้เพื่อยังได้รับส่วนลดไหม) แล้วผู้หญิงถึงตอบว่า You might want to try our store app. Many customers find it quite convenient in situations just like yours. (คุณลองใช้แอปร้านค้าของเราดูสิ ลูกค้าหลายคนก็คิดว่ามันค่อนข้างสะดวกในสถานการณ์เช่นเดียวกันกับคุณ) จากตรงนี้ เราจะเห็นได้ว่า ผู้หญิงแนะนำให้ลองใช้แอปร้านค้าหลังจากผู้ชายถามถึงวิธีการได้รับส่วนลด และยังบอกว่าลูกค้าท่านอื่นที่ประสบปัญหาเดียวกันกับคุณ (ซึ่งก็คือปัญหาการต้องการส่วนลดแต่ไม่สามารถสมัครสมาชิกได้) ก็คิดว่ามันสะดวก แปลว่าผู้หญิงแนะนำให้ใช้แอปเพื่อรับส่วนลดมาใช้ในวันนี้ ดังนั้นจึงตอบ (B) เพื่อใช้แอปรับส่วนลดวันนี้"
+      }
+     ]
+    },
+    {
+     "id": "Q053-055",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q053-055/Q053-055_full_set.m4a",
+       "duration": 83.5,
+       "startInPart": 565.62
+      },
+      "passage": {
+       "src": "Part3/Q053-055/Q053-055_conversation.m4a",
+       "duration": 46.9,
+       "startInPart": 565.62
+      }
+     },
+     "script": [
+      {
+       "speaker": "Woman",
+       "text": "I’m working on creating a new show where people go on dates. It’s like those romance shows on TV. Have you seen anything like it?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Yes, they’re all about people trying to find love. What makes your show different?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Our idea is to not just have romance, but also let the viewers play a part in it. We want to let them decide what happens in it. But we’re not sure how to do it."
+      },
+      {
+       "speaker": "Man",
+       "text": "We know exactly how to help with that. My company knows a lot about interactive strategies. We often use online polls and votes to let people watching get involved by making choices."
+      },
+      {
+       "speaker": "Woman",
+       "text": "That’s just what we’re looking for."
+      }
+     ],
+     "questions": [
+      {
+       "number": 53,
+       "audio": {
+        "src": "Part3/Q053-055/Q053.m4a",
+        "duration": 11.7,
+        "startInPart": 612.55
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงน่าจะเป็นใครมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ผู้ผลิตรายการโทรทัศน์",
+        "B": "ที่ปรึกษาด้านการตลาด",
+        "C": "ผู้เข้าแข่งขันรายการเรียลลิตีโชว์",
+        "D": "พิธีกรรายการโทรทัศน์"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า I’m working on creating a new show where people go on dates. (ฉันกำลังผลิตรายการใหม่ที่ผู้คนไปออกเดตกัน) จากตรงนี้ เราจะเห็นได้ว่า ผู้หญิงน่าจะเป็นผู้ผลิตรายการโทรทัศน์ ดังนั้นจึงตอบ (A) ผู้ผลิตรายการโทรทัศน์"
+      },
+      {
+       "number": 54,
+       "audio": {
+        "src": "Part3/Q053-055/Q054.m4a",
+        "duration": 11.7,
+        "startInPart": 624.22
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้พูดกำลังพูดคุยเรื่องอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "รายการกีฬาใหม่",
+        "B": "ซีรีส์โรแมนติกทางทีวี",
+        "C": "รายการออกเดตใหม่",
+        "D": "รายงานข่าว"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า I’m working on creating a new show where people go on dates. (ฉันกำลังผลิตรายการใหม่ที่ผู้คนไปออกเดตกัน) และจากประโยค Our idea is to not just have romance, but also let the viewers play a part in it. (ไอเดียของเราคือไม่เพียงแค่มีความโรแมนติกเท่านั้น แต่ยังให้ผู้ชมมีส่วนร่วมด้วย) จากตรงนี้ เราจะเห็นได้ว่า ผู้พูดกำลังพูดถึงรายการออกเดตแบบเรียลลิตีแบบที่ผู้ชมมีส่วนร่วมในรายการด้วย ไม่ใช่ซีรีส์โรแมนติกทางทีวีทั่วไป ดังนั้นจึงตอบ (C) รายการออกเดตใหม่"
+      },
+      {
+       "number": 55,
+       "audio": {
+        "src": "Part3/Q053-055/Q055.m4a",
+        "duration": 13.2,
+        "startInPart": 635.96
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้ชายพูดว่าบริษัทของเขาเชี่ยวชาญด้านอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การสร้างรายการโรแมนติก",
+        "B": "การมีส่วนร่วมของผู้ชม",
+        "C": "ถ่ายทำรายการโทรทัศน์",
+        "D": "การลงคะแนนเสียงให้กับผู้เข้าแข่งขัน"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า My company knows a lot about interactive strategies. We often use online polls and votes to let people watching get involved by making choices. (บริษัทของฉันชำนาญเกี่ยวกับกลยุทธ์เชิงโต้ตอบ เรามักจะใช้การสำรวจความคิดเห็นและการโหวตออนไลน์เพื่อให้ผู้คนที่รับชมมีส่วนร่วมในการตัดสินใจเลือก) จากตรงนี้ เราจะเห็นได้ว่า บริษัทของผู้ชายเชี่ยวชาญด้านการทำให้ผู้ชมมีส่วนร่วม ดังนั้นจึงตอบ (B) การมีส่วนร่วมของผู้ชม"
+      }
+     ]
+    },
+    {
+     "id": "Q056-058",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q056-058/Q056-058_full_set.m4a",
+       "duration": 82.3,
+       "startInPart": 649.13
+      },
+      "passage": {
+       "src": "Part3/Q056-058/Q056-058_conversation.m4a",
+       "duration": 46.0,
+       "startInPart": 649.13
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "Good morning, everyone. I have some great news today. Jane has been given the new position of Team Leader because she has done an excellent job."
+      },
+      {
+       "speaker": "Woman 1",
+       "text": "Thank you very much! I’m excited to start this new job and I can’t wait to work more closely with all of you."
+      },
+      {
+       "speaker": "Woman 2",
+       "text": "Congratulations, Jane! Are we going to have a team-building event to celebrate her promotion?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Absolutely. We’re planning a small celebration next week. I will make sure to send you all the details through email. Also, I’ll be scheduling one-on-one meetings with each of you next month to talk about our plans for the future."
+      }
+     ],
+     "questions": [
+      {
+       "number": 56,
+       "audio": {
+        "src": "Part3/Q056-058/Q056.m4a",
+        "duration": 11.5,
+        "startInPart": 695.09
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้ชายจะประกาศอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "โปรเจกต์ใหม่จะเริ่มเร็ว ๆ นี้",
+        "B": "สมาชิกในทีมจะได้รับการเลื่อนตำแหน่ง",
+        "C": "จะมีคนออกจากบริษัท",
+        "D": "ออฟฟิศจะจ้างหัวหน้าทีมคนใหม่"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า I have some great news today. Jane has been given the new position of Team Leader because she has done an excellent job. (วันนี้ฉันมีข่าวดีมาบอก Jane ได้รับตำแหน่งใหม่เป็นหัวหน้าทีมเพราะเธอทำงานได้ยอดเยี่ยม) จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายประกาศเรื่องการเลื่อนตำแหน่งของสมาชิกในทีม ดังนั้นจึงตอบ (B) สมาชิกในทีมจะได้รับการเลื่อนตำแหน่ง"
+      },
+      {
+       "number": 57,
+       "audio": {
+        "src": "Part3/Q056-058/Q057.m4a",
+        "duration": 12.4,
+        "startInPart": 706.63
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "สัปดาห์หน้าจะมีจัดอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "กิจกรรมเชื่อมสัมพันธ์",
+        "B": "การประชุมแบบตัวต่อตัว",
+        "C": "การประเมินการทำงาน",
+        "D": "เซสชันการฝึกอบรม"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงถามว่า Are we going to have a team-building event to celebrate her promotion? (เราจะมีกิจกรรมเชื่อมสัมพันธ์เพื่อฉลองการเลื่อนตำแหน่งของเธอไหม) และผู้ชายตอบว่า Absolutely. We’re planning a small celebration next week. (แน่นอน เรากำลังวางแผนงานเฉลิมฉลองเล็ก ๆ ในสัปดาห์หน้า) จากตรงนี้ เราจะเห็นได้ว่า สัปดาห์หน้าจะมีงานกิจกรรมเชื่อมสัมพันธ์ดังนั้นจึงตอบ (A) กิจกรรมเชื่อมสัมพันธ์"
+      },
+      {
+       "number": 58,
+       "audio": {
+        "src": "Part3/Q056-058/Q058.m4a",
+        "duration": 12.4,
+        "startInPart": 718.99
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ชายพูดว่าเขาจะทำอะไรในเดือนหน้า",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "จัดงานใหญ่ของบริษัท",
+        "B": "เริ่มต้นแคมเปญการตลาดใหม่",
+        "C": "จัดการประชุมแบบรายบุคคล",
+        "D": "เสนอเวิร์กช็อปการพัฒนา"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า Also, I’ll be scheduling one-on-one meetings with each of you next month to talk about our plans for the future. (นอกจากนี้ ฉันจะจัดตารางการประชุมแบบตัวต่อตัวกับพวกคุณแต่ละคนในเดือนหน้าเพื่อพูดคุยเกี่ยวกับแผนการของเราในอนาคต) จากตรงนี้ เราจะเห็นได้ว่า เดือนหน้าผู้ชายจะจัดการประชุมกับพนักงานในทีมเป็นรายบุคคล ดังนั้นจึงตอบ (C) จัดการประชุมแบบรายบุคคล"
+      }
+     ]
+    },
+    {
+     "id": "Q059-061",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q059-061/Q059-061_full_set.m4a",
+       "duration": 82.3,
+       "startInPart": 731.42
+      },
+      "passage": {
+       "src": "Part3/Q059-061/Q059-061_conversation.m4a",
+       "duration": 45.2,
+       "startInPart": 731.42
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "Hi, I noticed you’re here for the car check-up. I’m the one who will look at your car today."
+      },
+      {
+       "speaker": "Woman",
+       "text": "Yes, thank you. I’m here because my car has been making a strange noise, and I’m worried it won’t last until April."
+      },
+      {
+       "speaker": "Man",
+       "text": "I understand. Let’s make sure everything is in order. I’ll check the engine and the brakes first. Is there a specific reason you’re concerned about your car’s condition for April?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Actually, yes. It’s going to be a two-week road trip across the country. I really hope the car can be fixed before then."
+      },
+      {
+       "speaker": "Man",
+       "text": "Don’t worry. We’ll have it running smoothly for your trip."
+      }
+     ],
+     "questions": [
+      {
+       "number": 59,
+       "audio": {
+        "src": "Part3/Q059-061/Q059.m4a",
+        "duration": 11.7,
+        "startInPart": 776.62
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ชายน่าจะเป็นใครมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "คนขายรถ",
+        "B": "ตัวแทนการท่องเที่ยว",
+        "C": "ช่างซ่อมรถ",
+        "D": "ผู้จัดการโรงแรม"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า Hi, I noticed you’re here for the car check-up. I’m the one who will look at your car today. (สวัสดี ฉันสังเกตเห็นว่าคุณมาที่นี่เพื่อตรวจสภาพรถ วันนี้ฉันจะเป็นคนดูแลรถของคุณเอง) จากตรงนี้ เราจะเห็นได้ว่า การที่ผู้ชายบอกว่าจะเป็นคนดูแลรถให้ในขณะที่ผู้หญิงมาเพื่อตรวจสภาพรถ แปลว่าผู้ชายน่าจะเป็นช่างซ่อมรถมากที่สุด ดังนั้นจึงตอบ (C) ช่างซ่อมรถ"
+      },
+      {
+       "number": 60,
+       "audio": {
+        "src": "Part3/Q059-061/Q060.m4a",
+        "duration": 12.5,
+        "startInPart": 788.29
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "หัวข้อหลักของการสนทนาคืออะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การวางแผนการขับรถเที่ยว",
+        "B": "การจองรถเช่า",
+        "C": "การบำรุงรักษาและการซ่อมแซมรถยนต์",
+        "D": "คำแนะนำการเดินทาง"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่าเป็นช่างซ่อมรถที่จะตรวจสภาพรถให้ และผู้หญิงก็เล่าถึงปัญหาของรถ จากประโยค I’m here because my car has been making a strange noise (ฉันมาที่นี่เพราะรถของฉันมีเสียงแปลก ๆ) และยังบอกว่าต้องการให้รถซ่อมเสร็จก่อนเดือนเมษายน จากตรงนี้ เราจะเห็นได้ว่า หัวข้อหลักของการสนทนาเกี่ยวข้องกับการซ่อมแซมรถยนต์ ดังนั้นจึงตอบ (C) การบำรุงรักษาและการซ่อมแซมรถยนต์"
+      },
+      {
+       "number": 61,
+       "audio": {
+        "src": "Part3/Q059-061/Q061.m4a",
+        "duration": 12.9,
+        "startInPart": 800.82
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ตามที่ผู้หญิงพูด จะเกิดอะไรขึ้นในเดือนเมษายน",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เธอจะซ่อมรถ",
+        "B": "เธอจะไปเที่ยวทางไกลโดยใช้รถ",
+        "C": "เธอจะซื้อรถใหม่",
+        "D": "เธอจะย้ายไปอยู่ประเทศใหม่"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายถามว่า Is there a specific reason you’re concerned about your car’s condition for April? (มีเหตุผลอะไรที่คุณกังวลเกี่ยวกับสภาพรถของคุณในเดือนเมษายนหรือไม่) แล้วผู้หญิงตอบว่า It’s going to be a two-week road trip across the country. (จะมีการเดินทางไกลโดยใช้รถไปทั่วประเทศเป็นเวลาสองสัปดาห์) จากตรงนี้ เราจะเห็นได้ว่า ผู้หญิงจะใช้รถเดินทางไกลในเดือนเมษายน ดังนั้นจึงตอบ (B) เธอจะไปเที่ยวทางไกลโดยใช้รถ"
+      }
+     ]
+    },
+    {
+     "id": "Q062-064",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q062-064/Q062-064_full_set.m4a",
+       "duration": 82.7,
+       "startInPart": 813.71
+      },
+      "passage": {
+       "src": "Part3/Q062-064/Q062-064_conversation.m4a",
+       "duration": 43.7,
+       "startInPart": 813.71
+      }
+     },
+     "script": [
+      {
+       "speaker": "Woman",
+       "text": "Welcome to the Grand Sports Complex. How can I help you today?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Hi, I heard about a Fitness Expo happening here. Could you tell me how to get there?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Absolutely. We’re standing in the Main Entrance now. If you look over there, you‘ll see the court. Just head in that direction, the expo is set up in the room right after it, where we host our big events."
+      },
+      {
+       "speaker": "Man",
+       "text": "Thanks a lot. Also, does my entrance ticket cover the expo?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Yes, it includes access to all the events and areas today. No extra cost."
+      }
+     ],
+     "questions": [
+      {
+       "number": 62,
+       "audio": {
+        "src": "Part3/Q062-064/Q062.m4a",
+        "duration": 12.2,
+        "startInPart": 857.42
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ทำไมผู้ชายถึงคุยกับผู้หญิง",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อซื้อตั๋ว",
+        "B": "เพื่อสอบถามเส้นทาง",
+        "C": "เพื่อตามหาสนาม",
+        "D": "เพื่อสอบถามเกี่ยวกับสปอร์ตคอมเพล็กซ์"
+       },
+       "explanationTh": "จากในบทสนทนา ประโยคแรกที่ผู้ชายถามผู้หญิงคือ I heard about a Fitness Expo happening here. Could you tell me how to get there? (ฉันได้ยินมาว่ามีงาน Fitness Expo จัดขึ้นที่นี่ คุณช่วยบอกฉันหน่อยได้ไหมว่าจะไปที่นั่นได้อย่างไร) จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายเข้าไปคุยกับผู้หญิงเพื่อสอบถามเส้นทางไปงานแสดงสินค้า ดังนั้นจึงตอบ (B) เพื่อสอบถามเส้นทาง"
+      },
+      {
+       "number": 63,
+       "audio": {
+        "src": "Part3/Q062-064/Q063.m4a",
+        "duration": 13.5,
+        "startInPart": 869.59
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "จากภาพ ผู้หญิงบอกให้ผู้ชายไปที่ไหน",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ไปที่ Basketball Court",
+        "B": "ไปที่ Main Entrance",
+        "C": "ไปที่ Apex Arena",
+        "D": "ไปที่ Champions’ Field"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า We’re standing in the Main Entrance now. If you look over there, you’ll see the court. Just head in that direction, the expo is set up in the room right after it. (ตอนนี้เรากำลังยืนอยู่ที่ Main Entrance มองไปตรงนั้นก็จะเจอสนาม เดินตรงไปทางนั้น งานแสดงสินค้าก็จะจัดขึ้นในห้องถัดไปเลย) และจากภาพ เราจะเห็นได้ว่า ถ้าอยู่จาก Main Entrance มองไปทางสนาม (the court) ซึ่งสนามในที่นี้ตีความได้ว่าคือ Basketball Court ผู้หญิงบอกว่างานแสดงสินค้าอยู่ถัดจากสนามบาสเก็ตบอล แปลว่าผู้หญิงบอกให้ผู้ชายไป Apex Arena ซึ่งเป็นสถานที่จัดงาน ดังนั้นจึงตอบ (C) ไปที่ Apex Arena",
+       "needsGraphic": true,
+       "graphic": null
+      },
+      {
+       "number": 64,
+       "audio": {
+        "src": "Part3/Q062-064/Q064.m4a",
+        "duration": 13.3,
+        "startInPart": 883.12
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้หญิงพูดอะไรเกี่ยวกับตั๋วเข้าชม",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "มันครอบคลุมทุกอย่าง",
+        "B": "จำเป็นต้องชำระเงินเพิ่มเติมสำหรับงานแสดงสินค้า",
+        "C": "มันมีไว้สำหรับยิมเท่านั้น",
+        "D": "ไม่จำเป็นต้องใช้ในวันนี้"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายถามว่า Does my entrance ticket cover the expo? (ตั๋วเข้าชมของฉันครอบคลุมงานแสดงสินค้าหรือไม่) และผู้หญิงได้ตอบว่า It includes access to all the events and areas today. No extra cost. (มันรวมการเข้าถึงกิจกรรมและพื้นที่ทั้งหมดในวันนี้ ไม่มีค่าใช้จ่ายเพิ่มเติม) จากตรงนี้ เราจะเห็นได้ว่าตั๋วเข้าชมครอบคลุมทุกอย่าง ดังนั้นจึงตอบ (A) มันครอบคลุมทุกอย่าง"
+      }
+     ]
+    },
+    {
+     "id": "Q065-067",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q065-067/Q065-067_full_set.m4a",
+       "duration": 76.8,
+       "startInPart": 896.42
+      },
+      "passage": {
+       "src": "Part3/Q065-067/Q065-067_conversation.m4a",
+       "duration": 39.3,
+       "startInPart": 896.42
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "Hi! Are you getting ready for Fashion Week?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Hi! Yeah, it’s been pretty busy, but I’m excited. I’ve been designing and sewing like crazy for my new collection."
+      },
+      {
+       "speaker": "Man",
+       "text": "That’s awesome! But I noticed you’re only coming on the last day. Why’s that?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "I’ve got fittings and meetings with suppliers the other days. But I wouldn’t miss the grand finale for anything."
+      },
+      {
+       "speaker": "Man",
+       "text": "Ah, I totally get it. I’ll be showcasing my latest collection on the second day. It’s a pity you won’t be able to see it."
+      }
+     ],
+     "questions": [
+      {
+       "number": 65,
+       "audio": {
+        "src": "Part3/Q065-067/Q065.m4a",
+        "duration": 11.9,
+        "startInPart": 935.72
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้พูดน่าจะเป็นใครมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "นายแบบ, นางแบบ",
+        "B": "ผู้จัดงาน",
+        "C": "นักออกแบบแฟชั่น",
+        "D": "นักท่องเที่ยว"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงบอกว่า I’ve been designing and sewing like crazy for my new collection. (ฉันออกแบบและตัดเย็บอย่างบ้าคลั่งสำหรับคอลเลกชันใหม่ของฉัน) ส่วนผู้ชายก็ได้บอกว่า I’ll be showcasing my latest collection on the second day. (ฉันจะจัดแสดงคอลเลกชันล่าสุดของฉันในวันที่สอง) จากตรงนี้ เราจะเห็นได้ว่า ผู้พูดทั้งสองคนน่าจะเป็นนักออกแบบแฟชั่น เพราะมีคอลเลกชันเป็นของตัวเองและพูดถึงการออกแบบและตัดเย็บเสื้อผ้า ดังนั้นจึงตอบ (C) นักออกแบบแฟชั่น"
+      },
+      {
+       "number": 66,
+       "audio": {
+        "src": "Part3/Q065-067/Q066.m4a",
+        "duration": 13.8,
+        "startInPart": 947.65
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "จากภาพ ผู้หญิงจะเข้าร่วมงาน Fashion Week เมื่อไหร่",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "9 ธันวาคม",
+        "B": "10 ธันวาคม",
+        "C": "15 ธันวาคม",
+        "D": "16 ธันวาคม"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า But I noticed you’re only coming on the last day. (แต่ฉันสังเกตเห็นว่าคุณจะเข้าร่วมในวันสุดท้ายเท่านั้น) เป็นการบอกว่าผู้หญิงจะเข้าร่วมแค่วันสุดท้าย และจากภาพ วันสุดท้ายของงานคือวันที่ 15 ธันวาคม (งานปาร์ตี VIP ไม่นับเป็นวันงานแสดงโชว์) ดังนั้นจึงตอบ (C) 15 ธันวาคม",
+       "needsGraphic": true,
+       "graphic": null
+      },
+      {
+       "number": 67,
+       "audio": {
+        "src": "Part3/Q065-067/Q067.m4a",
+        "duration": 11.8,
+        "startInPart": 961.42
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้ชายพูดว่าเขาจะทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เข้าร่วมการแสดงรอบสุดท้าย",
+        "B": "จัดแสดงผลงานการออกแบบของเขา",
+        "C": "ซื้อตั๋ว",
+        "D": "พบปะกับซัพพลายเออร์"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า I’ll be showcasing my latest collection on the second day. (ฉันจะจัดแสดงคอลเลกชันล่าสุดของฉันในวันที่สอง) จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายพูดว่าเขาจะจัดแสดงผลงานการออกแบบเสื้อผ้าคอลเลกชันใหม่ของเขา ดังนั้นจึงตอบ (B) จัดแสดงผลงานการออกแบบของเขา"
+      }
+     ]
+    },
+    {
+     "id": "Q068-070",
+     "audio": {
+      "fullSet": {
+       "src": "Part3/Q068-070/Q068-070_full_set.m4a",
+       "duration": 87.7,
+       "startInPart": 973.25
+      },
+      "passage": {
+       "src": "Part3/Q068-070/Q068-070_conversation.m4a",
+       "duration": 49.8,
+       "startInPart": 973.25
+      }
+     },
+     "script": [
+      {
+       "speaker": "Man",
+       "text": "Hi, I read some online reviews about the laptop that has a high-speed processor and excellent graphics. I’m not sure of the name, though."
+      },
+      {
+       "speaker": "Woman",
+       "text": "From the features you mentioned, I think I know a laptop that you’re looking for. You can find them in aisle 4, under our Work & Play section."
+      },
+      {
+       "speaker": "Man",
+       "text": "Great, thanks. I’ll check it out. Do you offer delivery for laptops?"
+      },
+      {
+       "speaker": "Woman",
+       "text": "Absolutely! We offer free delivery on orders over $500. Otherwise, it’s a flat fee of $20. May I have your address to check the delivery cost?"
+      },
+      {
+       "speaker": "Man",
+       "text": "Oh, I’d have to double check that with my roommate first. Can I just email you later this afternoon?"
+      }
+     ],
+     "questions": [
+      {
+       "number": 68,
+       "audio": {
+        "src": "Part3/Q068-070/Q068.m4a",
+        "duration": 12.2,
+        "startInPart": 1023.06
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้ชายตัดสินใจเลือกแล็ปท็อปอย่างไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เขาอ่านรีวิวจากออนไลน์",
+        "B": "พนักงานช่วยเขาเลือก",
+        "C": "เขาทดสอบพวกมันในร้าน",
+        "D": "เขาดูที่ราคา"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้ชายบอกว่า I read some online reviews about the laptop that has a high-speed processor and excellent graphics. I’m not sure of the name, though. (ฉันอ่านรีวิวออนไลน์เกี่ยวกับแล็ปท็อปที่มีโปรเซสเซอร์ความเร็วสูงและกราฟิกที่ยอดเยี่ยมมา แต่ฉันไม่แน่ใจว่าชื่อรุ่นอะไร) จากตรงนี้ เราจะเห็นได้ว่า เขาตัดสินใจเลือกแล็ปท็อปมาตั้งแต่อ่านรีวิวออนไลน์แล้ว เพียงแต่จำชื่อไม่ได้จึงมาถามพนักงาน ดังนั้นจึงตอบ (A) เขาอ่านรีวิวจากออนไลน์"
+      },
+      {
+       "number": 69,
+       "audio": {
+        "src": "Part3/Q068-070/Q069.m4a",
+        "duration": 13.4,
+        "startInPart": 1035.25
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "จากภาพ ผู้ชายเลือกแล็ปท็อปเครื่องไหน",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "WP-100",
+        "B": "GP-200",
+        "C": "PT-X5",
+        "D": "PT-X4"
+       },
+       "explanationTh": "จากในบทสนทนา ผู้หญิงที่น่าจะเป็นพนักงานขายบอกว่า You can find them in aisle 4, under our Work & Play section. (สามารถหาเจอได้ที่ทางเดิน 4 ในโซน Work & Play) ซึ่งเป็นการบอกตำแหน่งแล็ปท็อปที่ผู้ชายกำลังตามหา และจากภาพ แล็ปท็อปที่อยู่ในโซน Work & Play ก็คือรุ่น PT-X5 ดังนั้นจึงตอบ (C) PT-X5",
+       "needsGraphic": true,
+       "graphic": null
+      },
+      {
+       "number": 70,
+       "audio": {
+        "src": "Part3/Q068-070/Q070.m4a",
+        "duration": 12.3,
+        "startInPart": 1048.69
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ทำไมผู้ชายต้องส่งอีเมลกลับในภายหลัง",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เขาต้องการยืนยันคำสั่งซื้อ",
+        "B": "เขาต้องตรวจสอบราคา",
+        "C": "เขาจำเป็นต้องยืนยันที่อยู่ของเขา",
+        "D": "เขาต้องการเวลาในการตัดสินใจมากกว่านี้"
+       },
+       "explanationTh": "จากในบทสนทนา หลังจากที่ผู้หญิงถาม May I have your address to check the delivery cost? (ฉันขอที่อยู่ของคุณเพื่อตรวจสอบค่าจัดส่งได้ไหม) ผู้ชายตอบว่า I’d have to double check that with my roommate first. Can I just email you later this afternoon? (ฉันต้องตรวจสอบมันกับเพื่อนร่วมห้องอีกครั้งก่อน ฉันขอส่งอีเมลถึงคุณภายหลังช่วงบ่ายนี้ได้ไหม) จากตรงนี้ เราจะเห็นได้ว่า ผู้ชายไม่สามารถตอบคำถามเรื่องที่อยู่จัดส่งได้ทันที เพราะน่าจะไม่แน่ใจเรื่องที่อยู่ จึงขอตรวจสอบกับเพื่อนร่วมห้องก่อน แล้วจะขออีเมลกลับภายหลัง ดังนั้นจึงตอบ (C) เขาจำเป็นต้องยืนยันที่อยู่ของเขา"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "directionsAudio": "Part4/00_Part4_Directions.m4a",
+   "fullAudio": "Full_Parts/Part4_full.m4a",
+   "groups": [
+    {
+     "id": "Q071-073",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q071-073/Q071-073_full_set.m4a",
+       "duration": 74.5,
+       "startInPart": 23.23
+      },
+      "passage": {
+       "src": "Part4/Q071-073/Q071-073_talk.m4a",
+       "duration": 37.5,
+       "startInPart": 23.23
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Good afternoon, Mr. Rodriguez! This is Hailee from the front desk at the Royal Hotel. I hope you’re having a wonderful stay with us. I wanted to confirm your request for room cleaning while you’re away. To make sure our housekeeping team can access your room, could you please drop by the front desk before heading out and give us your room key? This way, we can keep up our high standard service while respecting your privacy. Thank you for your cooperation, and enjoy the rest of your day!"
+      }
+     ],
+     "questions": [
+      {
+       "number": 71,
+       "audio": {
+        "src": "Part4/Q071-073/Q071.m4a",
+        "duration": 12.0,
+        "startInPart": 60.76
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้พูดน่าจะเป็นใครมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "พนักงานต้อนรับของโรงแรม",
+        "B": "แม่บ้าน",
+        "C": "ไกด์นำเที่ยว",
+        "D": "ผู้จัดการร้านอาหาร"
+       },
+       "explanationTh": "สังเกตจากประโยค This is Hailee from the front desk at the Royal Hotel. (นี่คือ Hailee จากแผนกต้อนรับของโรงแรม Royal) จะเห็นได้ว่า ผู้พูดน่าจะเป็นพนักงานต้อนรับของโรงแรมมากที่สุด ดังนั้นจึงตอบ (A) พนักงานต้อนรับของโรงแรม"
+      },
+      {
+       "number": 72,
+       "audio": {
+        "src": "Part4/Q071-073/Q072.m4a",
+        "duration": 11.8,
+        "startInPart": 72.74
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้พูดโทรมาเรื่องอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การจองห้องพักในโรงแรม",
+        "B": "ยืนยันคำขอของลูกค้า",
+        "C": "ให้บริการรูมเซอร์วิส",
+        "D": "การเปลี่ยนกุญแจห้อง"
+       },
+       "explanationTh": "สังเกตจากประโยค I wanted to confirm your request for room cleaning while you’re away. (ฉันต้องการยืนยันคำขอทำความสะอาดห้องของคุณในขณะที่คุณไม่อยู่) จะเห็นได้ว่า เป็นการยืนยันบริการที่ลูกค้าร้องขอมาเอง ไม่ใช่การเสนอรูมเซอร์วิสหรืออื่น ๆ ดังนั้นจึงตอบ (B) ยืนยันคำขอของลูกค้า"
+      },
+      {
+       "number": 73,
+       "audio": {
+        "src": "Part4/Q071-073/Q073.m4a",
+        "duration": 13.2,
+        "startInPart": 84.53
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ทำไมผู้ฟังจึงถูกขอให้แวะมาที่แผนกต้อนรับ",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อรับพัสดุ",
+        "B": "เพื่อชำระค่าธรรมเนียมเพิ่มเติม",
+        "C": "เพื่อจองห้องพัก",
+        "D": "เพื่อมอบกุญแจห้อง"
+       },
+       "explanationTh": "สังเกตจากประโยค Could you please drop by the front desk before heading out and give us your room key? (โปรดแวะมาที่แผนกต้อนรับก่อนออกจากโรงแรมและมอบกุญแจห้องให้เราได้ไหม) จะเห็นได้ว่า ผู้ฟังถูกขอร้องให้มาที่แผนกต้อนรับเพื่อส่งมอบกุญแจห้องให้พนักงาน ดังนั้นจึงตอบ (D) เพื่อมอบกุญแจห้อง"
+      }
+     ]
+    },
+    {
+     "id": "Q074-076",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q074-076/Q074-076_full_set.m4a",
+       "duration": 77.7,
+       "startInPart": 97.76
+      },
+      "passage": {
+       "src": "Part4/Q074-076/Q074-076_talk.m4a",
+       "duration": 39.5,
+       "startInPart": 97.76
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Good morning, valued customers! This is Ashton from Green Valley Grocery. Tomorrow, we’re having a fun cooking event on the second floor. Our chef will show you how to make delicious meals and give you some cooking tips. You can taste the food and learn new recipes to try at home. But here’s the best part: If you attend the cooking event and fill out our quick survey by May 28th, you’ll have a chance to win a free coupon! Don’t miss out on the cooking event and your chance to win! See you there!"
+      }
+     ],
+     "questions": [
+      {
+       "number": 74,
+       "audio": {
+        "src": "Part4/Q074-076/Q074.m4a",
+        "duration": 12.1,
+        "startInPart": 137.23
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ประกาศนี้เกิดขึ้นที่ไหน",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ที่ร้านขายเสื้อผ้า",
+        "B": "ที่ร้านฮาร์ดแวร์",
+        "C": "ที่ร้านขายของชำ",
+        "D": "ที่ร้านเครื่องใช้ไฟฟ้า"
+       },
+       "explanationTh": "จากในประกาศ มีการพูด Good morning, valued customers! This is Ashton from Green Valley Grocery. (สวัสดีตอนเช้าคุณลูกค้าผู้มีอุปการะคุณทุกท่าน นี่คือ Ashton จากร้านขายของชำ Green Valley) จะเห็นได้ว่าชื่อร้านค้า Green Valley Grocery มีคำว่าร้านขายของชำ (Grocery) การประกาศนี้จึงอยู่ที่ร้านขายของชำ ดังนั้นจึงตอบ (C) ที่ร้านขายของชำ"
+      },
+      {
+       "number": 75,
+       "audio": {
+        "src": "Part4/Q074-076/Q075.m4a",
+        "duration": 13.0,
+        "startInPart": 149.3
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "พรุ่งนี้ผู้ฟังจะทำอะไรบนชั้นสองได้บ้าง",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ซื้อสินค้าลดราคา",
+        "B": "ทำอาหาร",
+        "C": "รับสินค้าฟรี",
+        "D": "เข้าร่วมงานทำอาหาร"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า Tomorrow, we’re having a fun cooking event on the second floor. (พรุ่งนี้มีกิจกรรมทำอาหารสนุก ๆ ที่ชั้น 2) แปลว่า ผู้ฟังสามารถเข้าร่วมงานทำอาหารได้ ทั้งนี้ ในประกาศไม่ได้มีบอกว่า สามารถทำอาหาร รับสินค้าฟรี หรือซื้อสินค้าลดราคาได้ ดังนั้นจึงตอบ (D) เข้าร่วมงานทำอาหาร"
+      },
+      {
+       "number": 76,
+       "audio": {
+        "src": "Part4/Q074-076/Q076.m4a",
+        "duration": 13.2,
+        "startInPart": 162.3
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้ฟังควรทำอะไรภายในวันที่ 28 พฤษภาคม",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "มีส่วนร่วมในการทำแบบสอบถาม",
+        "B": "เปิดใช้งานคูปอง",
+        "C": "ซื้อของชำ",
+        "D": "แชร์สูตรอาหารทางออนไลน์"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า If you attend the cooking event and fill out our quick survey by May 28th, you’ll have a chance to win a free coupon! (หากคุณเข้าร่วมกิจกรรมทำอาหารและกรอกแบบสอบถามสั้น ๆ ภายในวันที่ 28 พฤษภาคม คุณจะมีโอกาสลุ้นรับคูปองฟรี) จะเห็นได้ว่าเป็นการบอกให้ผู้ฟังทำแบบสอบถามภายในวันที่ 28 พฤษภาคม ดังนั้นจึงตอบ (A) มีส่วนร่วมในการทำแบบสอบถาม"
+      }
+     ]
+    },
+    {
+     "id": "Q077-079",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q077-079/Q077-079_full_set.m4a",
+       "duration": 77.0,
+       "startInPart": 175.46
+      },
+      "passage": {
+       "src": "Part4/Q077-079/Q077-079_talk.m4a",
+       "duration": 38.2,
+       "startInPart": 175.46
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Hello, everyone. Thank you for gathering today. I wanted to talk about an important update. Some client data was accidentally shared. So, we’re making some changes to keep everything more secure. We’re putting in a new rule to make sure our clients’ private data stays safe. From now on, we’ll be using encrypted methods for all communications containing sensitive information. Richard, could you help email copies of the new rules to everyone or print them and put them in the break room."
+      }
+     ],
+     "questions": [
+      {
+       "number": 77,
+       "audio": {
+        "src": "Part4/Q077-079/Q077.m4a",
+        "duration": 11.9,
+        "startInPart": 213.63
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ทำไมถึงเรียกประชุม",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อหารือเกี่ยวกับกลยุทธ์ทางธุรกิจ",
+        "B": "เพื่อแนะนำพนักงานใหม่",
+        "C": "เพื่อแจ้งให้พนักงานทราบถึงนโยบายใหม่",
+        "D": "เพื่อประกาศการเปลี่ยนแปลงของกำหนดการ"
+       },
+       "explanationTh": "จากในประกาศ หลังจากขอบคุณที่เข้าร่วมประชุมและบอกว่ามีเรื่องสำคัญจะแจ้งให้ทราบแล้ว ได้มีการพูดว่า Some client data was accidentally shared. So, we’re making some changes to keep everything more secure. We’re putting in a new rule to make sure our clients’ private data stays safe. (ข้อมูลลูกค้าบางส่วนถูกแชร์โดยไม่ตั้งใจ ดังนั้นเราจึงเปลี่ยนแปลงบางอย่างเพื่อให้ทุกอย่างปลอดภัยยิ่งขึ้น เรากำลังวางกฎใหม่เพื่อให้แน่ใจว่าข้อมูลส่วนตัวของลูกค้าของเราจะปลอดภัย) จากประโยคนี้ จะเห็นได้ว่าสาเหตุที่เรียกประชุมคือเพื่อแจ้งให้พนักงานทราบถึงนโยบายใหม่ ที่จะแก้ไขปัญหาข้อมูลรั่วไหลของลูกค้า ดังนั้นจึงตอบ (C) เพื่อแจ้งให้พนักงานทราบถึงนโยบายใหม่"
+      },
+      {
+       "number": 78,
+       "audio": {
+        "src": "Part4/Q077-079/Q078.m4a",
+        "duration": 14.7,
+        "startInPart": 225.53
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ทำไมผู้พูดจึงบอกว่า “ข้อมูลลูกค้าบางส่วนรั่วไหลโดยไม่ตั้งใจ”",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อตำหนิการทำงานของทีม",
+        "B": "เพื่ออธิบายถึงที่มาของกฎใหม่",
+        "C": "เพื่อเน้นย้ำความสำเร็จล่าสุด",
+        "D": "เพื่อขอข้อเสนอแนะจากทีม"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า Some client data was accidentally share. (ข้อมูลลูกค้าบางส่วนรั่วไหลโดยไม่ตั้งใจ) ก่อนจะพูดว่า So, we’re making some changes to keep everything more secure. We’re putting in a new rule… (ดังนั้นเราจึงเปลี่ยนแปลงบางอย่างเพื่อให้ทุกอย่างปลอดภัยยิ่งขึ้น เรากำลังวางกฎใหม่…) จะเห็นได้ว่า ผู้พูดยกเรื่องข้อมูลลูกค้ารั่วไหลออกมาพูดก่อนจะแนะนำกฎใหม่ เพื่อบอกถึงปัญหาที่เป็นสาเหตุของการเปลี่ยนแปลงกฎใหม่ ดังนั้นจึงตอบ (B) เพื่ออธิบายถึงที่มาของกฎใหม่"
+      },
+      {
+       "number": 79,
+       "audio": {
+        "src": "Part4/Q077-079/Q079.m4a",
+        "duration": 12.2,
+        "startInPart": 240.24
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้พูดขอให้ Richard ทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เตรียมรายงาน",
+        "B": "จัดระเบียบห้องพักเบรก",
+        "C": "จัดตารางการประเมินผลการทำงาน",
+        "D": "แจกจ่ายสำเนานโยบายใหม่"
+       },
+       "explanationTh": "จากในประกาศ ผู้พูดบอกว่า Richard, could you help email copies of the new rules to everyone or print them and put them in the break room. (Richard คุณช่วยส่งอีเมลสำเนากฎใหม่ให้ทุกคนทางอีเมลหรือพิมพ์มันและวางไว้ในห้องพักได้ไหม) จะเห็นได้ว่าผู้พูดขอให้ Richard แจกจ่ายสำเนานโยบายใหม่ให้แก่พนักงานคนอื่น ๆ ดังนั้นจึงตอบ (D) แจกจ่ายสำเนานโยบายใหม่"
+      }
+     ]
+    },
+    {
+     "id": "Q080-082",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q080-082/Q080-082_full_set.m4a",
+       "duration": 86.0,
+       "startInPart": 252.49
+      },
+      "passage": {
+       "src": "Part4/Q080-082/Q080-082_talk.m4a",
+       "duration": 48.4,
+       "startInPart": 252.49
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Good afternoon, everyone! I’m Olivia Brown, a Product Specialist with Tech Innovations, and I’m joining you live from our headquarters in San Francisco. Today, I’m super excited to introduce you to our newest product, the XTab Ultra. This isn’t just any tablet; it stands out because of its incredible battery life. Imagine using your tablet all day for work, watching your favorite shows, or playing games without worrying about running out of power. That’s what makes the XTab Ultra so unique. If you’re interested and want to learn more about the XTab Ultra, please check out our website. Just go to www.xtabultra.com."
+      }
+     ],
+     "questions": [
+      {
+       "number": 80,
+       "audio": {
+        "src": "Part4/Q080-082/Q080.m4a",
+        "duration": 12.2,
+        "startInPart": 300.87
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้พูดกำลังพูดถึงผลิตภัณฑ์อะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "สมาร์ทวอทช์",
+        "B": "สมาร์ทโฟน",
+        "C": "โน้ตบุ๊ก",
+        "D": "คอมพิวเตอร์แท็บเล็ต"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า This isn’t just any tablet. (นี่ไม่ใช่แค่แท็บเล็ตทั่วไป) สามารถตีความได้ว่า ผลิตภัณฑ์ที่กำลังพูดถึงคือแท็บเล็ต ดังนั้นจึงตอบ (D) คอมพิวเตอร์แท็บเล็ต"
+      },
+      {
+       "number": 81,
+       "audio": {
+        "src": "Part4/Q080-082/Q081.m4a",
+        "duration": 12.2,
+        "startInPart": 313.11
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "มีอะไรพิเศษเกี่ยวกับผลิตภัณฑ์นี้",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "อายุการใช้งานแบตเตอรี่",
+        "B": "น้ำหนัก",
+        "C": "หน้าจอ",
+        "D": "ราคาต่ำ"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า It stands out because of its incredible battery life. (มันโดดเด่นด้วยอายุการใช้งานแบตเตอรี่ที่น่าทึ่ง) จะเห็นได้ว่า สิ่งที่พิเศษของสินค้านี้คืออายุการใช้งานแบตเตอรี่ ดังนั้นจึงตอบ (A) อายุการใช้งานแบตเตอรี่"
+      },
+      {
+       "number": 82,
+       "audio": {
+        "src": "Part4/Q080-082/Q082.m4a",
+        "duration": 13.2,
+        "startInPart": 325.3
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "ผู้พูดแนะนำให้ผู้ฟังบางคนทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "อัปเกรดแบตเตอรี่",
+        "B": "เยี่ยมชมเว็บไซต์",
+        "C": "ชาร์จแท็บเล็ต",
+        "D": "แบ่งปันข่าวบนโซเชียลมีเดีย"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า If you’re interested and want to learn more about the XTab Ultra, please check out our website. (หากคุณสนใจและต้องการเรียนรู้เพิมเติมเกี่ยวกับ XTab ่Ultra สามารถเยี่ยมชมได้ที่เว็บไซต์ของเรา) ดังนั้นผู้พูดแนะนำให้ผู้ฟังบางคนที่สนใจเยี่ยมชมเว็บไซต์ดังนั้นจึงตอบ (B) เยี่ยมชมเว็บไซต์"
+      }
+     ]
+    },
+    {
+     "id": "Q083-085",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q083-085/Q083-085_full_set.m4a",
+       "duration": 81.0,
+       "startInPart": 338.53
+      },
+      "passage": {
+       "src": "Part4/Q083-085/Q083-085_talk.m4a",
+       "duration": 43.5,
+       "startInPart": 338.53
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Hello, team! I want to start by saying a huge congratulations to all of you for reaching our sales goals this quarter. We sold 20% more than last time, which is awesome and shows how hard you’ve worked. Also, we’ve been getting lots of good comments from our customers. They’ve been filling out surveys and talking to us directly, saying how much they appreciate the friendly service. To say thank you, we’re planning a team celebration for us next week. We’ll go to “The Riverside Café.” It's a nice place by the river with tasty food and a pretty view. Thanks again for everything!"
+      }
+     ],
+     "questions": [
+      {
+       "number": 83,
+       "audio": {
+        "src": "Part4/Q083-085/Q083.m4a",
+        "duration": 12.0,
+        "startInPart": 382.0
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้พูดแสดงความยินดีกับใคร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ลูกค้า",
+        "B": "คณะผู้บริหาร",
+        "C": "ทีมงานขาย",
+        "D": "พันธมิตรทางธุรกิจ"
+       },
+       "explanationTh": "จากบทพูด มีการพูดแสดงความยินดีที่ reaching sales goals this quarter ซึ่งก็คือการบรรลุเป้าหมายยอดขายในไตรมาสนี้ และการบอกว่าลูกค้าชอบ the friendly service (การบริการที่เป็นมิตร) จากบริบทเหล่านี้ จะเห็นได้ว่าผู้พูดแสดงความยินดีกับคนที่ทำหน้าที่เกี่ยวกับการขายและการบริการลูกค้า ซึ่งคือทีมงานขาย ดังนั้นจึงตอบ (C) ทีมงานขาย"
+      },
+      {
+       "number": 84,
+       "audio": {
+        "src": "Part4/Q083-085/Q084.m4a",
+        "duration": 12.8,
+        "startInPart": 394.0
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ตามที่ผู้พูดกล่าว ลูกค้าชอบอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ราคาที่ต่ำ",
+        "B": "ที่ตั้งร้าน",
+        "C": "ความเป็นกันเองของพนักงาน",
+        "D": "คุณภาพของสินค้า"
+       },
+       "explanationTh": "สังเกตจากประโยค They’ve been filling out surveys and talking to us directly, saying how much they appreciate the friendly service. (พวกเขากรอกแบบสำรวจและพูดคุยกับเราโดยตรง โดยบอกว่าพวกเขาซาบซึ้งกับบริการที่เป็นมิตรมากแค่ไหน) จะเห็นได้ว่า ลูกค้าชอบความเป็นมิตรของพนักงาน ดังนั้นจึงตอบ (C) ความเป็นกันเองของพนักงาน"
+      },
+      {
+       "number": 85,
+       "audio": {
+        "src": "Part4/Q083-085/Q085.m4a",
+        "duration": 12.7,
+        "startInPart": 406.83
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้ฟังมีแนวโน้มจะทำอะไรในสัปดาห์หน้ามากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "รับประทานอาหารกลางวันกับทีม",
+        "B": "เข้าร่วมการประชุมการขาย",
+        "C": "เข้าเซสชันการฝึกอบรม",
+        "D": "เริ่มแคมเปญการขายใหม่"
+       },
+       "explanationTh": "สังเกตจากประโยค To say thank you, we’re planning a team celebration for us next week. (เพื่อเป็นการขอบคุณ เรากำลังวางแผนเฉลิมฉลองให้กับทีมของเราในสัปดาห์หน้า) โดยบอกว่าจะไปที่ The Riverside Café ซึ่งก็คือร้านอาหารริมน้ำที่อาหารอร่อยและวิวสวย ดังนั้นสามารถตีความได้ว่า ในสัปดาห์หน้า ผู้ฟังซึ่งคือทีมงานขายมีแนวโน้มไปรับประทานอาหารกลางวันกับทีม เพื่อฉลองความสำเร็จที่ร้านอาหาร ดังนั้นจึงตอบ (A) รับประทานอาหารกลางวันกับทีม"
+      }
+     ]
+    },
+    {
+     "id": "Q086-088",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q086-088/Q086-088_full_set.m4a",
+       "duration": 77.3,
+       "startInPart": 419.57
+      },
+      "passage": {
+       "src": "Part4/Q086-088/Q086-088_talk.m4a",
+       "duration": 39.1,
+       "startInPart": 419.57
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Hello, dear customers. Thanks for waiting. I’m the owner of the Corner Bookstore. Today, I want to talk about the reason why some books you ordered haven’t arrived yet. Just this morning, I got a call explaining that the truck that brings us our books unfortunately broke down due to an engine problem. I’m really sorry for this delay, and I know it’s frustrating to wait. So, on your next visit, We'll give a 10% discount on your purchase. We're really trying our best to fix this problem quickly so you can get your orders soon."
+      }
+     ],
+     "questions": [
+      {
+       "number": 86,
+       "audio": {
+        "src": "Part4/Q086-088/Q086.m4a",
+        "duration": 11.8,
+        "startInPart": 458.7
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้พูดน่าจะเป็นใครมากที่สุด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เจ้าของร้าน",
+        "B": "บรรณารักษ์",
+        "C": "ครู",
+        "D": "คนขับรถบรรทุก"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า I’m the owner of the Corner Bookstore. (ฉันเป็นเจ้าของร้านหนังสือ Corner) จะเห็นได้ว่าผู้พูดเป็นเจ้าของร้านหนังสือ ดังนั้นจึงตอบ (A) เจ้าของร้าน"
+      },
+      {
+       "number": 87,
+       "audio": {
+        "src": "Part4/Q086-088/Q087.m4a",
+        "duration": 11.6,
+        "startInPart": 470.54
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "อะไรทำให้เกิดปัญหา",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ปัญหาของซัพพลายเออร์",
+        "B": "ปัญหาการจัดส่ง",
+        "C": "การขาดแคลนพนักงาน",
+        "D": "ความต้องการสูงอย่างไม่คาดคิด"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดถึง The truck that brings us our books unfortunately broke down due to an engine problem. (รถบรรทุกที่ขนหนังสือมาให้เราเสีย เนื่องจากปัญหาเครื่องยนต์) จะเห็นได้ว่าเป็นปัญหาเรื่องการจัดส่งขนส่งสินค้า ดังนั้นจึงตอบ (B) ปัญหาการจัดส่ง"
+      },
+      {
+       "number": 88,
+       "audio": {
+        "src": "Part4/Q086-088/Q088.m4a",
+        "duration": 14.8,
+        "startInPart": 482.13
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ทำไมผู้พูดถึงบอกว่า “เราจะให้ส่วนลด 10% สำหรับการซื้อครั้งต่อไปของคุณ”",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เพื่อประกาศการขายลดราคา",
+        "B": "เพื่อแก้ไขข้อผิดพลาด",
+        "C": "เพื่อเฉลิมฉลองวันครบรอบ",
+        "D": "เพื่อขออภัยในความล่าช้า"
+       },
+       "explanationTh": "จากในประกาศ ก่อนจะประกาศเรื่องการให้ส่วนลด มีการพูดถึง I’m really sorry for this delay, and I know it’s frustrating to wait. (ฉันเสียใจจริง ๆ สำหรับความล่าช้านี้ และฉันรู้ว่าการรอนั้นน่าหงุดหงิด) จึงตีความได้ว่าการเสนอส่วนลดเป็นการขออภัยในปัญหาความล่าช้าที่เกิดขึ้นและทำให้ลูกค้าต้องรอนาน ดังนั้นจึงตอบ (D) เพื่อขออภัยในความล่าช้า"
+      }
+     ]
+    },
+    {
+     "id": "Q089-091",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q089-091/Q089-091_full_set.m4a",
+       "duration": 93.8,
+       "startInPart": 496.9
+      },
+      "passage": {
+       "src": "Part4/Q089-091/Q089-091_talk.m4a",
+       "duration": 56.7,
+       "startInPart": 496.9
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Welcome to Sunshine Acres Farms. My name is Russell, and I’ll be your guide for today. We’re here to explore the heart of our farm: our organic apples. These apples are special because we grow them completely naturally, without using any artificial chemicals or fertilizers. This method not only keeps the environment healthy but also makes the apples taste better and fresher. You’ll also meet Nicole Smith, our head farmer, who has worked with us for over 10 years. She’s going to share some interesting facts about the daily life of organic farming and the dedication behind it. On our tour, we’ll walk through the apple trees, learn a bit about how we keep bugs away naturally, and end with tasting some apples. You’ll really notice the difference in taste!"
+      }
+     ],
+     "questions": [
+      {
+       "number": 89,
+       "audio": {
+        "src": "Part4/Q089-091/Q089.m4a",
+        "duration": 13.2,
+        "startInPart": 553.56
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้ฟังจะได้เรียนรู้เกี่ยวกับผลิตภัณฑ์ใดในการทัวร์ครั้งนี้",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ผัก",
+        "B": "ผลิตภัณฑ์นม",
+        "C": "ผลไม้ออร์แกนิก",
+        "D": "น้ำผึ้ง"
+       },
+       "explanationTh": "สังเกตจากประโยค We’re here to explore the heart of our farm: our organic apples. (เรามาที่นี่เพื่อสำรวจหัวใจหลักของฟาร์มของเรา ซึ่งก็คือแอปเปิลออร์แกนิก) จากประโยคนี้จะเห็นได้ว่า ผู้ฟังจะได้เรียนรู้เกี่ยวกับผลไม้ออร์แกนิกในระหว่างการเดินชม ดังนั้นจึงตอบ (C) ผลไม้ออร์แกนิก"
+      },
+      {
+       "number": 90,
+       "audio": {
+        "src": "Part4/Q089-091/Q090.m4a",
+        "duration": 11.0,
+        "startInPart": 566.8
+       },
+       "answer": "B",
+       "questionEn": null,
+       "questionTh": "Nicole Smith คือใคร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ไกด์นำเที่ยว",
+        "B": "หัวหน้าเกษตรกร",
+        "C": "เจ้าของฟาร์ม",
+        "D": "ผู้เข้าชม"
+       },
+       "explanationTh": "สังเกตจากประโยค You’ll also meet Nicole Smith, our head farmer, who has worked with us for over 10 years. (นอกจากนี้คุณยังจะได้พบกับ Nicole Smith หัวหน้าเกษตรกรของเราที่ทำงานกับเรามากว่า 10 ปี) จะเห็นได้ว่า Nicole Smith คือหัวหน้าเกษตรกรที่ฟาร์ม ดังนั้นจึงตอบ (B) หัวหน้าเกษตรกร"
+      },
+      {
+       "number": 91,
+       "audio": {
+        "src": "Part4/Q089-091/Q091.m4a",
+        "duration": 12.8,
+        "startInPart": 577.84
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้พูดพูดถึงทัวร์นี้ว่าอย่างไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "มีช่วงเวลาให้ชิม",
+        "B": "ใช้เวลาประมาณสองชั่วโมง",
+        "C": "ต้องใช้รองเท้าพิเศษ",
+        "D": "มีให้บริการในหลายภาษา"
+       },
+       "explanationTh": "สังเกตจากประโยค On our tour, we’ll walk through the apple trees, learn a bit about how we keep bugs away naturally, and end with tasting some apples. (ในทัวร์ของเรา เราจะเดินชมต้นแอปเปิล เรียนรู้เกี่ยวกับวิธีกำจัดแมลงตามธรรมชาติ และปิดท้ายด้วยการชิมแอปเปิล) จากประโยคนี้ จะเห็นได้ว่า ทัวร์จะจบลงด้วยการชิมแอปเปิล ส่วนข้ออื่น ๆ ไม่มีพูดถึงในประกาศ ดังนั้นจึงตอบ (A) มีช่วงเวลาให้ชิม"
+      }
+     ]
+    },
+    {
+     "id": "Q092-094",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q092-094/Q092-094_full_set.m4a",
+       "duration": 74.4,
+       "startInPart": 590.67
+      },
+      "passage": {
+       "src": "Part4/Q092-094/Q092-094_talk.m4a",
+       "duration": 34.5,
+       "startInPart": 590.67
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Hello! I’m Jenna from HR. We’re rolling out a new plan to help improve work-life balance for our team members. We’re thinking about things like adjusting work hours or offering more support for mental health. We’ve put together a little survey we’d like you to fill out. It’s got a few questions, so maybe during a coffee break or after work, when you feel like sharing your thoughts, we’d love to hear from you. It’s there whenever you’re ready for it."
+      }
+     ],
+     "questions": [
+      {
+       "number": 92,
+       "audio": {
+        "src": "Part4/Q092-094/Q092.m4a",
+        "duration": 12.7,
+        "startInPart": 625.19
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้พูดทำงานให้กับแผนกใด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "ทรัพยากรบุคคล",
+        "B": "การเงิน",
+        "C": "การตลาด",
+        "D": "ลูกค้าสัมพันธ์"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า I’m Jenna from HR. (ฉันชื่อ Jenna จากฝ่ายทรัพยากรบุคคล) ซึ่ง HR ย่อมาจากคำว่า Human Resorces แปลว่าแผนกทรัพยากรบุคคล ดังนั้นจึงตอบ (A) ทรัพยากรบุคคล"
+      },
+      {
+       "number": 93,
+       "audio": {
+        "src": "Part4/Q092-094/Q093.m4a",
+        "duration": 12.7,
+        "startInPart": 637.9
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้พูดขอให้ผู้ฟังทำอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เข้าร่วมประชุม",
+        "B": "เริ่มโปรเจกต์ใหม่",
+        "C": "ทำแบบสำรวจให้เสร็จสิ้น",
+        "D": "ฝึกอบรมพนักงานใหม่"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดถึง We’ve put together a little survey we’d like you to fill out. (เราได้รวบรวมแบบสำรวจเล็ก ๆ น้อย ๆ ที่เราต้องการให้คุณกรอก) จะเห็นได้ว่าผู้พูดขอให้ผู้ฟังทำแบบสำรวจให้ ดังนั้นจึงตอบ (C) ทำแบบสำรวจให้เสร็จสิ้น"
+      },
+      {
+       "number": 94,
+       "audio": {
+        "src": "Part4/Q092-094/Q094.m4a",
+        "duration": 14.5,
+        "startInPart": 650.6
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "ผู้พูดสื่อว่าอะไรเมื่อเธอพูดว่า “มันจะอยู่ที่นั่นเมื่อใดก็ตามที่คุณพร้อม”",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "แบบสำรวจนี้เป็นทางเลือก (ไม่ได้บังคับ)",
+        "B": "แบบสำรวจนี้มีเฉพาะวันนี้เท่านั้น",
+        "C": "แบบสำรวจต้องได้รับอนุญาตก่อน",
+        "D": "แบบสำรวจสามารถทำได้ตลอดเวลา"
+       },
+       "explanationTh": "จากในประกาศ ก่อนจะบอกว่า “มันจะอยู่ที่นั่นเมื่อใดก็ตามที่คุณพร้อม” มีการพูดว่า So maybe during a coffee break or after work when you feel like sharing your thoughts, we’d love to hear from you. (ดังนั้นบางทีในช่วงพักดื่มกาแฟหรือหลังเลิกงาน เมื่อคุณรู้สึกอยากแบ่งปันความคิดของคุณ เรายินดีรับฟังจากคุณ) เป็นการพูดถึงความยืดหยุ่นของเวลาในการทำแบบสอบถาม ว่าค่อยทำตอนที่ว่างหรือสะดวกใจก็ได้ จะเห็นได้ว่าอ้างอิงจากบริบทก่อนหน้าประโยค It’s there whenever you’re ready for it. (มันจะอยู่ที่นั่นเมื่อใดก็ตามที่คุณพร้อม) จึงเป็นการเน้นย้ำว่าแบบสำรวจสามารถทำได้ตลอดเวลา ดังนั้นจึงตอบ (D) แบบสำรวจสามารถทำได้ตลอดเวลา"
+      }
+     ]
+    },
+    {
+     "id": "Q095-097",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q095-097/Q095-097_full_set.m4a",
+       "duration": 78.5,
+       "startInPart": 665.1
+      },
+      "passage": {
+       "src": "Part4/Q095-097/Q095-097_talk.m4a",
+       "duration": 38.9,
+       "startInPart": 665.1
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "I just came back from a seminar called “Ad Trends 2024”, and it was really eye-opening. They talked a lot about what’s trending in online shopping these days. This got me thinking about what our own customers like and don’t like. So, I decided to do a survey to see if what we offer matches up with what customers are looking for. The results are in this chart I made. You can see there’s one category that’s super popular. Based on this, we’re planning to increase our stock in that category because that’s clearly what people want."
+      }
+     ],
+     "questions": [
+      {
+       "number": 95,
+       "audio": {
+        "src": "Part4/Q095-097/Q095.m4a",
+        "duration": 12.8,
+        "startInPart": 704.04
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ผู้พูดเพิ่งเข้าร่วมงานอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การประชุมทางธุรกิจ",
+        "B": "การเปิดตัวผลิตภัณฑ์",
+        "C": "งานสัมมนาโฆษณา",
+        "D": "การประชุมเทคโนโลยี"
+       },
+       "explanationTh": "สังเกตจากประโยค I just came back from a seminar called “Ad Trends 2024” (ฉันเพิ่งกลับมาจากงานสัมมนา “Ad Trends 2024”) จะเห็นได้ว่าคืองานสัมมนา และจากชื่องานแล้ว น่าจะเกี่ยวข้องกับ Advertising (การโฆษณา) จึงตีความได้ว่า ผู้พูดเพิ่งกลับมาจากงานสัมมนาโฆษณา ดังนั้นจึงตอบ (C) งานสัมมนาโฆษณา"
+      },
+      {
+       "number": 96,
+       "audio": {
+        "src": "Part4/Q095-097/Q096.m4a",
+        "duration": 12.8,
+        "startInPart": 716.79
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "หัวข้อหลักของรายงานของผู้พูดคืออะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เทคนิคการบริการลูกค้า",
+        "B": "กลยุทธ์ทางธุรกิจ",
+        "C": "การตลาดผ่านโซเชียลมีเดีย",
+        "D": "เทรนด์การช็อปปิงออนไลน์"
+       },
+       "explanationTh": "จากในรายงาน มีการพูดว่า They talked a lot about what’s trending in online shopping these days. This got me thinking about what our own customers like and don’t like. So, I decided to do a survey to see if what we offer matches up with what customers are looking for. (พวกเขาพูดคุยกันมากมายเกี่ยวกับเทรนด์การช็อปปิงออนไลน์ในปัจจุบัน มันทำให้ฉันนึกถึงสิ่งที่ลูกค้าของเราชอบและไม่ชอบ ดังนั้นฉันจึงตัดสินใจทำแบบสำรวจเพื่อดูว่าสิ่งที่เรานำเสนอนั้นสอดคล้องกับสิ่งที่ลูกค้ากำลังมองหาหรือไม่) จากบริบทนี้และจากภาพ จะเห็นได้ว่าผู้พูดทำแบบสอบถามเพื่อสำรวจการซื้อของลูกค้าในสินค้าหมวดต่าง ๆ เพื่อดูว่าลูกค้าชอบหรือไม่ชอบอะไร และสิ่งที่ผู้พูดได้มาจากการทำแบบสำรวจนั้นก็คือเทรนด์การช็อปปิงออนไลน์ของลูกค้า ดังนั้นจึงตอบ (D) เทรนด์การช็อปปิงออนไลน์"
+      },
+      {
+       "number": 97,
+       "audio": {
+        "src": "Part4/Q095-097/Q097.m4a",
+        "duration": 14.0,
+        "startInPart": 729.56
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "จากภาพ รายการสินค้าของหมวดใดจะเพิ่มขึ้น",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "อิเล็กทรอนิกส์",
+        "B": "แฟชั่น",
+        "C": "ของใช้ในบ้าน",
+        "D": "ผลิตภัณฑ์ดูแลผิว"
+       },
+       "explanationTh": "จากประโยค You can see there’s one category that’s super popular. Based on this, we’re planning to increase our stock in that category because that’s clearly what people want. (คุณจะเห็นว่ามีหมวดหมู่หนึ่งที่ได้รับความนิยมอย่างมาก จากข้อมูลนี้ เรากำลังวางแผนที่จะเพิ่มสต๊อกของเราในหมวดหมู่นั้น เพราะว่านั่นคือสิ่งที่ผู้คนต้องการอย่างเห็นได้ชัด) ซึ่งเมื่อดูจากภาพ หมวดหมู่ที่ได้รับความนิยมมากที่สุดคือผลิตภัณฑ์ดูแลผิว หมายความว่าผลิตภัณฑ์ดูแลผิวเป็นหมวดหมู่สินค้าที่จะได้เพิ่มสต๊อกรายการสินค้า ดังนั้นจึงตอบ (D) ผลิตภัณฑ์ดูแลผิว",
+       "needsGraphic": true,
+       "graphic": null
+      }
+     ]
+    },
+    {
+     "id": "Q098-100",
+     "audio": {
+      "fullSet": {
+       "src": "Part4/Q098-100/Q098-100_full_set.m4a",
+       "duration": 81.7,
+       "startInPart": 743.56
+      },
+      "passage": {
+       "src": "Part4/Q098-100/Q098-100_talk.m4a",
+       "duration": 43.3,
+       "startInPart": 743.56
+      }
+     },
+     "script": [
+      {
+       "speaker": null,
+       "text": "Attention, passengers of Flight WS35. Due to operational delays, we have changed our departure gate. We apologize for the inconvenience. Please refer to your boarding pass for your new gate number, which is essential for ensuring you’re headed to the correct location. Additionally, please be aware of your boarding zone number, as we will shortly begin calling zones to proceed to the new gate. Stay tuned for further announcements regarding our updated departure time. Your patience and cooperation are greatly appreciated as we work to minimize this delay. Thank you."
+      }
+     ],
+     "questions": [
+      {
+       "number": 98,
+       "audio": {
+        "src": "Part4/Q098-100/Q098.m4a",
+        "duration": 12.1,
+        "startInPart": 786.9
+       },
+       "answer": "C",
+       "questionEn": null,
+       "questionTh": "ประกาศนี้เกี่ยวกับอะไร",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "การยกเลิกเที่ยวบิน",
+        "B": "ความล่าช้าในการขึ้นเครื่อง",
+        "C": "การเปลี่ยนแปลงประตูขึ้นเครื่อง",
+        "D": "การเก็บสัมภาระ"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า Due to operational delays, we have changed our departure gate. (เนื่องจากความล่าช้าในการดำเนินงาน เราได้เปลี่ยนประตูทางออกขึ้นเครื่อง) จะเห็นได้ว่า ประกาศนี้เกี่ยวกับการเปลี่ยนแปลงประตูขึ้นเครื่อง ดังนั้นจึงตอบ (C) การเปลี่ยนแปลงประตูขึ้นเครื่อง"
+      },
+      {
+       "number": 99,
+       "audio": {
+        "src": "Part4/Q098-100/Q099.m4a",
+        "duration": 14.0,
+        "startInPart": 798.97
+       },
+       "answer": "D",
+       "questionEn": null,
+       "questionTh": "จากภาพ Robert Cooper ควรสนใจที่หมายเลขใด",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "WS35",
+        "B": "C11",
+        "C": "9A",
+        "D": "3"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า Please be aware of your boarding zone number, as we will shortly begin calling zones to proceed to the new gate. (โปรดตระหนักถึงหมายเลขโซนขึ้นเครื่องของคุณ เนื่องจากเราจะเริ่มเรียกโซนต่าง ๆ ให้ไปยังประตูใหม่เร็ว ๆ นี้) และจากภาพ หมายเลขโซนขึ้นเครื่องของ Robert คือเลข 3 ดังนั้นจึงตอบ (D) 3",
+       "needsGraphic": true,
+       "graphic": null
+      },
+      {
+       "number": 100,
+       "audio": {
+        "src": "Part4/Q098-100/Q100.m4a",
+        "duration": 12.3,
+        "startInPart": 812.93
+       },
+       "answer": "A",
+       "questionEn": null,
+       "questionTh": "ผู้พูดจะประกาศอะไรต่อไป",
+       "choicesEn": null,
+       "choicesTh": {
+        "A": "เวลาออกเดินทางใหม่",
+        "B": "จะหาประตูได้ที่ไหน",
+        "C": "วิธีรับเงินคืน",
+        "D": "สภาพอากาศที่จุดหมายปลายทาง"
+       },
+       "explanationTh": "จากในประกาศ มีการพูดว่า Stay tuned for further announcements regarding our updated departure time. (โปรดติดตามประกาศเพิ่มเติมเกี่ยวกับเวลาออกเดินทางที่อัปเดตใหม่ของเรา) จะเห็นได้ว่าประกาศบอกว่าจะมีประกาศเพิ่มเติมเพื่อบอกเวลาเดินทางใหม่ ดังนั้นจึงตอบ (A) เวลาออกเดินทางใหม่"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

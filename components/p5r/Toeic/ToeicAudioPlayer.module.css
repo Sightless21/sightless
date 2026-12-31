@@ -1,0 +1,114 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--black);
+  color: var(--paper);
+  border: 3px solid var(--paper);
+  box-shadow: 6px 6px 0 var(--blue);
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--paper);
+}
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 11px;
+  background: var(--black-2);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transform: skewX(-8deg);
+  transition: background-color 0.12s, color 0.12s, transform 0.12s;
+}
+
+.ctrlBtn > * {
+  transform: skewX(8deg);
+}
+
+.ctrlBtn:hover {
+  background: var(--paper);
+  color: var(--black);
+}
+
+.playBtn {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--paper);
+  padding: 7px 16px;
+}
+
+.playBtn:hover {
+  background: var(--blue-hover);
+  color: var(--white);
+}
+
+.scrubberWrap {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+}
+
+.scrubber {
+  width: 100%;
+  accent-color: var(--blue-hover);
+  cursor: pointer;
+  height: 6px;
+}
+
+.speedGroup {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.speedBtn {
+  padding: 4px 7px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speedBtnActive {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--paper);
+}
