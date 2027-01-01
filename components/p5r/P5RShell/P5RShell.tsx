@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { PROFILE } from "@/lib/portfolio-data";
+import { P5RBackdrop } from "../P5RBackdrop/P5RBackdrop";
 import { P5RMaskEye, P5RStar } from "../P5RShapes";
 import { P5RLink } from "../P5RTransition/P5RTransition";
 import styles from "./P5RShell.module.css";
@@ -28,6 +29,7 @@ export function P5RShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.backdrop}>
+      <P5RBackdrop pathname={pathname} />
       <header className={styles.hud}>
         <P5RLink href="/" className={styles.dateHud} stampLabel="HIDEOUT" stampSub="MAIN MENU">
           <span className={styles.dateBox}>
