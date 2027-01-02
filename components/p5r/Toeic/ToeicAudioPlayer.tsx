@@ -21,6 +21,7 @@ export function ToeicAudioPlayer({
   autoPlayNonce,
   jumpToTime,
   jumpNonce,
+  autoPlayOnJump = true,
   playbackRate,
   onPlaybackRateChange,
   onPrev,
@@ -37,6 +38,7 @@ export function ToeicAudioPlayer({
   autoPlayNonce?: number;
   jumpToTime?: number;
   jumpNonce?: number;
+  autoPlayOnJump?: boolean;
   playbackRate?: number;
   onPlaybackRateChange?: (rate: number) => void;
   onPrev?: () => void;
@@ -48,6 +50,8 @@ export function ToeicAudioPlayer({
   className?: string;
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const lastAutoPlayNonceRef = useRef(0);
+  const lastJumpNonceRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(initialDuration ?? 0);
@@ -71,20 +75,23 @@ export function ToeicAudioPlayer({
   }
 
   useEffect(() => {
-    if (!autoPlayNonce) return;
+    if (!autoPlayNonce || autoPlayNonce === lastAutoPlayNonceRef.current) return;
+    lastAutoPlayNonceRef.current = autoPlayNonce;
     const el = audioRef.current;
     if (!el) return;
     el.play().catch(() => {});
-  }, [autoPlayNonce, src]);
+  }, [autoPlayNonce]);
 
   useEffect(() => {
-    if (!jumpNonce || jumpToTime === undefined) return;
+    if (!jumpNonce || jumpNonce === lastJumpNonceRef.current || jumpToTime === undefined) return;
+    lastJumpNonceRef.current = jumpNonce;
     const el = audioRef.current;
     if (!el) return;
-    el.currentTime = Math.max(0, jumpToTime);
-    setCurrentTime(Math.max(0, jumpToTime));
-    el.play().catch(() => {});
-  }, [jumpNonce, jumpToTime]);
+    const target = Math.max(0, jumpToTime);
+    el.currentTime = target;
+    setCurrentTime(target);
+    if (autoPlayOnJump) el.play().catch(() => {});
+  }, [autoPlayOnJump, jumpNonce, jumpToTime]);
 
   function togglePlay() {
     const el = audioRef.current;

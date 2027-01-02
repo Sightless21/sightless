@@ -3,10 +3,11 @@
     "id": "lc1",
     "code": "SC1 // LC1",
     "title": "Listening Test 01",
-    "subtitle": "Full 100-question TOEIC Listening set with sliced per-question audio",
+    "subtitle": "Full 100-question TOEIC Listening set (Parts 1–4 only) with sliced per-question audio",
     "parts": [1, 2, 3, 4],
     "totalQuestions": 100,
     "audioPrefix": "/toeic/lc1",
-    "dataFile": "lc1/test.json"
+    "dataFile": "lc1/test.json",
+    "choicesFiles": ["lc1/part3-choices.json", "lc1/part4-choices.json"]
   }
 ]

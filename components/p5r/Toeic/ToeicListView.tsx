@@ -30,11 +30,11 @@ export function ToeicListView({ tests }: { tests: ToeicTestSummary[] }) {
           TOEIC // LISTENING STUDIO
         </P5RBadge>
         <P5RPageBannerTitle>
-          Audio <P5RPageBannerAccent>Drills</P5RPageBannerAccent>
+          Listening <P5RPageBannerAccent>Drills</P5RPageBannerAccent>
         </P5RPageBannerTitle>
         <P5RPageBannerDescription>
-          Sliced per-question lossless audio (.m4a) with instant jumping, playback speed control,
-          transcripts, bilingual choices, and detailed explanations.
+          TOEIC Listening only — Parts 1–4. Sliced per-question lossless audio (.m4a) with instant
+          jumping, playback speed control, transcripts, bilingual choices, and detailed explanations.
         </P5RPageBannerDescription>
       </P5RPageBanner>
 
@@ -45,7 +45,7 @@ export function ToeicListView({ tests }: { tests: ToeicTestSummary[] }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                 <P5RBadge variant={idx % 2 === 0 ? "blue" : "paper"}>{test.code}</P5RBadge>
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem", fontWeight: 700 }}>
-                  {test.totalQuestions} QUESTIONS
+                  LISTENING ONLY · {test.totalQuestions} Q
                 </span>
               </div>
               <P5RCardTitle>{test.title}</P5RCardTitle>
@@ -85,9 +85,9 @@ export function ToeicListView({ tests }: { tests: ToeicTestSummary[] }) {
 
       <section className={styles.guide}>
         <P5RBadge variant="blue">REPO STRUCTURE</P5RBadge>
-        <h2 className={styles.guideTitle}>Ready for More Sets</h2>
+        <h2 className={styles.guideTitle}>Ready for More Listening Sets</h2>
         <p className={styles.guideText}>
-          Drop new test audio under <code style={{ fontFamily: "var(--font-mono)" }}>public/toeic/&lt;id&gt;/</code>,
+          This studio is Listening only (Parts 1–4). Drop new test audio under <code style={{ fontFamily: "var(--font-mono)" }}>public/toeic/&lt;id&gt;/</code>,
           add <code style={{ fontFamily: "var(--font-mono)" }}>content/toeic/&lt;id&gt;/test.json</code>,
           and register it in <code style={{ fontFamily: "var(--font-mono)" }}>content/toeic/tests.json</code>.
           See <code style={{ fontFamily: "var(--font-mono)" }}>content/toeic/README.md</code> for the exact template.

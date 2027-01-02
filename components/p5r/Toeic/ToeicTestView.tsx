@@ -56,6 +56,7 @@ type ToeicPrefs = {
   hideChoices: boolean;
   quickNext: boolean;
   autoNext: boolean;
+  autoPlayOnNavigate: boolean;
   fullPartOpen: boolean;
   keyboardShortcuts: boolean;
   showTimer: boolean;
@@ -68,6 +69,7 @@ const DEFAULT_PREFS: ToeicPrefs = {
   hideChoices: false,
   quickNext: false,
   autoNext: false,
+  autoPlayOnNavigate: false,
   fullPartOpen: false,
   keyboardShortcuts: true,
   showTimer: true,
@@ -162,6 +164,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         hideChoices: true,
         autoNext: true,
         quickNext: true,
+        autoPlayOnNavigate: true,
         showThai: false,
         showTimer: true,
       });
@@ -172,6 +175,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         hideChoices: false,
         autoNext: false,
         quickNext: false,
+        autoPlayOnNavigate: false,
         showThai: true,
       });
     } else {
@@ -180,6 +184,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         mode: "practice",
         hideChoices: false,
         autoNext: false,
+        autoPlayOnNavigate: false,
         showThai: true,
       });
     }
@@ -282,12 +287,21 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
         if (groupComplete) {
           if (advanceTimerRef.current) window.clearTimeout(advanceTimerRef.current);
           advanceTimerRef.current = window.setTimeout(() => {
-            moveGroup(1, true);
+            moveGroup(1, prefs.autoPlayOnNavigate);
           }, 220);
         }
       }
     },
-    [activeGroup, answers, hasNextGroup, moveGroup, prefs.mode, prefs.quickNext, storageKey],
+    [
+      activeGroup,
+      answers,
+      hasNextGroup,
+      moveGroup,
+      prefs.autoPlayOnNavigate,
+      prefs.mode,
+      prefs.quickNext,
+      storageKey,
+    ],
   );
 
   // Keyboard shortcuts for effortless listening practice
@@ -300,10 +314,10 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
 
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        if (hasNextGroup) moveGroup(1, true);
+        if (hasNextGroup) moveGroup(1, prefs.autoPlayOnNavigate);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        if (hasPrevGroup) moveGroup(-1, true);
+        if (hasPrevGroup) moveGroup(-1, prefs.autoPlayOnNavigate);
       } else if (e.key.toLowerCase() === "h" && activeGroup?.questions.length === 1) {
         toggleQuestionKey(activeGroup.questions[0].number);
       } else if (e.key.toLowerCase() === "f" && activeGroup?.questions.length === 1) {
@@ -319,7 +333,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
     if (!target) return;
     setPartNum(target.part);
     setGroupIndex(target.groupIdx);
-    setAutoPlayNonce((n) => n + 1);
+    if (prefs.autoPlayOnNavigate) setAutoPlayNonce((n) => n + 1);
   }
 
   function handleJumpSubmit(e: FormEvent<HTMLFormElement>) {
@@ -373,7 +387,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
           {summary.code}
         </P5RBadge>
         <P5RPageBannerTitle font="clean">
-          {summary.title} <P5RPageBannerAccent>LC</P5RPageBannerAccent>
+          {summary.title} <P5RPageBannerAccent>LISTENING · PARTS 1–4</P5RPageBannerAccent>
         </P5RPageBannerTitle>
         <P5RPageBannerDescription font="clean">
           {summary.subtitle}
@@ -510,7 +524,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                       )}
                       onClick={() => {
                         setGroupIndex(gIdx);
-                        setAutoPlayNonce((n) => n + 1);
+                        if (prefs.autoPlayOnNavigate) setAutoPlayNonce((n) => n + 1);
                       }}
                     >
                       {q.number}
@@ -580,6 +594,7 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                 label={`PART ${activePart.part} // FULL TRACK`}
                 jumpToTime={jumpToTime}
                 jumpNonce={jumpNonce}
+                autoPlayOnJump={prefs.autoPlayOnNavigate}
                 playbackRate={prefs.playbackRate}
                 onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
               />
@@ -658,7 +673,9 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
 
               {/* Individual Question Cards */}
               {activeGroup.questions.map((q) => {
-                const keys = Object.keys(q.choicesEn ?? q.choicesTh ?? {});
+                const keys = Array.from(
+                  new Set([...Object.keys(q.choicesEn ?? {}), ...Object.keys(q.choicesTh ?? {})]),
+                ).sort();
                 const userAns = answers[q.number];
                 const isRevealed = keyOverrides[q.number] ?? prefs.mode === "review";
                 const isBlind = prefs.hideChoices && !isRevealed;
@@ -788,11 +805,21 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
               })}
 
               <div className={styles.navFooter}>
-                <P5RButton variant="paper" font="clean" disabled={!hasPrevGroup} onClick={() => moveGroup(-1, true)}>
+                <P5RButton
+                  variant="paper"
+                  font="clean"
+                  disabled={!hasPrevGroup}
+                  onClick={() => moveGroup(-1, prefs.autoPlayOnNavigate)}
+                >
                   <ArrowLeft size={15} />
                   Previous
                 </P5RButton>
-                <P5RButton variant="blue" font="clean" disabled={!hasNextGroup} onClick={() => moveGroup(1, true)}>
+                <P5RButton
+                  variant="blue"
+                  font="clean"
+                  disabled={!hasNextGroup}
+                  onClick={() => moveGroup(1, prefs.autoPlayOnNavigate)}
+                >
                   Next Set
                   <ArrowRight size={15} />
                 </P5RButton>
@@ -830,8 +857,8 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
             onPlaybackRateChange={(r) => updatePref("playbackRate", r)}
             hasPrev={hasPrevGroup}
             hasNext={hasNextGroup}
-            onPrev={() => moveGroup(-1, true)}
-            onNext={() => moveGroup(1, true)}
+            onPrev={() => moveGroup(-1, prefs.autoPlayOnNavigate)}
+            onNext={() => moveGroup(1, prefs.autoPlayOnNavigate)}
             onTrackEnded={() => {
               if (prefs.autoNext && hasNextGroup) {
                 moveGroup(1, true);
@@ -929,6 +956,22 @@ export function ToeicTestView({ loaded }: { loaded: ToeicLoadedTest }) {
                 onClick={() => updatePref("autoNext", !prefs.autoNext)}
               >
                 <span>{prefs.autoNext ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            <div className={styles.settingRow}>
+              <div className={styles.settingInfo}>
+                <span className={styles.settingName}>Auto-Play on Navigate</span>
+                <span className={styles.settingDesc}>
+                  Automatically start audio when switching questions or jumping between sets. Off by default.
+                </span>
+              </div>
+              <button
+                type="button"
+                className={cn(styles.settingToggle, prefs.autoPlayOnNavigate && styles.settingToggleOn)}
+                onClick={() => updatePref("autoPlayOnNavigate", !prefs.autoPlayOnNavigate)}
+              >
+                <span>{prefs.autoPlayOnNavigate ? "ON" : "OFF"}</span>
               </button>
             </div>
 

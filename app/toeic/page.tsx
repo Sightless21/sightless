@@ -4,7 +4,7 @@ import { getAllToeicTests } from "@/lib/toeic";
 
 export const metadata: Metadata = {
   title: "TOEIC Listening Studio — SIGHTLESS",
-  description: "Sliced per-question TOEIC listening tests with instant audio jumps and explanations.",
+  description: "TOEIC Listening only (Parts 1–4): sliced per-question audio with instant jumps and explanations.",
 };
 
 export default function ToeicPage() {

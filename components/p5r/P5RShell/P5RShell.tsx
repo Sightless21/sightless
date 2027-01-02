@@ -15,7 +15,7 @@ const ROUTES = [
   { href: "/work", label: "Work", short: "Work", stamp: "MISSIONS", sub: "SELECT TARGET", icon: Briefcase },
   { href: "/blog", label: "Blog", short: "Blog", stamp: "DEV BLOG", sub: "FIELD DISPATCH", icon: PenLine },
   { href: "/bookshelf", label: "Books", short: "Books", stamp: "BOOKSHELF", sub: "LIBRARY ARCHIVE", icon: BookOpen },
-  { href: "/toeic", label: "TOEIC", short: "TOEIC", stamp: "TOEIC STUDIO", sub: "LISTENING DRILLS", icon: Headphones },
+  { href: "/toeic", label: "TOEIC", short: "TOEIC", stamp: "TOEIC LISTENING", sub: "PARTS 1–4 ONLY", icon: Headphones },
   { href: "/contact", label: "Contact", short: "Contact", stamp: "CALLING CARD", sub: "SEND NOTICE", icon: Mail },
 ];
 

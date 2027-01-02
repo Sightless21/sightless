@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { id } = await params;
   const loaded = getToeicTestById(id);
   return {
-    title: loaded ? `${loaded.summary.title} — TOEIC Studio` : "Test Not Found — SIGHTLESS",
+    title: loaded ? `${loaded.summary.title} — TOEIC Listening Studio` : "Test Not Found — SIGHTLESS",
   };
 }
 

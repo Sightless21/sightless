@@ -58,6 +58,17 @@ export type ToeicTestSummary = {
   totalQuestions: number;
   audioPrefix: string;
   dataFile: string;
+  choicesFiles?: string[];
+};
+
+type ToeicChoicesOverlay = {
+  questions?: Record<
+    string,
+    {
+      questionEn?: string | null;
+      choicesEn?: Record<string, string> | null;
+    }
+  >;
 };
 
 export type ToeicLoadedTest = {
@@ -90,9 +101,47 @@ export function getToeicTestById(id: string): ToeicLoadedTest | null {
   try {
     const raw = fs.readFileSync(dataPath, "utf8");
     const data = JSON.parse(raw) as ToeicTestData;
+    for (const choicesFile of summary.choicesFiles ?? []) {
+      applyChoicesOverlay(data, choicesFile);
+    }
     return { summary, data };
   } catch {
     return null;
+  }
+}
+
+function applyChoicesOverlay(data: ToeicTestData, relPath: string): void {
+  const overlayPath = path.join(TOEIC_CONTENT_DIR, relPath);
+  if (!fs.existsSync(overlayPath)) return;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(overlayPath, "utf8")) as ToeicChoicesOverlay;
+    const entries = parsed?.questions;
+    if (!entries || typeof entries !== "object") return;
+
+    for (const part of data.parts) {
+      for (const group of part.groups) {
+        for (const question of group.questions) {
+          const entry = entries[String(question.number)];
+          if (!entry) continue;
+
+          if (!question.questionEn && typeof entry.questionEn === "string") {
+            const value = entry.questionEn.trim();
+            if (value) question.questionEn = value;
+          }
+
+          if (entry.choicesEn && typeof entry.choicesEn === "object") {
+            for (const [key, rawValue] of Object.entries(entry.choicesEn)) {
+              if (typeof rawValue !== "string") continue;
+              const value = rawValue.trim();
+              if (!value) continue;
+              question.choicesEn = { ...(question.choicesEn ?? {}), [key]: value };
+            }
+          }
+        }
+      }
+    }
+  } catch {
+    // Ignore malformed overlay files so the base test still loads.
   }
 }
 
